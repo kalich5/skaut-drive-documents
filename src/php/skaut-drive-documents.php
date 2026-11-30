@@ -72,6 +72,7 @@ require_once __DIR__ . '/includes/class-options.php';
 
 require_once __DIR__ . '/includes/class-google-client.php';
 require_once __DIR__ . '/includes/class-drive-file.php';
+require_once __DIR__ . '/includes/class-css-style.php';
 require_once __DIR__ . '/includes/class-html-cleaner.php';
 require_once __DIR__ . '/includes/class-document-content.php';
 require_once __DIR__ . '/includes/class-spreadsheet-content.php';

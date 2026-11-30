@@ -41,6 +41,7 @@ type Attributes = {
 	path: Array< string >;
 	sheet: string;
 	headerRow: boolean;
+	keepColors: boolean;
 	showSheetNames: boolean;
 	showTitle: boolean;
 	showSource: boolean;
@@ -189,6 +190,23 @@ function Edit( { attributes, setAttributes }: BlockEditProps< Attributes > ) {
 							checked={ attributes.headerRow }
 							onChange={ ( headerRow ) =>
 								setAttributes( { headerRow } )
+							}
+						/>
+					) }
+					{ isSheet && (
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Keep the colours of the spreadsheet',
+								'skaut-drive-documents'
+							) }
+							help={ __(
+								'The background and text colours of the cells. When turned off, the table takes the colours of the website.',
+								'skaut-drive-documents'
+							) }
+							checked={ attributes.keepColors }
+							onChange={ ( keepColors ) =>
+								setAttributes( { keepColors } )
 							}
 						/>
 					) }

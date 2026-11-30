@@ -79,79 +79,10 @@ abstract class Html_Cleaner {
 	}
 
 	/**
-	 * Reads the formatting of the CSS classes defined by Google in the document.
-	 *
-	 * @param DOMDocument $dom The document.
-	 *
-	 * @return array<string, array{bold: bool, italic: bool, underline: bool, align: string}> The formatting, by class.
-	 */
-	protected static function class_styles( DOMDocument $dom ): array {
-		$css = '';
-
-		foreach ( $dom->getElementsByTagName( 'style' ) as $style ) {
-			$css .= $style->textContent;
-		}
-
-		$styles = array();
-		preg_match_all( '/\.([A-Za-z0-9_-]+)\s*\{([^}]*)\}/', $css, $matches, PREG_SET_ORDER );
-
-		foreach ( $matches as $match ) {
-			$styles[ $match[1] ] = self::parse_style( $match[2] );
-		}
-
-		return $styles;
-	}
-
-	/**
-	 * Reads the formatting from CSS declarations.
-	 *
-	 * @param string $css The declarations.
-	 *
-	 * @return array{bold: bool, italic: bool, underline: bool, align: string}
-	 */
-	protected static function parse_style( string $css ): array {
-		$align = preg_match( '/text-align\s*:\s*(center|right|justify)/', $css, $match ) ? $match[1] : '';
-
-		return array(
-			'bold'      => 1 === preg_match( '/font-weight\s*:\s*(bold|[6-9]00)/', $css ),
-			'italic'    => 1 === preg_match( '/font-style\s*:\s*italic/', $css ),
-			'underline' => 1 === preg_match( '/text-decoration[^:]*:[^;]*underline/', $css ),
-			'align'     => $align,
-		);
-	}
-
-	/**
-	 * Returns the formatting of an element, from its classes and its inline style.
-	 *
-	 * @param DOMElement                                                                     $element The element.
-	 * @param array<string, array{bold: bool, italic: bool, underline: bool, align: string}> $styles The formatting of the classes.
-	 *
-	 * @return array{bold: bool, italic: bool, underline: bool, align: string}
-	 */
-	protected static function element_style( DOMElement $element, array $styles ): array {
-		$result = self::parse_style( $element->getAttribute( 'style' ) );
-
-		$classes = preg_split( '/\s+/', $element->getAttribute( 'class' ) );
-
-		foreach ( false !== $classes ? $classes : array() as $class ) {
-			if ( ! isset( $styles[ $class ] ) ) {
-				continue;
-			}
-
-			$result['bold']      = $result['bold'] || $styles[ $class ]['bold'];
-			$result['italic']    = $result['italic'] || $styles[ $class ]['italic'];
-			$result['underline'] = $result['underline'] || $styles[ $class ]['underline'];
-			$result['align']     = '' !== $result['align'] ? $result['align'] : $styles[ $class ]['align'];
-		}
-
-		return $result;
-	}
-
-	/**
 	 * Converts a node of a document and its children.
 	 *
-	 * @param DOMNode                                                                        $node The node.
-	 * @param array<string, array{bold: bool, italic: bool, underline: bool, align: string}> $styles The formatting of the classes.
+	 * @param DOMNode                                                                                                           $node The node.
+	 * @param array<string, array{bold: bool, italic: bool, underline: bool, align: string, background: string, color: string}> $styles The formatting of the classes.
 	 */
 	protected static function convert( DOMNode $node, array $styles ): string {
 		if ( XML_TEXT_NODE === $node->nodeType ) {
@@ -168,7 +99,7 @@ abstract class Html_Cleaner {
 			$children .= self::convert( $child, $styles );
 		}
 
-		$style = self::element_style( $node, $styles );
+		$style = Css_Style::of_element( $node, $styles );
 
 		if ( ! isset( self::ELEMENTS[ $node->nodeName ] ) ) {
 			// Spans and other inline elements only carry formatting.
@@ -181,8 +112,8 @@ abstract class Html_Cleaner {
 	/**
 	 * Wraps content in the tags of its formatting.
 	 *
-	 * @param string                                                          $content The content.
-	 * @param array{bold: bool, italic: bool, underline: bool, align: string} $style The formatting.
+	 * @param string                                                                                             $content The content.
+	 * @param array{bold: bool, italic: bool, underline: bool, align: string, background: string, color: string} $style The formatting.
 	 */
 	protected static function format( string $content, array $style ): string {
 		if ( '' === trim( $content ) ) {
@@ -207,16 +138,25 @@ abstract class Html_Cleaner {
 	/**
 	 * Creates a clean element.
 	 *
-	 * @param DOMElement                                                      $node The original element.
-	 * @param string                                                          $name The name of the new element.
-	 * @param string                                                          $children The converted content.
-	 * @param array{bold: bool, italic: bool, underline: bool, align: string} $style The formatting.
+	 * @param DOMElement                                                                                         $node The original element.
+	 * @param string                                                                                             $name The name of the new element.
+	 * @param string                                                                                             $children The converted content.
+	 * @param array{bold: bool, italic: bool, underline: bool, align: string, background: string, color: string} $style The formatting.
 	 */
 	protected static function element( DOMElement $node, string $name, string $children, array $style ): string {
-		$attributes = '';
+		$attributes   = '';
+		$declarations = array();
 
 		if ( '' !== $style['align'] && in_array( $name, array( 'p', 'h2', 'h3', 'h4', 'h5', 'h6', 'td', 'th', 'li' ), true ) ) {
-			$attributes .= ' style="text-align:' . esc_attr( $style['align'] ) . '"';
+			$declarations[] = 'text-align:' . $style['align'];
+		}
+
+		if ( in_array( $name, array( 'td', 'th' ), true ) ) {
+			$declarations = array_merge( $declarations, Css_Style::color_declarations( $style ) );
+		}
+
+		if ( array() !== $declarations ) {
+			$attributes .= ' style="' . esc_attr( implode( ';', $declarations ) ) . '"';
 		}
 
 		if ( in_array( $name, array( 'td', 'th' ), true ) ) {

@@ -270,7 +270,7 @@ final class Drive {
 	 */
 	public static function content( string $file_id, string $kind ): array {
 		return self::cached(
-			'content_' . md5( $file_id . '|' . $kind ),
+			'content_v2_' . md5( $file_id . '|' . $kind ),
 			static function () use ( $file_id, $kind ): array {
 				if ( 'gsheet' === $kind ) {
 					return Spreadsheet_Content::from_spreadsheet( self::export( $file_id, 'application/zip' ) );

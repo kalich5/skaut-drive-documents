@@ -488,6 +488,10 @@
 	background: var(--sgdd-surface);
 }
 
+.sgdd-content__table--colors tbody tr:nth-child(even) {
+	background: none;
+}
+
 .sgdd-content__table thead th {
 	background: color-mix(in srgb, currentcolor 9%, Canvas);
 	font-weight: 600;

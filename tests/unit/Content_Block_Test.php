@@ -29,7 +29,7 @@ final class Content_Block_Test extends WP_UnitTestCase {
 			array(
 				array(
 					'name' => 'Vstupenky',
-					'html' => '<table><tbody><tr><td>Typ</td><td>Cena</td></tr><tr><td>Plná</td><td>350 Kč</td></tr></tbody></table>',
+					'html' => '<table><tbody><tr><td>Typ</td><td>Cena</td></tr><tr><td>Plná</td><td style="text-align:right;background-color:#fce8b2;color:#000000">350 Kč</td></tr></tbody></table>',
 				),
 				array(
 					'name' => 'Stoly',
@@ -71,6 +71,19 @@ final class Content_Block_Test extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( '<thead>', $html );
 		$this->assertStringNotContainsString( 'sgdd-content__sheet-name', $html );
 		$this->assertStringContainsString( 'max-height:400px', $html );
+	}
+
+	/**
+	 * Tests the colours of the cells.
+	 */
+	public function test_colors(): void {
+		$html = do_blocks( '<!-- wp:skaut-drive-documents/content {"fileId":"sheet1","mimeType":"application/vnd.google-apps.spreadsheet","path":["root","sheet1"],"sheet":"Vstupenky"} /-->' );
+		$this->assertStringContainsString( 'background-color:#fce8b2', $html );
+		$this->assertStringContainsString( 'sgdd-content__table--colors', $html );
+
+		$html = do_blocks( '<!-- wp:skaut-drive-documents/content {"fileId":"sheet1","mimeType":"application/vnd.google-apps.spreadsheet","path":["root","sheet1"],"sheet":"Vstupenky","keepColors":false} /-->' );
+		$this->assertStringNotContainsString( 'background-color', $html );
+		$this->assertStringContainsString( '<td style="text-align:right">350 Kč</td>', $html );
 	}
 
 	/**

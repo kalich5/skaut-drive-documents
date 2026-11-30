@@ -16,6 +16,7 @@ use Sgdd\Spreadsheet_Content;
  * @covers \Sgdd\Document_Content
  * @covers \Sgdd\Spreadsheet_Content
  * @covers \Sgdd\Html_Cleaner
+ * @covers \Sgdd\Css_Style
  */
 final class Document_Content_Test extends WP_UnitTestCase {
 
@@ -38,10 +39,10 @@ final class Document_Content_Test extends WP_UnitTestCase {
 	 * A sheet of a Google Sheets spreadsheet exported as HTML.
 	 */
 	// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- The exported HTML.
-	private const SHEET = '<html><head><meta content="text/html; charset=UTF-8" http-equiv="Content-Type"><link type="text/css" rel="stylesheet" href="resources/sheet.css" ><style type="text/css">.ritz .waffle a { color: inherit; }.ritz .waffle .s0{background-color:#ffffff;text-align:left;font-weight:bold;color:#000000;}.ritz .waffle .s1{background-color:#ffffff;text-align:right;color:#000000;}.ritz .waffle .s2{text-align:left;}</style></head>'
+	private const SHEET = '<html><head><meta content="text/html; charset=UTF-8" http-equiv="Content-Type"><link type="text/css" rel="stylesheet" href="resources/sheet.css" ><style type="text/css">.ritz .waffle a { color: inherit; }.ritz .waffle .s0{background-color:#ffffff;text-align:left;font-weight:bold;color:#000000;}.ritz .waffle .s1{background-color:#fce8b2;text-align:right;color:#000000;}.ritz .waffle .s3{background-color:#ffffff;color:#cc0000;}.ritz .waffle .s2{text-align:left;}</style></head>'
 		. '<div class="ritz grid-container" dir="ltr"><table class="waffle" cellspacing="0" cellpadding="0"><thead><tr><th class="row-header freezebar-origin-ltr"></th><th id="0C0" style="width:100px;" class="column-headers-background">A</th><th id="0C1" style="width:100px;" class="column-headers-background">B</th><th id="0C2" style="width:100px;" class="column-headers-background">C</th></tr></thead>'
 		. '<tbody><tr style="height: 20px"><th id="0R0" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px">1</div></th><td class="s0" dir="ltr">Vstupenka</td><td class="s0" dir="ltr">Cena</td><td class="s2"></td></tr>'
-		. '<tr style="height: 20px"><th id="0R1" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px">2</div></th><td class="s2 softmerge" dir="ltr"><div class="softmerge-inner" style="width:197px;left:-1px">Studentská &amp; <b>sleva</b></div></td><td class="s1" dir="ltr">250 Kč</td><td class="s2"></td></tr>'
+		. '<tr style="height: 20px"><th id="0R1" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px">2</div></th><td class="s2 softmerge" dir="ltr"><div class="softmerge-inner" style="width:197px;left:-1px">Studentská &amp; <b>sleva</b></div></td><td class="s1" dir="ltr">250 Kč</td><td class="s3">Vyprodáno</td></tr>'
 		. '<tr style="height: 20px"><th id="0R2" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px">3</div></th><td class="s2" dir="ltr" colspan="2"><a target="_blank" href="https://www.google.com/url?q=https://example.com/&amp;sa=D">Rezervace</a></td><td class="s2"></td></tr>'
 		. '<tr style="height: 20px"><th id="0R3" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px">4</div></th><td class="s2"></td><td class="s2"></td><td class="s2"></td></tr>'
 		. '</tbody></table></div>';
@@ -84,14 +85,16 @@ final class Document_Content_Test extends WP_UnitTestCase {
 
 		$this->assertStringStartsWith( '<table><tbody><tr>', $html );
 		$this->assertStringContainsString( '<td><strong>Vstupenka</strong></td>', $html );
-		$this->assertStringContainsString( '<td style="text-align:right">250 Kč</td>', $html );
+		$this->assertStringContainsString( '<td style="text-align:right;background-color:#fce8b2;color:#000000">250 Kč</td>', $html );
+		$this->assertStringContainsString( '<td style="color:#cc0000">Vyprodáno</td>', $html );
 		$this->assertStringContainsString( 'Studentská &amp; <strong>sleva</strong>', $html );
 		$this->assertStringContainsString( '<td colspan="2"><a href="https://example.com/">Rezervace</a></td>', $html );
-		// Row numbers, column letters, the empty last row and the empty last column are removed.
+		// Row numbers, column letters and the empty last row are removed, the default colours are not kept.
 		$this->assertStringNotContainsString( '>1<', $html );
 		$this->assertStringNotContainsString( '>A<', $html );
 		$this->assertSame( 3, substr_count( $html, '<tr>' ) );
-		$this->assertSame( 2, substr_count( explode( '</tr>', $html )[0], '<td' ) );
+		$this->assertSame( 3, substr_count( explode( '</tr>', $html )[0], '<td' ) );
+		$this->assertStringNotContainsString( '#ffffff', $html );
 	}
 
 	/**

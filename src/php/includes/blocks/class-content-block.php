@@ -75,23 +75,16 @@ final class Content_Block {
 			$sheets = array_values( array_filter( $sheets, static fn ( array $sheet ): bool => $sheet['name'] === $chosen ) );
 		}
 
-		$header     = Markup::bool_attribute( $attributes, 'headerRow', true );
-		$show_names = count( $sheets ) > 1 && Markup::bool_attribute( $attributes, 'showSheetNames', true );
-		$height     = Markup::css_length( $attributes['maxHeight'] ?? '', '' );
-		$style      = '' !== $height ? ' style="max-height:' . esc_attr( $height ) . '"' : '';
-		$html       = '';
+		$options = array(
+			'header' => Markup::bool_attribute( $attributes, 'headerRow', true ),
+			'colors' => Markup::bool_attribute( $attributes, 'keepColors', true ),
+			'names'  => count( $sheets ) > 1 && Markup::bool_attribute( $attributes, 'showSheetNames', true ),
+			'height' => Markup::css_length( $attributes['maxHeight'] ?? '', '' ),
+		);
+		$html    = '';
 
 		foreach ( $sheets as $sheet ) {
-			if ( '' === $sheet['html'] ) {
-				continue;
-			}
-
-			if ( $show_names ) {
-				$html .= '<h3 class="sgdd-content__sheet-name">' . esc_html( $sheet['name'] ) . '</h3>';
-			}
-
-			$table = $header ? self::header_row( $sheet['html'] ) : $sheet['html'];
-			$html .= '<div class="sgdd-content__table" tabindex="0"' . $style . '>' . $table . '</div>';
+			$html .= self::sheet( $sheet, $options );
 		}
 
 		if ( '' === $html ) {
@@ -99,6 +92,36 @@ final class Content_Block {
 		}
 
 		return $html;
+	}
+
+	/**
+	 * Renders one sheet of a spreadsheet.
+	 *
+	 * @param array{name: string, html: string}                              $sheet The sheet.
+	 * @param array{header: bool, colors: bool, names: bool, height: string} $options The display options.
+	 */
+	private static function sheet( array $sheet, array $options ): string {
+		if ( '' === $sheet['html'] ) {
+			return '';
+		}
+
+		$html  = $options['names'] ? '<h3 class="sgdd-content__sheet-name">' . esc_html( $sheet['name'] ) . '</h3>' : '';
+		$table = $options['colors'] ? $sheet['html'] : self::remove_colors( $sheet['html'] );
+		$table = $options['header'] ? self::header_row( $table ) : $table;
+		$style = '' !== $options['height'] ? ' style="max-height:' . esc_attr( $options['height'] ) . '"' : '';
+
+		return $html . '<div class="sgdd-content__table' . ( $options['colors'] ? ' sgdd-content__table--colors' : '' ) . '" tabindex="0"' . $style . '>' . $table . '</div>';
+	}
+
+	/**
+	 * Removes the colours of the cells, so that the table takes the colours of the website.
+	 *
+	 * @param string $table The table.
+	 */
+	private static function remove_colors( string $table ): string {
+		$table = strval( preg_replace( '/(?<=["; ])(?:background-color|color):[^;"]*;?/', '', $table ) );
+
+		return str_replace( array( ' style=""', ';"' ), array( '', '"' ), $table );
 	}
 
 	/**

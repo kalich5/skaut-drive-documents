@@ -148,7 +148,7 @@ msgstr ""
 msgid "Open in Google Drive"
 msgstr ""
 
-#: src/php/includes/blocks/class-content-block.php:98
+#: src/php/includes/blocks/class-content-block.php:91
 msgid "The spreadsheet is empty."
 msgstr ""
 
@@ -302,68 +302,78 @@ msgid ""
 "settings."
 msgstr ""
 
-#: src/blocks/content/index.tsx:120
+#: src/blocks/content/index.tsx:121
 msgid "Drive document content"
 msgstr ""
 
-#: src/blocks/content/index.tsx:124
+#: src/blocks/content/index.tsx:125
 msgid ""
 "Show the content of a Google Docs document or a Google Sheets spreadsheet "
 "directly in the page, read-only, in the style of the website."
 msgstr ""
 
-#: src/blocks/content/index.tsx:133
+#: src/blocks/content/index.tsx:134
 #: src/blocks/document/index.tsx:96
 msgid "Choose from Google Drive"
 msgstr ""
 
-#: src/blocks/content/index.tsx:149
+#: src/blocks/content/index.tsx:150
 #: src/blocks/document/index.tsx:112
 #: src/blocks/folder/index.tsx:113
 msgid "Replace"
 msgstr ""
 
-#: src/blocks/content/index.tsx:154
+#: src/blocks/content/index.tsx:155
 #: src/blocks/document/index.tsx:117
 #: src/blocks/folder/index.tsx:118
 msgid "Display"
 msgstr ""
 
-#: src/blocks/content/index.tsx:164
+#: src/blocks/content/index.tsx:165
 msgid "Sheet"
 msgstr ""
 
-#: src/blocks/content/index.tsx:168
+#: src/blocks/content/index.tsx:169
 msgid "All sheets"
 msgstr ""
 
-#: src/blocks/content/index.tsx:185
+#: src/blocks/content/index.tsx:186
 msgid "The first row is a header"
 msgstr ""
 
-#: src/blocks/content/index.tsx:198
+#: src/blocks/content/index.tsx:199
+msgid "Keep the colours of the spreadsheet"
+msgstr ""
+
+#: src/blocks/content/index.tsx:203
+msgid ""
+"The background and text colours of the cells. When turned off, the table "
+"takes the colours of the website."
+msgstr ""
+
+#: src/blocks/content/index.tsx:216
 msgid "Show the names of the sheets"
 msgstr ""
 
-#: src/blocks/content/index.tsx:212
+#: src/blocks/content/index.tsx:230
 msgid "Maximum height"
 msgstr ""
 
-#: src/blocks/content/index.tsx:217
+#: src/blocks/content/index.tsx:235
 msgid ""
 "E.g. 600px. Longer tables can be scrolled. Leave empty to show the whole "
 "table."
 msgstr ""
 
-#: src/blocks/content/index.tsx:228
+#: src/blocks/content/index.tsx:246
 msgid "Show the name of the document"
 msgstr ""
 
-#: src/blocks/content/index.tsx:239
+#: src/blocks/content/index.tsx:257
 msgid "Show a link to Google Drive"
 msgstr ""
 
-#: src/blocks/content/index.tsx:249
+#: src/blocks/content/index.tsx:267
 msgid ""
 "The content is loaded from Google Drive and updated after the cache expires "
 "(see the advanced settings of the plugin). The document doesn’t need to be "

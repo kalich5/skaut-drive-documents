@@ -76,7 +76,7 @@ final class Drive_Fixtures {
 	 * @param list<array{name: string, html: string}> $parts The content.
 	 */
 	public static function content( string $file_id, string $kind, array $parts ): void {
-		set_transient( self::key( 'content_' . md5( $file_id . '|' . $kind ) ), array( 'v' => $parts ), HOUR_IN_SECONDS );
+		set_transient( self::key( 'content_v2_' . md5( $file_id . '|' . $kind ) ), array( 'v' => $parts ), HOUR_IN_SECONDS );
 	}
 
 	/**

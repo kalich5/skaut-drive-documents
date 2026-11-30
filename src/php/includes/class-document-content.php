@@ -30,7 +30,7 @@ final class Document_Content extends Html_Cleaner {
 			return '';
 		}
 
-		$styles = self::class_styles( $dom );
+		$styles = Css_Style::from_document( $dom );
 		$body   = $dom->getElementsByTagName( 'body' )->item( 0 );
 
 		if ( null === $body ) {

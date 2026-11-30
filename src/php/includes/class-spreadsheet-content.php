@@ -93,7 +93,7 @@ final class Spreadsheet_Content extends Html_Cleaner {
 	 * @return list<list<array{html: string, empty: bool, span: int}>>
 	 */
 	private static function rows( DOMDocument $dom ): array {
-		$styles = self::class_styles( $dom );
+		$styles = Css_Style::from_document( $dom );
 		$rows   = array();
 		$query  = ( new DOMXPath( $dom ) )->query( '//table//tbody/tr' );
 
@@ -116,8 +116,8 @@ final class Spreadsheet_Content extends Html_Cleaner {
 	/**
 	 * Converts a cell of a sheet.
 	 *
-	 * @param DOMElement                                                                     $cell The cell.
-	 * @param array<string, array{bold: bool, italic: bool, underline: bool, align: string}> $styles The formatting of the classes.
+	 * @param DOMElement                                                                                                        $cell The cell.
+	 * @param array<string, array{bold: bool, italic: bool, underline: bool, align: string, background: string, color: string}> $styles The formatting of the classes.
 	 *
 	 * @return array{html: string, empty: bool, span: int}
 	 */
@@ -129,7 +129,7 @@ final class Spreadsheet_Content extends Html_Cleaner {
 		}
 
 		$empty = '' === trim( wp_strip_all_tags( $content ) ) && ! str_contains( $content, '<img' );
-		$style = self::element_style( $cell, $styles );
+		$style = Css_Style::of_element( $cell, $styles );
 
 		return array(
 			'html'  => self::element( $cell, 'td', self::format( $content, $style ), $style ),

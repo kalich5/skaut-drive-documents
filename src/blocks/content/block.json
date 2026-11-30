@@ -16,6 +16,7 @@
 		"path": { "type": "array", "default": [], "items": { "type": "string" } },
 		"sheet": { "type": "string", "default": "" },
 		"headerRow": { "type": "boolean", "default": true },
+		"keepColors": { "type": "boolean", "default": true },
 		"showSheetNames": { "type": "boolean", "default": true },
 		"showTitle": { "type": "boolean", "default": false },
 		"showSource": { "type": "boolean", "default": false },
