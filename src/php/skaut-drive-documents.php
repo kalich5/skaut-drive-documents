@@ -17,6 +17,7 @@ Author URI:        https://github.com/skaut
 License:           MIT
 License URI:       https://github.com/skaut/skaut-google-drive-documents/blob/master/LICENSE
 Text Domain:       skaut-drive-documents
+Domain Path:       /languages
 
 MIT License
 

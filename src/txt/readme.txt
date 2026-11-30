@@ -72,6 +72,7 @@ The access is needed for sharing files from the block editor. The plugin never c
 * Preview of the files of a folder in a dialog on the page, download buttons, dates and sizes.
 * Sharing files with anyone with the link from the block editor.
 * Caching of folder content.
+* Czech translation included.
 * Fixed: folders with more than 1000 items were not listed completely.
 * Fixed: file names were not escaped.
 * Requires WordPress 7.0 and PHP 8.3.

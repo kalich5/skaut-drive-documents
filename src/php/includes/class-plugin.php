@@ -23,6 +23,7 @@ final class Plugin {
 	 */
 	public static function init(): void {
 		register_activation_hook( SGDD_FILE, array( self::class, 'activate' ) );
+		add_action( 'init', array( self::class, 'load_textdomain' ), 0 );
 		add_action( 'init', array( Options::class, 'init' ), 1 );
 		add_action( 'init', array( Blocks::class, 'register' ) );
 		add_action( 'rest_api_init', array( Rest_Controller::class, 'register_routes' ) );
@@ -51,6 +52,22 @@ final class Plugin {
 		}
 
 		set_transient( 'sgdd_activation_notice', true, 30 );
+	}
+
+	/**
+	 * Loads the translations bundled with the plugin.
+	 *
+	 * Translations from WordPress.org, if any, take precedence.
+	 */
+	public static function load_textdomain(): void {
+		load_plugin_textdomain( 'skaut-drive-documents', false, dirname( plugin_basename( SGDD_FILE ) ) . '/languages' );
+	}
+
+	/**
+	 * Returns the directory with the translations bundled with the plugin.
+	 */
+	public static function languages_dir(): string {
+		return SGDD_DIR . '/languages';
 	}
 
 	/**

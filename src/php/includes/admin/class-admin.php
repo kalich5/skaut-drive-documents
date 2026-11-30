@@ -128,7 +128,7 @@ final class Admin {
 		}
 
 		wp_enqueue_script( 'sgdd-root-selection', Plugin::url( 'build/admin/root-selection.js' ), $asset['dependencies'], $asset['version'], true );
-		wp_set_script_translations( 'sgdd-root-selection', 'skaut-drive-documents' );
+		wp_set_script_translations( 'sgdd-root-selection', 'skaut-drive-documents', Plugin::languages_dir() );
 		wp_add_inline_script(
 			'sgdd-root-selection',
 			'window.sgddRootSelection = ' . wp_json_encode(

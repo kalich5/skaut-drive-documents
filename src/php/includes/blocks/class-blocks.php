@@ -48,7 +48,7 @@ final class Blocks {
 			}
 
 			foreach ( array_merge( $block_type->editor_script_handles, $block_type->view_script_handles ) as $handle ) {
-				wp_set_script_translations( $handle, 'skaut-drive-documents' );
+				wp_set_script_translations( $handle, 'skaut-drive-documents', Plugin::languages_dir() );
 			}
 		}
 

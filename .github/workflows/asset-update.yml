@@ -13,6 +13,8 @@ jobs:
   deploy:
     name: "Upload assets & readme to wordpress.org"
     runs-on: ubuntu-latest
+    # Off until the plugin is published on WordPress.org, see release.yml.
+    if: ${{ vars.WPORG_DEPLOY == 'true' }}
     steps:
       - name: "Checkout"
         uses: actions/checkout@v7

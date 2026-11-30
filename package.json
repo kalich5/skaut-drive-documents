@@ -25,6 +25,8 @@
     "build:js": "wp-scripts build --webpack-src-dir=src/blocks --output-path=dist/build && wp-scripts build --webpack-src-dir=src/ts/admin --output-path=dist/build/admin root-selection=./root-selection.ts",
     "build:plugin": "node scripts/build-plugin.mjs",
     "clean": "rm -rf dist build",
+    "i18n:pot": "node scripts/i18n.mjs pot",
+    "i18n:update": "node scripts/i18n.mjs pot && node scripts/i18n-init.mjs cs_CZ",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:ts && npm run lint:php",
     "lint:css": "wp-scripts lint-style 'src/**/*.css'",
     "lint:js": "wp-scripts lint-js src scripts",
@@ -50,6 +52,7 @@
     "@wordpress/scripts": "^37.2.0",
     "@wordpress/server-side-render": "^7.2.0",
     "@wordpress/url": "^5.2.0",
+    "gettext-parser": "^8.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "typescript": "^5.9.3"

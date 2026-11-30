@@ -1,0 +1,647 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Skaut Drive Documents\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: skaut-drive-documents\n"
+
+#: src/php/includes/admin/class-admin.php:40
+#: src/php/includes/admin/class-admin.php:41
+msgid "Google Drive documents"
+msgstr ""
+
+#: src/php/includes/admin/class-admin.php:49
+#: src/php/includes/admin/class-admin.php:50
+msgid "Basic options"
+msgstr ""
+
+#: src/php/includes/admin/class-admin.php:57
+#: src/php/includes/admin/class-admin.php:58
+msgid "Advanced options"
+msgstr ""
+
+#: src/php/includes/admin/class-admin.php:102
+msgid "The cache has been cleared."
+msgstr ""
+
+#: src/php/includes/admin/class-admin.php:159
+#. translators: 1: Start of a link to the settings 2: End of the link to the settings 3: Start of a help link 4: End of the help link
+msgid ""
+"Skaut Drive Documents needs to be %1$sconfigured%2$s before it can be used. "
+"See the %3$sdocumentation%4$s for more information."
+msgstr ""
+
+#: src/php/includes/admin/class-admin.php:177
+msgid "Settings"
+msgstr ""
+
+#: src/php/includes/admin/class-advanced-settings-page.php:27
+msgid "Documents"
+msgstr ""
+
+#: src/php/includes/admin/class-advanced-settings-page.php:35
+msgid "Folders"
+msgstr ""
+
+#: src/php/includes/admin/class-advanced-settings-page.php:55
+msgid "These are the defaults used by the blocks. Each block can override them."
+msgstr ""
+
+#: src/php/includes/admin/class-advanced-settings-page.php:68
+msgid "Clear the cache now"
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:29
+msgid "Step 1: Access to Google Drive"
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:45
+msgid "Step 2: Root folder"
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:65
+#. translators: 1: Start of a help link 2: End of the help link
+msgid ""
+"See the %1$sdocumentation%2$s for more information about how to configure "
+"the plugin."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:84
+msgid "The plugin has access to Google Drive."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:85
+msgid "Revoke access"
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:92
+msgid ""
+"This website doesn’t use HTTPS. Google only accepts HTTPS redirect URIs "
+"(except for localhost), so granting access will fail. Switch the website to "
+"HTTPS first."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:97
+msgid ""
+"Create a project in the Google Cloud console and enable the Google Drive "
+"API in it."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:98
+msgid ""
+"Create an OAuth client ID of the type “Web application” with the values "
+"below."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:99
+msgid "Fill in the client ID and secret, save the changes and grant access."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:103
+msgid "Grant access"
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:111
+msgid ""
+"Choose the folder with the documents for this website. Only the documents "
+"in this folder and its subfolders can be shown on the website."
+msgstr ""
+
+#: src/php/includes/admin/class-oauth.php:46
+msgid "The authorization has expired. Please try again."
+msgstr ""
+
+#: src/php/includes/admin/class-oauth.php:48
+msgid "Google hasn't returned an authorization code. Please try again."
+msgstr ""
+
+#: src/php/includes/admin/class-oauth.php:54
+msgid "Access granted."
+msgstr ""
+
+#: src/php/includes/admin/class-oauth.php:72
+msgid "Access revoked."
+msgstr ""
+
+#: src/php/includes/admin/class-oauth.php:91
+msgid "Google has refused the authorization:"
+msgstr ""
+
+#: src/php/includes/admin/class-oauth.php:99
+msgid "Google hasn't provided a refresh token. Please try again."
+msgstr ""
+
+#: src/php/includes/admin/class-oauth.php:115
+#. translators: %s: Link to the Google Cloud console
+msgid ""
+"Google Drive API is not enabled. Please enable it at %s and try again after "
+"a while."
+msgstr ""
+
+#: src/php/includes/admin/class-oauth.php:125
+#: src/php/includes/admin/class-oauth.php:127
+msgid "An unknown error has been encountered:"
+msgstr ""
+
+#: src/php/includes/blocks/class-document-block.php:35
+msgid "Document"
+msgstr ""
+
+#: src/php/includes/blocks/class-document-block.php:59
+msgid ""
+"To edit the document, sign in to a Google account which has been given edit "
+"access to it."
+msgstr ""
+
+#: src/php/includes/blocks/class-document-block.php:111
+msgid "Open"
+msgstr ""
+
+#: src/php/includes/blocks/class-document-block.php:115
+msgid "Download"
+msgstr ""
+
+#: src/php/includes/blocks/class-document-block.php:119
+msgid "Edit in Google"
+msgstr ""
+
+#: src/php/includes/blocks/class-folder-block.php:92
+msgid "This folder is empty."
+msgstr ""
+
+#: src/php/includes/blocks/class-folder-block.php:164
+msgid "Download %s"
+msgstr ""
+
+#: src/php/includes/blocks/class-markup.php:93
+msgid "Drive Documents:"
+msgstr ""
+
+#: src/php/includes/class-drive.php:172
+#: src/php/includes/rest/class-rest-controller.php:185
+msgid "My Drive"
+msgstr ""
+
+#: src/php/includes/class-options.php:106
+msgid "Authorised domain"
+msgstr ""
+
+#: src/php/includes/class-options.php:107
+msgid "Authorised JavaScript origin"
+msgstr ""
+
+#: src/php/includes/class-options.php:108
+msgid "Authorised redirect URI"
+msgstr ""
+
+#: src/php/includes/class-options.php:109
+msgid "Client ID"
+msgstr ""
+
+#: src/php/includes/class-options.php:110
+msgid "Client secret"
+msgstr ""
+
+#: src/php/includes/class-options.php:112
+msgid "Root folder"
+msgstr ""
+
+#: src/php/includes/class-options.php:119
+msgid "Default document height"
+msgstr ""
+
+#: src/php/includes/class-options.php:120
+msgid "A CSS length, e.g. 640px or 80vh. A number without a unit is in pixels."
+msgstr ""
+
+#: src/php/includes/class-options.php:126
+#: src/blocks/folder/index.tsx:130
+msgid "List"
+msgstr ""
+
+#: src/php/includes/class-options.php:127
+#: src/blocks/folder/index.tsx:134
+msgid "Grid"
+msgstr ""
+
+#: src/php/includes/class-options.php:131
+msgid "Default folder layout"
+msgstr ""
+
+#: src/php/includes/class-options.php:139
+msgid "Default file ordering"
+msgstr ""
+
+#: src/php/includes/class-options.php:146
+msgid "Cache folder content (minutes)"
+msgstr ""
+
+#: src/php/includes/class-options.php:147
+msgid ""
+"Folder content is loaded from Google Drive at most this often. Use 0 to "
+"always load it."
+msgstr ""
+
+#: src/php/includes/class-options.php:158
+msgid "Name (A to Z)"
+msgstr ""
+
+#: src/php/includes/class-options.php:159
+msgid "Name (Z to A)"
+msgstr ""
+
+#: src/php/includes/class-options.php:160
+msgid "Newest first"
+msgstr ""
+
+#: src/php/includes/class-options.php:161
+msgid "Oldest first"
+msgstr ""
+
+#: src/php/includes/class-plugin.php:46
+#. translators: %s: A list of PHP extensions
+msgid ""
+"Skaut Drive Documents needs these PHP extensions, which this server lacks: "
+"%s."
+msgstr ""
+
+#: src/php/includes/exceptions/class-api-exception.php:29
+msgid ""
+"The maximum number of requests to Google Drive has been exceeded. Please "
+"try again in a minute."
+msgstr ""
+
+#: src/php/includes/exceptions/class-api-exception.php:31
+msgid "Google Drive returned an error: %s"
+msgstr ""
+
+#: src/php/includes/exceptions/class-not-authorized-exception.php:22
+msgid ""
+"Skaut Drive Documents hasn't been granted access to Google Drive yet, or "
+"the access has expired. Please configure the plugin."
+msgstr ""
+
+#: src/php/includes/exceptions/class-not-found-exception.php:22
+msgid ""
+"The file or folder wasn't found in Google Drive. It may have been deleted "
+"or moved."
+msgstr ""
+
+#: src/php/includes/exceptions/class-outside-root-exception.php:22
+msgid ""
+"The file or folder is not inside the root folder chosen in the plugin "
+"settings."
+msgstr ""
+
+#: src/blocks/document/index.tsx:86
+msgid "Drive document"
+msgstr ""
+
+#: src/blocks/document/index.tsx:87
+msgid ""
+"Show a PDF, Word, Excel, PowerPoint or a Google Docs, Sheets or Slides file "
+"from Google Drive."
+msgstr ""
+
+#: src/blocks/document/index.tsx:96
+msgid "Choose from Google Drive"
+msgstr ""
+
+#: src/blocks/document/index.tsx:112
+#: src/blocks/folder/index.tsx:113
+msgid "Replace"
+msgstr ""
+
+#: src/blocks/document/index.tsx:117
+#: src/blocks/folder/index.tsx:118
+msgid "Display"
+msgstr ""
+
+#: src/blocks/document/index.tsx:121
+msgid "Show as"
+msgstr ""
+
+#: src/blocks/document/index.tsx:125
+msgid "Embedded preview"
+msgstr ""
+
+#: src/blocks/document/index.tsx:134
+msgid "Embedded editor"
+msgstr ""
+
+#: src/blocks/document/index.tsx:143
+msgid "Link only"
+msgstr ""
+
+#: src/blocks/document/index.tsx:157
+msgid ""
+"Only visitors signed in to a Google account with edit access to the "
+"document can edit it. Others see it read-only or are asked to sign in."
+msgstr ""
+
+#: src/blocks/document/index.tsx:168
+msgid "Height"
+msgstr ""
+
+#: src/blocks/document/index.tsx:171
+msgid "E.g. 640px or 80vh. Leave empty for the default."
+msgstr ""
+
+#: src/blocks/document/index.tsx:183
+msgid "Show the header with the name"
+msgstr ""
+
+#: src/blocks/document/index.tsx:195
+msgid "Show the “Open” button"
+msgstr ""
+
+#: src/blocks/document/index.tsx:206
+msgid "Show the “Download” button"
+msgstr ""
+
+#: src/blocks/document/index.tsx:218
+msgid "Show the “Edit in Google” button"
+msgstr ""
+
+#: src/blocks/document/index.tsx:222
+msgid "For visitors who have edit access to the document in Google Drive."
+msgstr ""
+
+#: src/blocks/folder/index.tsx:86
+msgid "Drive folder"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:87
+msgid "Show the files of a Google Drive folder as a list or a grid, with previews."
+msgstr ""
+
+#: src/blocks/folder/index.tsx:96
+msgid "Choose a folder"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:122
+msgid "Layout"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:126
+#: src/blocks/folder/index.tsx:167
+msgid "Default"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:148
+msgid "Columns"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:160
+msgid "Order files by"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:177
+msgid "Clicking a file"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:184
+msgid "Shows a preview on the page"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:191
+msgid "Opens it in Google Drive"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:206
+msgid "Show the folder name"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:217
+msgid "Show subfolders"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:228
+msgid "Show the date of the last change"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:239
+msgid "Show the file size"
+msgstr ""
+
+#: src/blocks/folder/index.tsx:250
+msgid "Show download buttons"
+msgstr ""
+
+#: src/blocks/folder/view.ts:20
+msgid "Open in Google Drive"
+msgstr ""
+
+#: src/blocks/folder/view.ts:24
+msgid "Close"
+msgstr ""
+
+#: src/blocks/legacy/index.tsx:73
+msgid ""
+"This block is from an older version of the plugin. Convert it to get the "
+"new features. The file name of a converted document is shown after you "
+"choose the file again."
+msgstr ""
+
+#: src/blocks/legacy/index.tsx:86
+msgid "Convert"
+msgstr ""
+
+#: src/ts/admin/root-selection.ts:58
+msgid "Loading…"
+msgstr ""
+
+#: src/ts/admin/root-selection.ts:75
+msgid "Selected folder"
+msgstr ""
+
+#: src/ts/admin/root-selection.ts:80
+msgid "Drives"
+msgstr ""
+
+#: src/ts/admin/root-selection.ts:107
+#: src/ts/editor/FileBrowser.tsx:133
+msgid "There are no subfolders here."
+msgstr ""
+
+#: src/ts/admin/root-selection.ts:134
+msgid "Root folder:"
+msgstr ""
+
+#: src/ts/admin/root-selection.ts:137
+msgid "Choose a drive."
+msgstr ""
+
+#: src/ts/admin/root-selection.ts:151
+msgid "Start from the list of drives"
+msgstr ""
+
+#: src/ts/editor/FileBrowser.tsx:71
+msgid "Choose a file from Google Drive"
+msgstr ""
+
+#: src/ts/editor/FileBrowser.tsx:75
+msgid "Choose a folder from Google Drive"
+msgstr ""
+
+#: src/ts/editor/FileBrowser.tsx:85
+msgid "Folder path"
+msgstr ""
+
+#: src/ts/editor/FileBrowser.tsx:108
+#: src/ts/editor/FileBrowser.tsx:109
+msgid "Search in this folder"
+msgstr ""
+
+#: src/ts/editor/FileBrowser.tsx:129
+msgid "There are no files here."
+msgstr ""
+
+#: src/ts/editor/FileBrowser.tsx:180
+#. translators: %s: The name of a folder
+msgid "Choose “%s”"
+msgstr ""
+
+#: src/ts/editor/NotConfigured.tsx:12
+msgid "Google Drive is not connected"
+msgstr ""
+
+#: src/ts/editor/NotConfigured.tsx:18
+msgid "Connect the website to Google Drive in the plugin settings first."
+msgstr ""
+
+#: src/ts/editor/NotConfigured.tsx:22
+msgid "Ask the administrator of the website to connect it to Google Drive."
+msgstr ""
+
+#: src/ts/editor/NotConfigured.tsx:30
+msgid "Open the settings"
+msgstr ""
+
+#: src/ts/editor/SharingPanel.tsx:52
+msgid "Sharing"
+msgstr ""
+
+#: src/ts/editor/SharingPanel.tsx:64
+msgid "Anyone with the link can view this folder."
+msgstr ""
+
+#: src/ts/editor/SharingPanel.tsx:68
+msgid "Anyone with the link can view this file."
+msgstr ""
+
+#: src/ts/editor/SharingPanel.tsx:78
+msgid ""
+"The folder is not shared publicly. Visitors of the website will see the "
+"list of files, but they won’t be able to open them."
+msgstr ""
+
+#: src/ts/editor/SharingPanel.tsx:82
+msgid ""
+"The file is not shared publicly. Visitors of the website won’t be able to "
+"see it."
+msgstr ""
+
+#: src/ts/editor/SharingPanel.tsx:104
+msgid "Share the folder and its files with anyone with the link"
+msgstr ""
+
+#: src/ts/editor/SharingPanel.tsx:108
+msgid "Share with anyone with the link"
+msgstr ""
+
+#: src/blocks/document/block.json
+msgctxt "block title"
+msgid "Drive document"
+msgstr ""
+
+#: src/blocks/folder/block.json
+msgctxt "block title"
+msgid "Drive folder"
+msgstr ""
+
+#: src/blocks/legacy/block.json
+msgctxt "block title"
+msgid "Google Drive Documents (old)"
+msgstr ""
+
+#: src/blocks/document/block.json
+msgctxt "block description"
+msgid ""
+"Show a PDF, Word, Excel, PowerPoint or a Google Docs, Sheets or Slides file "
+"from Google Drive."
+msgstr ""
+
+#: src/blocks/folder/block.json
+msgctxt "block description"
+msgid "Show the files of a Google Drive folder as a list or a grid, with previews."
+msgstr ""
+
+#: src/blocks/legacy/block.json
+msgctxt "block description"
+msgid ""
+"A block from version 1 of the plugin. Convert it to a Drive document or "
+"Drive folder block."
+msgstr ""
+
+#: src/blocks/document/block.json
+#: src/blocks/folder/block.json
+msgctxt "block keyword"
+msgid "google"
+msgstr ""
+
+#: src/blocks/document/block.json
+#: src/blocks/folder/block.json
+msgctxt "block keyword"
+msgid "drive"
+msgstr ""
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "pdf"
+msgstr ""
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "docs"
+msgstr ""
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "sheets"
+msgstr ""
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "slides"
+msgstr ""
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "word"
+msgstr ""
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "excel"
+msgstr ""
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "powerpoint"
+msgstr ""
+
+#: src/blocks/folder/block.json
+msgctxt "block keyword"
+msgid "folder"
+msgstr ""
+
+#: src/blocks/folder/block.json
+msgctxt "block keyword"
+msgid "files"
+msgstr ""
+
+#: src/blocks/folder/block.json
+msgctxt "block keyword"
+msgid "documents"
+msgstr ""

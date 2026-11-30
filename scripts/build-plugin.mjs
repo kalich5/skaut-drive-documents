@@ -14,6 +14,11 @@ cpSync( 'src/txt/readme.txt', 'dist/readme.txt' );
 cpSync( 'LICENSE', 'dist/license.txt' );
 cpSync( 'src/png/icon.png', 'dist/admin/icon.png' );
 
+// The translations bundled with the plugin, compiled from languages/*.po.
+rmSync( 'dist/languages', { recursive: true, force: true } );
+mkdirSync( 'dist/languages', { recursive: true } );
+run( 'node', [ 'scripts/i18n.mjs', 'compile' ] );
+
 // Prefix the runtime dependencies.
 rmSync( 'build/scoped', { recursive: true, force: true } );
 run( scoper, [
