@@ -4,6 +4,8 @@ name: "CI"
   push:
     branches: "**"
   pull_request:
+  # Run manually on the default branch to get the plugin ZIP, see the "Upload plugin ZIP" step.
+  workflow_dispatch:
 env:
   php-version: 8.4
   cache-version: 1
@@ -71,6 +73,26 @@ jobs:
         with:
           name: "build-artifact"
           path: dist
+          # Only used by the other jobs of this run, so it isn't kept, to save the storage of the repository.
+          retention-days: 1
+
+      - name: "Prepare plugin package"
+        id: package
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch }}
+        run: |
+          mkdir -p package
+          cp -r dist package/skaut-drive-documents
+          echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      # Only when run manually on the default branch, to save the storage of the repository.
+      # The downloaded artifact is a ZIP with the plugin folder inside, ready to be uploaded in WordPress (Plugins > Add New > Upload Plugin).
+      - name: "Upload plugin ZIP"
+        if: ${{ steps.package.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: "skaut-drive-documents.${{ steps.package.outputs.version }}"
+          path: package
+          retention-days: 30
 
   lint:
     name: "Lint"

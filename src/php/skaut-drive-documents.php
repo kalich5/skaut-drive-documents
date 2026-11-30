@@ -72,6 +72,10 @@ require_once __DIR__ . '/includes/class-options.php';
 
 require_once __DIR__ . '/includes/class-google-client.php';
 require_once __DIR__ . '/includes/class-drive-file.php';
+require_once __DIR__ . '/includes/class-css-style.php';
+require_once __DIR__ . '/includes/class-html-cleaner.php';
+require_once __DIR__ . '/includes/class-document-content.php';
+require_once __DIR__ . '/includes/class-spreadsheet-content.php';
 require_once __DIR__ . '/includes/class-drive.php';
 
 require_once __DIR__ . '/includes/admin/class-oauth.php';
@@ -84,6 +88,7 @@ require_once __DIR__ . '/includes/rest/class-rest-controller.php';
 require_once __DIR__ . '/includes/blocks/class-markup.php';
 require_once __DIR__ . '/includes/blocks/class-document-block.php';
 require_once __DIR__ . '/includes/blocks/class-folder-block.php';
+require_once __DIR__ . '/includes/blocks/class-content-block.php';
 require_once __DIR__ . '/includes/blocks/class-legacy-block.php';
 require_once __DIR__ . '/includes/blocks/class-blocks.php';
 

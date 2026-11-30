@@ -154,6 +154,15 @@ msgstr ""
 msgid "An unknown error has been encountered:"
 msgstr "Došlo k neznámé chybě:"
 
+#: src/php/includes/blocks/class-content-block.php:59
+#: src/blocks/folder/view.ts:20
+msgid "Open in Google Drive"
+msgstr "Otevřít na Google Disku"
+
+#: src/php/includes/blocks/class-content-block.php:91
+msgid "The spreadsheet is empty."
+msgstr "Tabulka je prázdná."
+
 #: src/php/includes/blocks/class-document-block.php:35
 msgid "Document"
 msgstr "Dokument"
@@ -190,8 +199,8 @@ msgstr "Stáhnout %s"
 msgid "Drive Documents:"
 msgstr "Google Disk dokumenty:"
 
-#: src/php/includes/class-drive.php:172
-#: src/php/includes/rest/class-rest-controller.php:185
+#: src/php/includes/class-drive.php:173
+#: src/php/includes/rest/class-rest-controller.php:216
 msgid "My Drive"
 msgstr "Můj disk"
 
@@ -316,6 +325,92 @@ msgid ""
 "settings."
 msgstr "Soubor nebo složka nejsou v kořenové složce vybrané v nastavení pluginu."
 
+#: src/blocks/content/index.tsx:121
+msgid "Drive document content"
+msgstr "Obsah dokumentu z Disku"
+
+#: src/blocks/content/index.tsx:125
+msgid ""
+"Show the content of a Google Docs document or a Google Sheets spreadsheet "
+"directly in the page, read-only, in the style of the website."
+msgstr ""
+"Zobrazí obsah Google dokumentu nebo tabulky přímo na stránce, jen pro čtení "
+"a ve stylu webu."
+
+#: src/blocks/content/index.tsx:134
+#: src/blocks/document/index.tsx:96
+msgid "Choose from Google Drive"
+msgstr "Vybrat z Google Disku"
+
+#: src/blocks/content/index.tsx:150
+#: src/blocks/document/index.tsx:112
+#: src/blocks/folder/index.tsx:113
+msgid "Replace"
+msgstr "Nahradit"
+
+#: src/blocks/content/index.tsx:155
+#: src/blocks/document/index.tsx:117
+#: src/blocks/folder/index.tsx:118
+msgid "Display"
+msgstr "Zobrazení"
+
+#: src/blocks/content/index.tsx:165
+msgid "Sheet"
+msgstr "List"
+
+#: src/blocks/content/index.tsx:169
+msgid "All sheets"
+msgstr "Všechny listy"
+
+#: src/blocks/content/index.tsx:186
+msgid "The first row is a header"
+msgstr "První řádek je záhlaví"
+
+#: src/blocks/content/index.tsx:199
+msgid "Keep the colours of the spreadsheet"
+msgstr "Zachovat barvy z tabulky"
+
+#: src/blocks/content/index.tsx:203
+msgid ""
+"The background and text colours of the cells. When turned off, the table "
+"takes the colours of the website."
+msgstr ""
+"Barvy pozadí a písma buněk. Když je volba vypnutá, tabulka převezme barvy "
+"webu."
+
+#: src/blocks/content/index.tsx:216
+msgid "Show the names of the sheets"
+msgstr "Zobrazit názvy listů"
+
+#: src/blocks/content/index.tsx:230
+msgid "Maximum height"
+msgstr "Maximální výška"
+
+#: src/blocks/content/index.tsx:235
+msgid ""
+"E.g. 600px. Longer tables can be scrolled. Leave empty to show the whole "
+"table."
+msgstr ""
+"Např. 600px. Delší tabulky půjde posouvat. Prázdné pole znamená zobrazit "
+"celou tabulku."
+
+#: src/blocks/content/index.tsx:246
+msgid "Show the name of the document"
+msgstr "Zobrazit název dokumentu"
+
+#: src/blocks/content/index.tsx:257
+msgid "Show a link to Google Drive"
+msgstr "Zobrazit odkaz na Google Disk"
+
+#: src/blocks/content/index.tsx:267
+msgid ""
+"The content is loaded from Google Drive and updated after the cache expires "
+"(see the advanced settings of the plugin). The document doesn’t need to be "
+"shared publicly."
+msgstr ""
+"Obsah se načítá z Google Disku a aktualizuje se po vypršení mezipaměti (viz "
+"pokročilé nastavení pluginu). Dokument nemusí být veřejně sdílený."
+
 #: src/blocks/document/index.tsx:86
 msgid "Drive document"
 msgstr "Dokument z Disku"
@@ -327,20 +422,6 @@ msgid ""
 msgstr ""
 "Zobrazí PDF, Word, Excel, PowerPoint nebo Google dokument, tabulku či "
 "prezentaci z Google Disku."
-
-#: src/blocks/document/index.tsx:96
-msgid "Choose from Google Drive"
-msgstr "Vybrat z Google Disku"
-
-#: src/blocks/document/index.tsx:112
-#: src/blocks/folder/index.tsx:113
-msgid "Replace"
-msgstr "Nahradit"
-
-#: src/blocks/document/index.tsx:117
-#: src/blocks/folder/index.tsx:118
-msgid "Display"
-msgstr "Zobrazení"
 
 #: src/blocks/document/index.tsx:121
 msgid "Show as"
@@ -456,10 +537,6 @@ msgstr "Zobrazit velikost souboru"
 msgid "Show download buttons"
 msgstr "Zobrazit tlačítka pro stažení"
 
-#: src/blocks/folder/view.ts:20
-msgid "Open in Google Drive"
-msgstr "Otevřít na Google Disku"
-
 #: src/blocks/folder/view.ts:24
 msgid "Close"
 msgstr "Zavřít"
@@ -491,7 +568,7 @@ msgid "Drives"
 msgstr "Disky"
 
 #: src/ts/admin/root-selection.ts:107
-#: src/ts/editor/FileBrowser.tsx:133
+#: src/ts/editor/FileBrowser.tsx:144
 msgid "There are no subfolders here."
 msgstr "Nejsou tu žádné podsložky."
 
@@ -507,28 +584,28 @@ msgstr "Vyberte disk."
 msgid "Start from the list of drives"
 msgstr "Začít od seznamu disků"
 
-#: src/ts/editor/FileBrowser.tsx:71
+#: src/ts/editor/FileBrowser.tsx:82
 msgid "Choose a file from Google Drive"
 msgstr "Vyberte soubor z Google Disku"
 
-#: src/ts/editor/FileBrowser.tsx:75
+#: src/ts/editor/FileBrowser.tsx:86
 msgid "Choose a folder from Google Drive"
 msgstr "Vyberte složku z Google Disku"
 
-#: src/ts/editor/FileBrowser.tsx:85
+#: src/ts/editor/FileBrowser.tsx:96
 msgid "Folder path"
 msgstr "Cesta ke složce"
 
-#: src/ts/editor/FileBrowser.tsx:108
-#: src/ts/editor/FileBrowser.tsx:109
+#: src/ts/editor/FileBrowser.tsx:119
+#: src/ts/editor/FileBrowser.tsx:120
 msgid "Search in this folder"
 msgstr "Hledat v této složce"
 
-#: src/ts/editor/FileBrowser.tsx:129
+#: src/ts/editor/FileBrowser.tsx:140
 msgid "There are no files here."
 msgstr "Nejsou tu žádné soubory."
 
-#: src/ts/editor/FileBrowser.tsx:180
+#: src/ts/editor/FileBrowser.tsx:191
 #. translators: %s: The name of a folder
 msgid "Choose “%s”"
 msgstr "Vybrat „%s“"
@@ -583,6 +660,11 @@ msgstr "Sdílet složku a její soubory s kýmkoli s odkazem"
 msgid "Share with anyone with the link"
 msgstr "Sdílet s kýmkoli s odkazem"
 
+#: src/blocks/content/block.json
+msgctxt "block title"
+msgid "Drive document content"
+msgstr "Obsah dokumentu z Disku"
+
 #: src/blocks/document/block.json
 msgctxt "block title"
 msgid "Drive document"
@@ -597,6 +679,15 @@ msgstr "Složka z Disku"
 msgctxt "block title"
 msgid "Google Drive Documents (old)"
 msgstr "Google Disk dokumenty (starý blok)"
+
+#: src/blocks/content/block.json
+msgctxt "block description"
+msgid ""
+"Show the content of a Google Docs document or a Google Sheets spreadsheet "
+"directly in the page, read-only, in the style of the website."
+msgstr ""
+"Zobrazí obsah Google dokumentu nebo tabulky přímo na stránce, jen pro čtení "
+"a ve stylu webu."
 
 #: src/blocks/document/block.json
 msgctxt "block description"
@@ -621,32 +712,46 @@ msgstr ""
 "Blok z verze 1 pluginu. Převeďte ho na blok Dokument z Disku nebo Složka z "
 "Disku."
 
+#: src/blocks/content/block.json
 #: src/blocks/document/block.json
 #: src/blocks/folder/block.json
 msgctxt "block keyword"
 msgid "google"
 msgstr "google"
 
+#: src/blocks/content/block.json
 #: src/blocks/document/block.json
 #: src/blocks/folder/block.json
 msgctxt "block keyword"
 msgid "drive"
 msgstr "disk"
 
-#: src/blocks/document/block.json
-msgctxt "block keyword"
-msgid "pdf"
-msgstr "pdf"
-
+#: src/blocks/content/block.json
 #: src/blocks/document/block.json
 msgctxt "block keyword"
 msgid "docs"
 msgstr "dokumenty"
 
+#: src/blocks/content/block.json
 #: src/blocks/document/block.json
 msgctxt "block keyword"
 msgid "sheets"
 msgstr "tabulky"
+
+#: src/blocks/content/block.json
+msgctxt "block keyword"
+msgid "table"
+msgstr "tabulka"
+
+#: src/blocks/content/block.json
+msgctxt "block keyword"
+msgid "spreadsheet"
+msgstr "tabulka"
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "pdf"
+msgstr "pdf"
 
 #: src/blocks/document/block.json
 msgctxt "block keyword"

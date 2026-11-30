@@ -143,6 +143,15 @@ msgstr ""
 msgid "An unknown error has been encountered:"
 msgstr ""
 
+#: src/php/includes/blocks/class-content-block.php:59
+#: src/blocks/folder/view.ts:20
+msgid "Open in Google Drive"
+msgstr ""
+
+#: src/php/includes/blocks/class-content-block.php:91
+msgid "The spreadsheet is empty."
+msgstr ""
+
 #: src/php/includes/blocks/class-document-block.php:35
 msgid "Document"
 msgstr ""
@@ -177,8 +186,8 @@ msgstr ""
 msgid "Drive Documents:"
 msgstr ""
 
-#: src/php/includes/class-drive.php:172
-#: src/php/includes/rest/class-rest-controller.php:185
+#: src/php/includes/class-drive.php:173
+#: src/php/includes/rest/class-rest-controller.php:216
 msgid "My Drive"
 msgstr ""
 
@@ -293,6 +302,84 @@ msgid ""
 "settings."
 msgstr ""
 
+#: src/blocks/content/index.tsx:121
+msgid "Drive document content"
+msgstr ""
+
+#: src/blocks/content/index.tsx:125
+msgid ""
+"Show the content of a Google Docs document or a Google Sheets spreadsheet "
+"directly in the page, read-only, in the style of the website."
+msgstr ""
+
+#: src/blocks/content/index.tsx:134
+#: src/blocks/document/index.tsx:96
+msgid "Choose from Google Drive"
+msgstr ""
+
+#: src/blocks/content/index.tsx:150
+#: src/blocks/document/index.tsx:112
+#: src/blocks/folder/index.tsx:113
+msgid "Replace"
+msgstr ""
+
+#: src/blocks/content/index.tsx:155
+#: src/blocks/document/index.tsx:117
+#: src/blocks/folder/index.tsx:118
+msgid "Display"
+msgstr ""
+
+#: src/blocks/content/index.tsx:165
+msgid "Sheet"
+msgstr ""
+
+#: src/blocks/content/index.tsx:169
+msgid "All sheets"
+msgstr ""
+
+#: src/blocks/content/index.tsx:186
+msgid "The first row is a header"
+msgstr ""
+
+#: src/blocks/content/index.tsx:199
+msgid "Keep the colours of the spreadsheet"
+msgstr ""
+
+#: src/blocks/content/index.tsx:203
+msgid ""
+"The background and text colours of the cells. When turned off, the table "
+"takes the colours of the website."
+msgstr ""
+
+#: src/blocks/content/index.tsx:216
+msgid "Show the names of the sheets"
+msgstr ""
+
+#: src/blocks/content/index.tsx:230
+msgid "Maximum height"
+msgstr ""
+
+#: src/blocks/content/index.tsx:235
+msgid ""
+"E.g. 600px. Longer tables can be scrolled. Leave empty to show the whole "
+"table."
+msgstr ""
+
+#: src/blocks/content/index.tsx:246
+msgid "Show the name of the document"
+msgstr ""
+
+#: src/blocks/content/index.tsx:257
+msgid "Show a link to Google Drive"
+msgstr ""
+
+#: src/blocks/content/index.tsx:267
+msgid ""
+"The content is loaded from Google Drive and updated after the cache expires "
+"(see the advanced settings of the plugin). The document doesn’t need to be "
+"shared publicly."
+msgstr ""
+
 #: src/blocks/document/index.tsx:86
 msgid "Drive document"
 msgstr ""
@@ -301,20 +388,6 @@ msgstr ""
 msgid ""
 "Show a PDF, Word, Excel, PowerPoint or a Google Docs, Sheets or Slides file "
 "from Google Drive."
-msgstr ""
-
-#: src/blocks/document/index.tsx:96
-msgid "Choose from Google Drive"
-msgstr ""
-
-#: src/blocks/document/index.tsx:112
-#: src/blocks/folder/index.tsx:113
-msgid "Replace"
-msgstr ""
-
-#: src/blocks/document/index.tsx:117
-#: src/blocks/folder/index.tsx:118
-msgid "Display"
 msgstr ""
 
 #: src/blocks/document/index.tsx:121
@@ -428,10 +501,6 @@ msgstr ""
 msgid "Show download buttons"
 msgstr ""
 
-#: src/blocks/folder/view.ts:20
-msgid "Open in Google Drive"
-msgstr ""
-
 #: src/blocks/folder/view.ts:24
 msgid "Close"
 msgstr ""
@@ -460,7 +529,7 @@ msgid "Drives"
 msgstr ""
 
 #: src/ts/admin/root-selection.ts:107
-#: src/ts/editor/FileBrowser.tsx:133
+#: src/ts/editor/FileBrowser.tsx:144
 msgid "There are no subfolders here."
 msgstr ""
 
@@ -476,28 +545,28 @@ msgstr ""
 msgid "Start from the list of drives"
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:71
+#: src/ts/editor/FileBrowser.tsx:82
 msgid "Choose a file from Google Drive"
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:75
+#: src/ts/editor/FileBrowser.tsx:86
 msgid "Choose a folder from Google Drive"
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:85
+#: src/ts/editor/FileBrowser.tsx:96
 msgid "Folder path"
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:108
-#: src/ts/editor/FileBrowser.tsx:109
+#: src/ts/editor/FileBrowser.tsx:119
+#: src/ts/editor/FileBrowser.tsx:120
 msgid "Search in this folder"
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:129
+#: src/ts/editor/FileBrowser.tsx:140
 msgid "There are no files here."
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:180
+#: src/ts/editor/FileBrowser.tsx:191
 #. translators: %s: The name of a folder
 msgid "Choose “%s”"
 msgstr ""
@@ -550,6 +619,11 @@ msgstr ""
 msgid "Share with anyone with the link"
 msgstr ""
 
+#: src/blocks/content/block.json
+msgctxt "block title"
+msgid "Drive document content"
+msgstr ""
+
 #: src/blocks/document/block.json
 msgctxt "block title"
 msgid "Drive document"
@@ -563,6 +637,13 @@ msgstr ""
 #: src/blocks/legacy/block.json
 msgctxt "block title"
 msgid "Google Drive Documents (old)"
+msgstr ""
+
+#: src/blocks/content/block.json
+msgctxt "block description"
+msgid ""
+"Show the content of a Google Docs document or a Google Sheets spreadsheet "
+"directly in the page, read-only, in the style of the website."
 msgstr ""
 
 #: src/blocks/document/block.json
@@ -584,31 +665,45 @@ msgid ""
 "Drive folder block."
 msgstr ""
 
+#: src/blocks/content/block.json
 #: src/blocks/document/block.json
 #: src/blocks/folder/block.json
 msgctxt "block keyword"
 msgid "google"
 msgstr ""
 
+#: src/blocks/content/block.json
 #: src/blocks/document/block.json
 #: src/blocks/folder/block.json
 msgctxt "block keyword"
 msgid "drive"
 msgstr ""
 
-#: src/blocks/document/block.json
-msgctxt "block keyword"
-msgid "pdf"
-msgstr ""
-
+#: src/blocks/content/block.json
 #: src/blocks/document/block.json
 msgctxt "block keyword"
 msgid "docs"
 msgstr ""
 
+#: src/blocks/content/block.json
 #: src/blocks/document/block.json
 msgctxt "block keyword"
 msgid "sheets"
+msgstr ""
+
+#: src/blocks/content/block.json
+msgctxt "block keyword"
+msgid "table"
+msgstr ""
+
+#: src/blocks/content/block.json
+msgctxt "block keyword"
+msgid "spreadsheet"
+msgstr ""
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "pdf"
 msgstr ""
 
 #: src/blocks/document/block.json

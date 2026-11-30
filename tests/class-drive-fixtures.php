@@ -60,6 +60,26 @@ final class Drive_Fixtures {
 	}
 
 	/**
+	 * Puts the real ID of My Drive in the cache.
+	 *
+	 * @param string $id The ID.
+	 */
+	public static function my_drive( string $id ): void {
+		set_transient( self::key( 'my_drive_id' ), array( 'v' => $id ), HOUR_IN_SECONDS );
+	}
+
+	/**
+	 * Puts the converted content of a document or a spreadsheet in the cache.
+	 *
+	 * @param string                                  $file_id The ID of the file.
+	 * @param string                                  $kind The kind of the file.
+	 * @param list<array{name: string, html: string}> $parts The content.
+	 */
+	public static function content( string $file_id, string $kind, array $parts ): void {
+		set_transient( self::key( 'content_v2_' . md5( $file_id . '|' . $kind ) ), array( 'v' => $parts ), HOUR_IN_SECONDS );
+	}
+
+	/**
 	 * Returns some files of different kinds.
 	 *
 	 * @return list<Drive_File>

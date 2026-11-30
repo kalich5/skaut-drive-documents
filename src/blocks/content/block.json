@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "skaut-drive-documents/content",
+	"version": "2.0.0",
+	"title": "Drive document content",
+	"category": "embed",
+	"icon": "media-spreadsheet",
+	"description": "Show the content of a Google Docs document or a Google Sheets spreadsheet directly in the page, read-only, in the style of the website.",
+	"keywords": [ "google", "drive", "docs", "sheets", "table", "spreadsheet" ],
+	"textdomain": "skaut-drive-documents",
+	"attributes": {
+		"fileId": { "type": "string", "default": "" },
+		"fileName": { "type": "string", "default": "" },
+		"mimeType": { "type": "string", "default": "" },
+		"path": { "type": "array", "default": [], "items": { "type": "string" } },
+		"sheet": { "type": "string", "default": "" },
+		"headerRow": { "type": "boolean", "default": true },
+		"keepColors": { "type": "boolean", "default": true },
+		"showSheetNames": { "type": "boolean", "default": true },
+		"showTitle": { "type": "boolean", "default": false },
+		"showSource": { "type": "boolean", "default": false },
+		"maxHeight": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true },
+		"color": { "background": true, "text": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.tsx",
+	"style": "sgdd-blocks",
+	"editorStyle": "file:./index.css"
+}

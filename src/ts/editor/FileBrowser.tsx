@@ -17,11 +17,19 @@ interface Props {
 	type: 'file' | 'folder';
 	/** The path to open first, starting with the root folder. */
 	initialPath: Array< string >;
+	/** The kinds of files which can be chosen, all if not set. */
+	kinds?: Array< string >;
 	onSelect: ( item: DriveItem | PathItem, path: Array< string > ) => void;
 	onClose: () => void;
 }
 
-export function FileBrowser( { type, initialPath, onSelect, onClose }: Props ) {
+export function FileBrowser( {
+	type,
+	initialPath,
+	kinds,
+	onSelect,
+	onClose,
+}: Props ) {
 	const [ path, setPath ] = useState< Array< string > >( initialPath );
 	const [ breadcrumbs, setBreadcrumbs ] = useState< Array< PathItem > >( [] );
 	const [ items, setItems ] = useState< Array< DriveItem > | null >( null );
@@ -57,7 +65,10 @@ export function FileBrowser( { type, initialPath, onSelect, onClose }: Props ) {
 
 	const visibleItems = ( items ?? [] ).filter(
 		( item ) =>
-			( type === 'file' || item.isFolder ) &&
+			( item.isFolder ||
+				( type === 'file' &&
+					( kinds === undefined ||
+						kinds.includes( item.kind ) ) ) ) &&
 			item.name.toLowerCase().includes( search.toLowerCase() )
 	);
 	const currentPath = breadcrumbs.map( ( crumb ) => crumb.id );

@@ -17,6 +17,7 @@ Show PDF, Word, Excel, PowerPoint and Google Docs, Sheets and Slides files from 
 = Blocks =
 
 * **Drive document** – embeds one file: a PDF, a Word, Excel or PowerPoint document, a Google Docs document, a Google Sheets spreadsheet, a Google Slides presentation, a Google Form, an image or a video. It can be shown as an embedded preview, as an embedded editor for people with edit access, or just as a link. Buttons for opening, downloading and editing the file in Google can be turned on and off.
+* **Drive document content** – shows a Google Docs document or a Google Sheets spreadsheet directly in the page as text and tables in the style of the website, read-only. The content is loaded through the Google Drive API, so the document doesn't need to be shared publicly, and it is updated after the cache expires. Ideal for price lists, schedules or ticket tables kept in Google Sheets.
 * **Drive folder** – lists the files in a folder as a list or a grid of cards with the date and size. Clicking a file shows a preview on the page. Visitors can download the files.
 
 = Features =
@@ -65,6 +66,7 @@ The access is needed for sharing files from the block editor. The plugin never c
 == Changelog ==
 
 = 2.0.0 =
+* New Drive document content block showing Google Docs and Sheets directly in the page.
 * The plugin is now called Skaut Drive Documents.
 * New Drive document and Drive folder blocks with a modern design.
 * Embedded preview of PDF, Microsoft Office and Google Docs, Sheets, Slides and Forms files.

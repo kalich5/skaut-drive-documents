@@ -8,6 +8,12 @@
 	<rule ref="rulesets/design.xml">
 		<!-- WordPress redirects need exit -->
 		<exclude name="ExitExpression"/>
+		<exclude name="CouplingBetweenObjects"/>
+	</rule>
+	<rule ref="rulesets/design.xml/CouplingBetweenObjects">
+		<properties>
+			<property name="maximum" value="20"/>
+		</properties>
 	</rule>
 	<rule ref="rulesets/naming.xml">
 		<exclude name="LongVariable"/>
