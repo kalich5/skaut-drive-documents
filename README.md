@@ -13,6 +13,10 @@ Version 2 is a rewrite of the *Google Drive Documents* plugin (`skaut-google-dri
 - My Drive and Shared drives, restricted to one root folder.
 - Caching of folder content.
 
+## Building the plugin on GitHub
+
+On the **Actions** tab, choose **CI** → **Run workflow** on the default branch. When the run finishes, the plugin ZIP (`skaut-drive-documents.<version>`) can be downloaded from the run's artifacts and uploaded in WordPress (Plugins → Add New → Upload Plugin). It is kept for 30 days. Runs on other branches and on pushes don't create the ZIP, to save the storage of the repository.
+
 ## Translations
 
 The Czech translation is bundled with the plugin in [`languages/`](languages). After changing texts in the code, update the template and the translation, fill in the new strings in `languages/skaut-drive-documents-cs_CZ.po` and rebuild:
