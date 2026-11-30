@@ -1,20 +1,46 @@
 {
-    "require": {
-		"php": "^7.0 || ^8.0",
-        "google/apiclient": "^2.8.3",
-		"guzzlehttp/guzzle": "^6.5.5",
-        "monolog/monolog": "^1.25",
-		"symfony/polyfill-intl-idn": "^1.19.0 <1.20",
-		"symfony/polyfill-intl-normalizer": "^1.19.0 <1.20",
-		"symfony/polyfill-php70": "^1.19.0 <1.20",
-		"symfony/polyfill-php72": "^1.19.0 <1.20"
-    },
-    "require-dev": {
-		"squizlabs/php_codesniffer": "^3.5",
+	"name": "skaut/google-drive-documents",
+	"description": "A WordPress plugin to display and edit documents using Google Drive as file storage",
+	"type": "wordpress-plugin",
+	"license": "MIT",
+	"homepage": "https://github.com/skaut/skaut-google-drive-documents",
+	"support": {
+		"issues": "https://github.com/skaut/skaut-google-drive-documents/issues",
+		"source": "https://github.com/skaut/skaut-google-drive-documents"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"platform": {
+			"php": "8.3"
+		},
+		"sort-packages": true
+	},
+	"require": {
+		"php": ">=8.3",
+		"google/apiclient": "^2.18"
+	},
+	"require-dev": {
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"humbug/php-scoper": "^0.18.17",
+		"php-stubs/wordpress-stubs": "^6.8",
 		"phpcompatibility/phpcompatibility-wp": "^2.1",
-		"wp-coding-standards/wpcs": "^2.3",
-		"phpmd/phpmd": "^2.9",
-		"phan/phan": "^4.0",
-		"skaut/phan-wordpress-stubs": "^1.19"
-    }
+		"phpmd/phpmd": "^2.15",
+		"phpstan/phpstan": "^2.1",
+		"phpunit/phpunit": "^9.6",
+		"slevomat/coding-standard": "^8.15",
+		"squizlabs/php_codesniffer": "^3.13",
+		"szepeviktor/phpstan-wordpress": "^2.0",
+		"wp-coding-standards/wpcs": "^3.1",
+		"yoast/phpunit-polyfills": "^4.0"
+	},
+	"extra": {
+		"google/apiclient-services": [
+			"Drive"
+		]
+	},
+	"scripts": {
+		"pre-autoload-dump": "Google\\Task\\Composer::cleanup"
+	}
 }

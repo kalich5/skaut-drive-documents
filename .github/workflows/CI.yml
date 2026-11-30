@@ -1,23 +1,24 @@
+---
 name: "CI"
-on:
+"on":
   push:
-    branches: "*"
+    branches: "**"
   pull_request:
 env:
-  php-version: 7.4
+  php-version: 8.4
   cache-version: 1
 jobs:
   platform-check:
-    name: "PHP 7.0 compatibility"
+    name: "PHP 8.3 compatibility"
     runs-on: ubuntu-latest
     steps:
       - name: "Checkout"
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: "Setup PHP"
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@2.40.0
         with:
-          php-version: 7.0
+          php-version: 8.3
           coverage: none
 
       - name: "Check dependency compatibility"
@@ -29,37 +30,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Checkout"
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: "Setup PHP"
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@2.40.0
         with:
           php-version: ${{ env.php-version }}
           coverage: none
 
       - name: "Cache Composer dependencies"
-        uses: actions/cache@v2
+        uses: actions/cache@v6
         with:
           path: "~/.composer/cache"
-          key: composer-dependencies-${{ runner.os }}-${{ env.cache-version }}-${{ hashFiles('composer.json') }}
+          key: >-
+            composer-dependencies-${{ runner.os }}-${{ env.cache-version }}-${{
+            hashFiles('composer.lock') }}
           restore-keys: |
-            composer-dependencies-${{ runner.os }}-${{ env.cache-version }}-${{ hashFiles('composer.json') }}
             composer-dependencies-${{ runner.os }}-${{ env.cache-version }}-
-            composer-dependencies-${{ runner.os }}-
 
       - name: "Install Composer dependencies"
         run: |
           composer install -n --prefer-dist
 
-      - name: "Cache NPM dependencies"
-        uses: actions/cache@v2
+      - name: "Setup Node"
+        uses: actions/setup-node@v6
         with:
-          path: "~/.npm"
-          key: npm-dependencies-${{ runner.os }}-${{ env.cache-version }}-${{ hashFiles('package.json') }}
-          restore-keys: |
-            npm-dependencies-${{ runner.os }}-${{ env.cache-version }}-${{ hashFiles('package.json') }}
-            npm-dependencies-${{ runner.os }}-${{ env.cache-version }}-
-            npm-dependencies-${{ runner.os }}-
+          node-version: 24
+          cache: npm
 
       - name: "Install NPM dependencies"
         run: |
@@ -70,7 +67,7 @@ jobs:
           npm run build
 
       - name: "Upload artifact"
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v7
         with:
           name: "build-artifact"
           path: dist
@@ -79,64 +76,42 @@ jobs:
     name: "Lint"
     runs-on: ubuntu-latest
     needs: build
-    env:
-      php-extensions: ast
     steps:
       - name: "Checkout"
-        uses: actions/checkout@v2
-
-      - name: "Setup PHP extension caching"
-        id: extcache
-        uses: shivammathur/cache-extensions@v1
-        with:
-          php-version: ${{ env.php-version }}
-          extensions: ${{ env.php-extensions }}
-          key: php-extensions-${{ runner.os }}-${{ env.cache-version }}
-
-      - name: "Cache extensions"
-        uses: actions/cache@v2
-        with:
-          path: ${{ steps.extcache.outputs.dir }}
-          key: ${{ steps.extcache.outputs.key }}
-          restore-keys: ${{ steps.extcache.outputs.key }}
+        uses: actions/checkout@v7
 
       - name: "Setup PHP"
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@2.40.0
         with:
           php-version: ${{ env.php-version }}
-          extensions: ${{ env.php-extensions }}
           coverage: none
 
       - name: "Cache Composer dependencies"
-        uses: actions/cache@v2
+        uses: actions/cache@v6
         with:
           path: "~/.composer/cache"
-          key: composer-dependencies-${{ runner.os }}-${{ env.cache-version }}-${{ hashFiles('composer.json') }}
+          key: >-
+            composer-dependencies-${{ runner.os }}-${{ env.cache-version }}-${{
+            hashFiles('composer.lock') }}
           restore-keys: |
-            composer-dependencies-${{ runner.os }}-${{ env.cache-version }}-${{ hashFiles('composer.json') }}
             composer-dependencies-${{ runner.os }}-${{ env.cache-version }}-
-            composer-dependencies-${{ runner.os }}-
 
       - name: "Install Composer dependencies"
         run: |
           composer install -n --prefer-dist
 
-      - name: "Cache NPM dependencies"
-        uses: actions/cache@v2
+      - name: "Setup Node"
+        uses: actions/setup-node@v6
         with:
-          path: "~/.npm"
-          key: npm-dependencies-${{ runner.os }}-${{ env.cache-version }}-${{ hashFiles('package.json') }}
-          restore-keys: |
-            npm-dependencies-${{ runner.os }}-${{ env.cache-version }}-${{ hashFiles('package.json') }}
-            npm-dependencies-${{ runner.os }}-${{ env.cache-version }}-
-            npm-dependencies-${{ runner.os }}-
+          node-version: 24
+          cache: npm
 
       - name: "Install NPM dependencies"
         run: |
           npm ci
 
       - name: "Download build artifact"
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@v8
         with:
           name: "build-artifact"
           path: dist
@@ -144,3 +119,93 @@ jobs:
       - name: "Lint"
         run: |
           npm run lint
+
+  unit:
+    name: "Test (PHP ${{ matrix.versions.php }}, WordPress ${{ matrix.versions.wordpress }})"
+    runs-on: ubuntu-latest
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        versions:
+          - {php: "8.3", wordpress: "7.0"}
+          - {php: "8.4", wordpress: "latest"}
+          - {php: "8.5", wordpress: "latest"}
+    services:
+      mysql:
+        image: mysql:8
+        ports:
+          - 3306:3306
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        options: >-
+          --health-cmd="mysqladmin ping" --health-interval=10s
+          --health-timeout=5s --health-retries=5
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v7
+
+      - name: "Install SVN"
+        uses: awalsh128/cache-apt-pkgs-action@v1.6.3
+        with:
+          packages: subversion
+          version: ${{ env.cache-version }}
+
+      - name: "Setup PHP"
+        uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: ${{ matrix.versions.php }}
+          coverage: pcov
+
+      - name: "Cache Composer dependencies"
+        uses: actions/cache@v6
+        with:
+          path: "~/.composer/cache"
+          key: >-
+            composer-dependencies-test-${{ runner.os }}-${{ env.cache-version
+            }}-${{ hashFiles('composer.lock') }}
+          restore-keys: |
+            composer-dependencies-test-${{ runner.os }}-${{ env.cache-version }}-
+
+      - name: "Install Composer dependencies"
+        run: |
+          composer install -n --prefer-dist
+
+      - name: "Download build artifact"
+        uses: actions/download-artifact@v8
+        with:
+          name: "build-artifact"
+          path: dist
+
+      - name: "Prepare WordPress test environment"
+        run: |
+          ./bin/install-wp-tests.sh wordpress_test root '' 127.0.0.1 ${{ matrix.versions.wordpress }}
+
+      - name: "Run tests"
+        run: |
+          vendor/bin/phpunit
+
+      - name: "Upload coverage results"
+        if: ${{ matrix.versions.php == '8.4' }}
+        uses: codecov/codecov-action@v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+
+  plugin-check:
+    name: "Plugin check"
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: "Download build artifact"
+        uses: actions/download-artifact@v8
+        with:
+          name: "build-artifact"
+          path: skaut-drive-documents
+
+      - name: "Run plugin check"
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: skaut-drive-documents
+          ignore-codes: |
+            missing_composer_json_file

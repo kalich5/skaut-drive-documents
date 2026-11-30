@@ -1,0 +1,16 @@
+includes:
+  - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+  level: 8
+  paths:
+    - src/php
+    - tests/class-drive-fixtures.php
+    - tests/phpstan-bootstrap.php
+  scanDirectories:
+    # The prefixed dependencies, created by `npm run build`.
+    - dist/vendor
+  bootstrapFiles:
+    - tests/phpstan-bootstrap.php
+  # The docblocks of the Google API client claim values are never null, which is not true for fields that weren't requested.
+  treatPhpDocTypesAsCertain: false

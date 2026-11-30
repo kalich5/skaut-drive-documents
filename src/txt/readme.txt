@@ -1,67 +1,82 @@
-=== Files and Docs from Google Drive ===
-Contributors: skaut, kalich5, xkosorin
-Tags: skaut, google drive, google drive documents, team drive, shared drive, documents , multisite, shortcode
-Requires at least: 5.0
-Tested up to: 5.5
-Requires PHP: 7.0
-Stable tag: 1.0.0
+=== Skaut Drive Documents ===
+Contributors: skaut, kalich5, marekdedic
+Tags: google drive, documents, pdf, embed, block
+Requires at least: 7.0
+Tested up to: 7.2
+Requires PHP: 8.3
+Stable tag: 2.0.0
 License: MIT
-License URI: https://raw.githubusercontent.com/skaut/skaut-google-drive-documents/master/plugin/license.txt
+License URI: https://github.com/skaut/skaut-google-drive-documents/blob/master/LICENSE
 
-A WordPress documents using Google Drive as file storage
+Show PDF, Word, Excel, PowerPoint and Google Docs, Sheets and Slides files from Google Drive on your website using blocks.
 
 == Description ==
 
-To see the plugin in action, head on to our [demo page](https://demo-skaut-google-drive-documents.skauting.cz/).
+*Skaut Drive Documents* connects your website to Google Drive. Choose a file or a folder in the block editor and the plugin shows it on your website. The files stay in Google Drive, where you can keep them up to date without touching the website.
 
-=== Features ===
+= Blocks =
 
+* **Drive document** – embeds one file: a PDF, a Word, Excel or PowerPoint document, a Google Docs document, a Google Sheets spreadsheet, a Google Slides presentation, a Google Form, an image or a video. It can be shown as an embedded preview, as an embedded editor for people with edit access, or just as a link. Buttons for opening, downloading and editing the file in Google can be turned on and off.
+* **Drive folder** – lists the files in a folder as a list or a grid of cards with the date and size. Clicking a file shows a preview on the page. Visitors can download the files.
 
-=== Minimal requirements ===
-* WordPress 5.0 or higher
-* PHP 7.0 or higher
+= Features =
 
-=== GitHub ===
+* Works with My Drive and Shared drives.
+* The plugin only touches the root folder chosen in the settings and its subfolders.
+* Files can be shared with anyone with the link right from the block editor.
+* The content of folders is cached, so the website stays fast.
+* Modern design that adapts to the colours of your theme, including dark themes.
+* Blocks from version 1 of the plugin (Google Drive Documents) keep working and can be converted to the new blocks.
+
+= Editing documents =
+
+Google only lets people edit a document when they are signed in to a Google account which has edit access to it. The embedded editor and the “Edit in Google” button are meant for members of your organization who have been given access to the documents in Google Drive. Everybody else sees the document read-only.
+
+= Requirements =
+
+* WordPress 7.0 or newer
+* PHP 8.3 or newer
+* A Google Cloud project with the Google Drive API enabled
+
+= GitHub =
+
 [https://github.com/skaut/skaut-google-drive-documents](https://github.com/skaut/skaut-google-drive-documents)
 
 == Installation ==
-1. Download and install the plugin from the WordPress plugin directory or from [GitHub](https://github.com/skaut/skaut-google-drive-documents/releases)
-2. Create a Google app and configure the plugin
-3. Select a root directory for the plugin to use
-4. Add a Documents
+
+1. Install the plugin from the WordPress plugin directory or from [GitHub](https://github.com/skaut/skaut-google-drive-documents/releases).
+2. Create a Google Cloud project, enable the Google Drive API and create an OAuth client ID. The settings page of the plugin shows the values to use.
+3. Fill in the client ID and secret in the plugin settings and grant the plugin access to Google Drive.
+4. Choose the root folder with the documents for the website.
+5. Add the Drive document or Drive folder block to a page.
 
 == Frequently Asked Questions ==
-= How to configure this plugin? =
-See our [documentation (SK)](https://github.com/skaut/skaut-google-drive-documents/wiki/N%C3%A1vod-na-nastavenie).
 
-= How do I create a Google app? =
-We have a special page in our [documentation](ODKAZ) just about that.
+= Visitors can't see a document =
 
-= What are the other options for this plugin? =
-For more info about all the options see the [documentation page](ODKAZ) about advanced options.
+Google only shows documents which are shared with the visitor. Use the “Sharing” panel of the block to share the file with anyone with the link.
+
+= Why does the plugin need full access to Google Drive? =
+
+The access is needed for sharing files from the block editor. The plugin never changes anything outside of the root folder chosen in the settings.
 
 == Screenshots ==
-1. 
-
-2. 
-
-3. 
 
 == Changelog ==
+
+= 2.0.0 =
+* The plugin is now called Skaut Drive Documents.
+* New Drive document and Drive folder blocks with a modern design.
+* Embedded preview of PDF, Microsoft Office and Google Docs, Sheets, Slides and Forms files.
+* Embedded editor and “Edit in Google” button for people with edit access.
+* Preview of the files of a folder in a dialog on the page, download buttons, dates and sizes.
+* Sharing files with anyone with the link from the block editor.
+* Caching of folder content.
+* Czech translation included.
+* Fixed: folders with more than 1000 items were not listed completely.
+* Fixed: file names were not escaped.
+* Requires WordPress 7.0 and PHP 8.3.
+
 = 1.0.0 =
 * bug fixes
 * code cleanup
-
-= 0.3.1 =
-* fixed issue showing trashed files
-* minor translate fixes
-
-= 0.3 =
-* bug fixes
-* added new display settings
-
-= 0.2 =
-* added the ability to view the contents of a folder as a list or grid
-
-= 0.1 =
-* first beta version

@@ -1,0 +1,684 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Skaut Drive Documents\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: skaut-drive-documents\n"
+"Language: cs_CZ\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: src/php/includes/admin/class-admin.php:40
+#: src/php/includes/admin/class-admin.php:41
+msgid "Google Drive documents"
+msgstr "Google Disk dokumenty"
+
+#: src/php/includes/admin/class-admin.php:49
+#: src/php/includes/admin/class-admin.php:50
+msgid "Basic options"
+msgstr "Základní nastavení"
+
+#: src/php/includes/admin/class-admin.php:57
+#: src/php/includes/admin/class-admin.php:58
+msgid "Advanced options"
+msgstr "Pokročilé nastavení"
+
+#: src/php/includes/admin/class-admin.php:102
+msgid "The cache has been cleared."
+msgstr "Mezipaměť byla vymazána."
+
+#: src/php/includes/admin/class-admin.php:159
+#. translators: 1: Start of a link to the settings 2: End of the link to the settings 3: Start of a help link 4: End of the help link
+msgid ""
+"Skaut Drive Documents needs to be %1$sconfigured%2$s before it can be used. "
+"See the %3$sdocumentation%4$s for more information."
+msgstr ""
+"Plugin Skaut Drive Documents je před použitím potřeba %1$snastavit%2$s. "
+"Více informací najdete v %3$sdokumentaci%4$s."
+
+#: src/php/includes/admin/class-admin.php:177
+msgid "Settings"
+msgstr "Nastavení"
+
+#: src/php/includes/admin/class-advanced-settings-page.php:27
+msgid "Documents"
+msgstr "Dokumenty"
+
+#: src/php/includes/admin/class-advanced-settings-page.php:35
+msgid "Folders"
+msgstr "Složky"
+
+#: src/php/includes/admin/class-advanced-settings-page.php:55
+msgid "These are the defaults used by the blocks. Each block can override them."
+msgstr "Toto jsou výchozí hodnoty pro bloky. Každý blok je může změnit."
+
+#: src/php/includes/admin/class-advanced-settings-page.php:68
+msgid "Clear the cache now"
+msgstr "Vymazat mezipaměť"
+
+#: src/php/includes/admin/class-basic-settings-page.php:29
+msgid "Step 1: Access to Google Drive"
+msgstr "Krok 1: Přístup ke Google Disku"
+
+#: src/php/includes/admin/class-basic-settings-page.php:45
+msgid "Step 2: Root folder"
+msgstr "Krok 2: Kořenová složka"
+
+#: src/php/includes/admin/class-basic-settings-page.php:65
+#. translators: 1: Start of a help link 2: End of the help link
+msgid ""
+"See the %1$sdocumentation%2$s for more information about how to configure "
+"the plugin."
+msgstr "Více informací o nastavení pluginu najdete v %1$sdokumentaci%2$s."
+
+#: src/php/includes/admin/class-basic-settings-page.php:84
+msgid "The plugin has access to Google Drive."
+msgstr "Plugin má přístup ke Google Disku."
+
+#: src/php/includes/admin/class-basic-settings-page.php:85
+msgid "Revoke access"
+msgstr "Odebrat přístup"
+
+#: src/php/includes/admin/class-basic-settings-page.php:92
+msgid ""
+"This website doesn’t use HTTPS. Google only accepts HTTPS redirect URIs "
+"(except for localhost), so granting access will fail. Switch the website to "
+"HTTPS first."
+msgstr ""
+"Tento web nepoužívá HTTPS. Google přijímá jen přesměrovací URI s HTTPS "
+"(kromě localhost), takže udělení přístupu selže. Nejdřív web přepněte na "
+"HTTPS."
+
+#: src/php/includes/admin/class-basic-settings-page.php:97
+msgid ""
+"Create a project in the Google Cloud console and enable the Google Drive "
+"API in it."
+msgstr "V konzoli Google Cloud vytvořte projekt a povolte v něm Google Drive API."
+
+#: src/php/includes/admin/class-basic-settings-page.php:98
+msgid ""
+"Create an OAuth client ID of the type “Web application” with the values "
+"below."
+msgstr "Vytvořte ID klienta OAuth typu „Webová aplikace“ s hodnotami uvedenými níže."
+
+#: src/php/includes/admin/class-basic-settings-page.php:99
+msgid "Fill in the client ID and secret, save the changes and grant access."
+msgstr "Vyplňte ID a tajný klíč klienta, uložte změny a udělte přístup."
+
+#: src/php/includes/admin/class-basic-settings-page.php:103
+msgid "Grant access"
+msgstr "Udělit přístup"
+
+#: src/php/includes/admin/class-basic-settings-page.php:111
+msgid ""
+"Choose the folder with the documents for this website. Only the documents "
+"in this folder and its subfolders can be shown on the website."
+msgstr ""
+"Vyberte složku s dokumenty pro tento web. Na webu lze zobrazit jen "
+"dokumenty z této složky a jejích podsložek."
+
+#: src/php/includes/admin/class-oauth.php:46
+msgid "The authorization has expired. Please try again."
+msgstr "Platnost autorizace vypršela. Zkuste to prosím znovu."
+
+#: src/php/includes/admin/class-oauth.php:48
+msgid "Google hasn't returned an authorization code. Please try again."
+msgstr "Google nevrátil autorizační kód. Zkuste to prosím znovu."
+
+#: src/php/includes/admin/class-oauth.php:54
+msgid "Access granted."
+msgstr "Přístup byl udělen."
+
+#: src/php/includes/admin/class-oauth.php:72
+msgid "Access revoked."
+msgstr "Přístup byl odebrán."
+
+#: src/php/includes/admin/class-oauth.php:91
+msgid "Google has refused the authorization:"
+msgstr "Google autorizaci odmítl:"
+
+#: src/php/includes/admin/class-oauth.php:99
+msgid "Google hasn't provided a refresh token. Please try again."
+msgstr "Google neposkytl obnovovací token. Zkuste to prosím znovu."
+
+#: src/php/includes/admin/class-oauth.php:115
+#. translators: %s: Link to the Google Cloud console
+msgid ""
+"Google Drive API is not enabled. Please enable it at %s and try again after "
+"a while."
+msgstr ""
+"Google Drive API není povolené. Povolte ho prosím na %s a po chvíli to "
+"zkuste znovu."
+
+#: src/php/includes/admin/class-oauth.php:125
+#: src/php/includes/admin/class-oauth.php:127
+msgid "An unknown error has been encountered:"
+msgstr "Došlo k neznámé chybě:"
+
+#: src/php/includes/blocks/class-document-block.php:35
+msgid "Document"
+msgstr "Dokument"
+
+#: src/php/includes/blocks/class-document-block.php:59
+msgid ""
+"To edit the document, sign in to a Google account which has been given edit "
+"access to it."
+msgstr ""
+"Pro úpravy dokumentu se přihlaste k účtu Google, který má oprávnění "
+"dokument upravovat."
+
+#: src/php/includes/blocks/class-document-block.php:111
+msgid "Open"
+msgstr "Otevřít"
+
+#: src/php/includes/blocks/class-document-block.php:115
+msgid "Download"
+msgstr "Stáhnout"
+
+#: src/php/includes/blocks/class-document-block.php:119
+msgid "Edit in Google"
+msgstr "Upravit v Google"
+
+#: src/php/includes/blocks/class-folder-block.php:92
+msgid "This folder is empty."
+msgstr "Tato složka je prázdná."
+
+#: src/php/includes/blocks/class-folder-block.php:164
+msgid "Download %s"
+msgstr "Stáhnout %s"
+
+#: src/php/includes/blocks/class-markup.php:93
+msgid "Drive Documents:"
+msgstr "Google Disk dokumenty:"
+
+#: src/php/includes/class-drive.php:172
+#: src/php/includes/rest/class-rest-controller.php:185
+msgid "My Drive"
+msgstr "Můj disk"
+
+#: src/php/includes/class-options.php:106
+msgid "Authorised domain"
+msgstr "Autorizovaná doména"
+
+#: src/php/includes/class-options.php:107
+msgid "Authorised JavaScript origin"
+msgstr "Autorizovaný původ JavaScriptu"
+
+#: src/php/includes/class-options.php:108
+msgid "Authorised redirect URI"
+msgstr "Autorizovaná URI přesměrování"
+
+#: src/php/includes/class-options.php:109
+msgid "Client ID"
+msgstr "ID klienta"
+
+#: src/php/includes/class-options.php:110
+msgid "Client secret"
+msgstr "Tajný klíč klienta"
+
+#: src/php/includes/class-options.php:112
+msgid "Root folder"
+msgstr "Kořenová složka"
+
+#: src/php/includes/class-options.php:119
+msgid "Default document height"
+msgstr "Výchozí výška dokumentu"
+
+#: src/php/includes/class-options.php:120
+msgid "A CSS length, e.g. 640px or 80vh. A number without a unit is in pixels."
+msgstr "Délka v CSS, např. 640px nebo 80vh. Číslo bez jednotky je v pixelech."
+
+#: src/php/includes/class-options.php:126
+#: src/blocks/folder/index.tsx:130
+msgid "List"
+msgstr "Seznam"
+
+#: src/php/includes/class-options.php:127
+#: src/blocks/folder/index.tsx:134
+msgid "Grid"
+msgstr "Mřížka"
+
+#: src/php/includes/class-options.php:131
+msgid "Default folder layout"
+msgstr "Výchozí rozložení složky"
+
+#: src/php/includes/class-options.php:139
+msgid "Default file ordering"
+msgstr "Výchozí řazení souborů"
+
+#: src/php/includes/class-options.php:146
+msgid "Cache folder content (minutes)"
+msgstr "Ukládat obsah složek do mezipaměti (minuty)"
+
+#: src/php/includes/class-options.php:147
+msgid ""
+"Folder content is loaded from Google Drive at most this often. Use 0 to "
+"always load it."
+msgstr ""
+"Obsah složek se z Google Disku načítá nejvýše takto často. Hodnota 0 "
+"znamená načítat pokaždé."
+
+#: src/php/includes/class-options.php:158
+msgid "Name (A to Z)"
+msgstr "Název (A–Z)"
+
+#: src/php/includes/class-options.php:159
+msgid "Name (Z to A)"
+msgstr "Název (Z–A)"
+
+#: src/php/includes/class-options.php:160
+msgid "Newest first"
+msgstr "Od nejnovějších"
+
+#: src/php/includes/class-options.php:161
+msgid "Oldest first"
+msgstr "Od nejstarších"
+
+#: src/php/includes/class-plugin.php:46
+#. translators: %s: A list of PHP extensions
+msgid ""
+"Skaut Drive Documents needs these PHP extensions, which this server lacks: "
+"%s."
+msgstr ""
+"Plugin Skaut Drive Documents potřebuje tato rozšíření PHP, která na tomto "
+"serveru chybí: %s."
+
+#: src/php/includes/exceptions/class-api-exception.php:29
+msgid ""
+"The maximum number of requests to Google Drive has been exceeded. Please "
+"try again in a minute."
+msgstr ""
+"Byl překročen maximální počet požadavků na Google Disk. Zkuste to prosím "
+"znovu za minutu."
+
+#: src/php/includes/exceptions/class-api-exception.php:31
+msgid "Google Drive returned an error: %s"
+msgstr "Google Disk vrátil chybu: %s"
+
+#: src/php/includes/exceptions/class-not-authorized-exception.php:22
+msgid ""
+"Skaut Drive Documents hasn't been granted access to Google Drive yet, or "
+"the access has expired. Please configure the plugin."
+msgstr ""
+"Plugin Skaut Drive Documents zatím nemá přístup ke Google Disku nebo "
+"přístup vypršel. Nastavte prosím plugin."
+
+#: src/php/includes/exceptions/class-not-found-exception.php:22
+msgid ""
+"The file or folder wasn't found in Google Drive. It may have been deleted "
+"or moved."
+msgstr ""
+"Soubor nebo složka nebyly na Google Disku nalezeny. Mohly být smazány nebo "
+"přesunuty."
+
+#: src/php/includes/exceptions/class-outside-root-exception.php:22
+msgid ""
+"The file or folder is not inside the root folder chosen in the plugin "
+"settings."
+msgstr "Soubor nebo složka nejsou v kořenové složce vybrané v nastavení pluginu."
+
+#: src/blocks/document/index.tsx:86
+msgid "Drive document"
+msgstr "Dokument z Disku"
+
+#: src/blocks/document/index.tsx:87
+msgid ""
+"Show a PDF, Word, Excel, PowerPoint or a Google Docs, Sheets or Slides file "
+"from Google Drive."
+msgstr ""
+"Zobrazí PDF, Word, Excel, PowerPoint nebo Google dokument, tabulku či "
+"prezentaci z Google Disku."
+
+#: src/blocks/document/index.tsx:96
+msgid "Choose from Google Drive"
+msgstr "Vybrat z Google Disku"
+
+#: src/blocks/document/index.tsx:112
+#: src/blocks/folder/index.tsx:113
+msgid "Replace"
+msgstr "Nahradit"
+
+#: src/blocks/document/index.tsx:117
+#: src/blocks/folder/index.tsx:118
+msgid "Display"
+msgstr "Zobrazení"
+
+#: src/blocks/document/index.tsx:121
+msgid "Show as"
+msgstr "Zobrazit jako"
+
+#: src/blocks/document/index.tsx:125
+msgid "Embedded preview"
+msgstr "Vložený náhled"
+
+#: src/blocks/document/index.tsx:134
+msgid "Embedded editor"
+msgstr "Vložený editor"
+
+#: src/blocks/document/index.tsx:143
+msgid "Link only"
+msgstr "Jen odkaz"
+
+#: src/blocks/document/index.tsx:157
+msgid ""
+"Only visitors signed in to a Google account with edit access to the "
+"document can edit it. Others see it read-only or are asked to sign in."
+msgstr ""
+"Upravovat mohou jen návštěvníci přihlášení k účtu Google s oprávněním "
+"dokument upravovat. Ostatní ho vidí jen pro čtení nebo budou vyzváni k "
+"přihlášení."
+
+#: src/blocks/document/index.tsx:168
+msgid "Height"
+msgstr "Výška"
+
+#: src/blocks/document/index.tsx:171
+msgid "E.g. 640px or 80vh. Leave empty for the default."
+msgstr "Např. 640px nebo 80vh. Prázdné pole znamená výchozí výšku."
+
+#: src/blocks/document/index.tsx:183
+msgid "Show the header with the name"
+msgstr "Zobrazit záhlaví s názvem"
+
+#: src/blocks/document/index.tsx:195
+msgid "Show the “Open” button"
+msgstr "Zobrazit tlačítko „Otevřít“"
+
+#: src/blocks/document/index.tsx:206
+msgid "Show the “Download” button"
+msgstr "Zobrazit tlačítko „Stáhnout“"
+
+#: src/blocks/document/index.tsx:218
+msgid "Show the “Edit in Google” button"
+msgstr "Zobrazit tlačítko „Upravit v Google“"
+
+#: src/blocks/document/index.tsx:222
+msgid "For visitors who have edit access to the document in Google Drive."
+msgstr "Pro návštěvníky, kteří mají k dokumentu na Google Disku oprávnění k úpravám."
+
+#: src/blocks/folder/index.tsx:86
+msgid "Drive folder"
+msgstr "Složka z Disku"
+
+#: src/blocks/folder/index.tsx:87
+msgid "Show the files of a Google Drive folder as a list or a grid, with previews."
+msgstr "Zobrazí soubory ze složky na Google Disku jako seznam nebo mřížku s náhledy."
+
+#: src/blocks/folder/index.tsx:96
+msgid "Choose a folder"
+msgstr "Vybrat složku"
+
+#: src/blocks/folder/index.tsx:122
+msgid "Layout"
+msgstr "Rozložení"
+
+#: src/blocks/folder/index.tsx:126
+#: src/blocks/folder/index.tsx:167
+msgid "Default"
+msgstr "Výchozí"
+
+#: src/blocks/folder/index.tsx:148
+msgid "Columns"
+msgstr "Sloupce"
+
+#: src/blocks/folder/index.tsx:160
+msgid "Order files by"
+msgstr "Řadit soubory podle"
+
+#: src/blocks/folder/index.tsx:177
+msgid "Clicking a file"
+msgstr "Kliknutí na soubor"
+
+#: src/blocks/folder/index.tsx:184
+msgid "Shows a preview on the page"
+msgstr "Zobrazí náhled na stránce"
+
+#: src/blocks/folder/index.tsx:191
+msgid "Opens it in Google Drive"
+msgstr "Otevře ho na Google Disku"
+
+#: src/blocks/folder/index.tsx:206
+msgid "Show the folder name"
+msgstr "Zobrazit název složky"
+
+#: src/blocks/folder/index.tsx:217
+msgid "Show subfolders"
+msgstr "Zobrazit podsložky"
+
+#: src/blocks/folder/index.tsx:228
+msgid "Show the date of the last change"
+msgstr "Zobrazit datum poslední změny"
+
+#: src/blocks/folder/index.tsx:239
+msgid "Show the file size"
+msgstr "Zobrazit velikost souboru"
+
+#: src/blocks/folder/index.tsx:250
+msgid "Show download buttons"
+msgstr "Zobrazit tlačítka pro stažení"
+
+#: src/blocks/folder/view.ts:20
+msgid "Open in Google Drive"
+msgstr "Otevřít na Google Disku"
+
+#: src/blocks/folder/view.ts:24
+msgid "Close"
+msgstr "Zavřít"
+
+#: src/blocks/legacy/index.tsx:73
+msgid ""
+"This block is from an older version of the plugin. Convert it to get the "
+"new features. The file name of a converted document is shown after you "
+"choose the file again."
+msgstr ""
+"Tento blok pochází ze starší verze pluginu. Převeďte ho, abyste získali "
+"nové funkce. Název převedeného dokumentu se zobrazí, až soubor znovu "
+"vyberete."
+
+#: src/blocks/legacy/index.tsx:86
+msgid "Convert"
+msgstr "Převést"
+
+#: src/ts/admin/root-selection.ts:58
+msgid "Loading…"
+msgstr "Načítání…"
+
+#: src/ts/admin/root-selection.ts:75
+msgid "Selected folder"
+msgstr "Vybraná složka"
+
+#: src/ts/admin/root-selection.ts:80
+msgid "Drives"
+msgstr "Disky"
+
+#: src/ts/admin/root-selection.ts:107
+#: src/ts/editor/FileBrowser.tsx:133
+msgid "There are no subfolders here."
+msgstr "Nejsou tu žádné podsložky."
+
+#: src/ts/admin/root-selection.ts:134
+msgid "Root folder:"
+msgstr "Kořenová složka:"
+
+#: src/ts/admin/root-selection.ts:137
+msgid "Choose a drive."
+msgstr "Vyberte disk."
+
+#: src/ts/admin/root-selection.ts:151
+msgid "Start from the list of drives"
+msgstr "Začít od seznamu disků"
+
+#: src/ts/editor/FileBrowser.tsx:71
+msgid "Choose a file from Google Drive"
+msgstr "Vyberte soubor z Google Disku"
+
+#: src/ts/editor/FileBrowser.tsx:75
+msgid "Choose a folder from Google Drive"
+msgstr "Vyberte složku z Google Disku"
+
+#: src/ts/editor/FileBrowser.tsx:85
+msgid "Folder path"
+msgstr "Cesta ke složce"
+
+#: src/ts/editor/FileBrowser.tsx:108
+#: src/ts/editor/FileBrowser.tsx:109
+msgid "Search in this folder"
+msgstr "Hledat v této složce"
+
+#: src/ts/editor/FileBrowser.tsx:129
+msgid "There are no files here."
+msgstr "Nejsou tu žádné soubory."
+
+#: src/ts/editor/FileBrowser.tsx:180
+#. translators: %s: The name of a folder
+msgid "Choose “%s”"
+msgstr "Vybrat „%s“"
+
+#: src/ts/editor/NotConfigured.tsx:12
+msgid "Google Drive is not connected"
+msgstr "Google Disk není připojený"
+
+#: src/ts/editor/NotConfigured.tsx:18
+msgid "Connect the website to Google Drive in the plugin settings first."
+msgstr "Nejdřív v nastavení pluginu připojte web ke Google Disku."
+
+#: src/ts/editor/NotConfigured.tsx:22
+msgid "Ask the administrator of the website to connect it to Google Drive."
+msgstr "Požádejte správce webu, aby web připojil ke Google Disku."
+
+#: src/ts/editor/NotConfigured.tsx:30
+msgid "Open the settings"
+msgstr "Otevřít nastavení"
+
+#: src/ts/editor/SharingPanel.tsx:52
+msgid "Sharing"
+msgstr "Sdílení"
+
+#: src/ts/editor/SharingPanel.tsx:64
+msgid "Anyone with the link can view this folder."
+msgstr "Tuto složku může zobrazit kdokoli s odkazem."
+
+#: src/ts/editor/SharingPanel.tsx:68
+msgid "Anyone with the link can view this file."
+msgstr "Tento soubor může zobrazit kdokoli s odkazem."
+
+#: src/ts/editor/SharingPanel.tsx:78
+msgid ""
+"The folder is not shared publicly. Visitors of the website will see the "
+"list of files, but they won’t be able to open them."
+msgstr ""
+"Složka není veřejně sdílená. Návštěvníci webu uvidí seznam souborů, ale "
+"nebudou je moci otevřít."
+
+#: src/ts/editor/SharingPanel.tsx:82
+msgid ""
+"The file is not shared publicly. Visitors of the website won’t be able to "
+"see it."
+msgstr "Soubor není veřejně sdílený. Návštěvníci webu ho neuvidí."
+
+#: src/ts/editor/SharingPanel.tsx:104
+msgid "Share the folder and its files with anyone with the link"
+msgstr "Sdílet složku a její soubory s kýmkoli s odkazem"
+
+#: src/ts/editor/SharingPanel.tsx:108
+msgid "Share with anyone with the link"
+msgstr "Sdílet s kýmkoli s odkazem"
+
+#: src/blocks/document/block.json
+msgctxt "block title"
+msgid "Drive document"
+msgstr "Dokument z Disku"
+
+#: src/blocks/folder/block.json
+msgctxt "block title"
+msgid "Drive folder"
+msgstr "Složka z Disku"
+
+#: src/blocks/legacy/block.json
+msgctxt "block title"
+msgid "Google Drive Documents (old)"
+msgstr "Google Disk dokumenty (starý blok)"
+
+#: src/blocks/document/block.json
+msgctxt "block description"
+msgid ""
+"Show a PDF, Word, Excel, PowerPoint or a Google Docs, Sheets or Slides file "
+"from Google Drive."
+msgstr ""
+"Zobrazí PDF, Word, Excel, PowerPoint nebo Google dokument, tabulku či "
+"prezentaci z Google Disku."
+
+#: src/blocks/folder/block.json
+msgctxt "block description"
+msgid "Show the files of a Google Drive folder as a list or a grid, with previews."
+msgstr "Zobrazí soubory ze složky na Google Disku jako seznam nebo mřížku s náhledy."
+
+#: src/blocks/legacy/block.json
+msgctxt "block description"
+msgid ""
+"A block from version 1 of the plugin. Convert it to a Drive document or "
+"Drive folder block."
+msgstr ""
+"Blok z verze 1 pluginu. Převeďte ho na blok Dokument z Disku nebo Složka z "
+"Disku."
+
+#: src/blocks/document/block.json
+#: src/blocks/folder/block.json
+msgctxt "block keyword"
+msgid "google"
+msgstr "google"
+
+#: src/blocks/document/block.json
+#: src/blocks/folder/block.json
+msgctxt "block keyword"
+msgid "drive"
+msgstr "disk"
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "pdf"
+msgstr "pdf"
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "docs"
+msgstr "dokumenty"
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "sheets"
+msgstr "tabulky"
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "slides"
+msgstr "prezentace"
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "word"
+msgstr "word"
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "excel"
+msgstr "excel"
+
+#: src/blocks/document/block.json
+msgctxt "block keyword"
+msgid "powerpoint"
+msgstr "powerpoint"
+
+#: src/blocks/folder/block.json
+msgctxt "block keyword"
+msgid "folder"
+msgstr "složka"
+
+#: src/blocks/folder/block.json
+msgctxt "block keyword"
+msgid "files"
+msgstr "soubory"
+
+#: src/blocks/folder/block.json
+msgctxt "block keyword"
+msgid "documents"
+msgstr "dokumenty"

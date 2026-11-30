@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "skaut-google-drive-documents/block",
+	"title": "Google Drive Documents (old)",
+	"category": "embed",
+	"icon": "media-document",
+	"description": "A block from version 1 of the plugin. Convert it to a Drive document or Drive folder block.",
+	"textdomain": "skaut-drive-documents",
+	"attributes": {
+		"namesPath": { "type": "array", "default": [] },
+		"idsPath": { "type": "array", "default": [] },
+		"fileId": { "type": "string", "default": "" },
+		"folderId": { "type": "string", "default": "" },
+		"embedWidth": { "type": "string" },
+		"embedHeight": { "type": "string" },
+		"listWidth": { "type": "string" },
+		"gridCols": { "type": "integer" },
+		"folderType": { "type": "string" },
+		"orderBy": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"inserter": false
+	},
+	"editorScript": "file:./index.tsx",
+	"style": "sgdd-blocks"
+}

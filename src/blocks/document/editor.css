@@ -1,0 +1,95 @@
+/* Styles of the block editor, shared by the blocks. */
+
+.sgdd-browser .components-modal__content {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.sgdd-browser__breadcrumbs {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.sgdd-browser__breadcrumbs .components-button.is-link:disabled {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.sgdd-browser__separator {
+	color: #757575;
+	margin-inline-end: 4px;
+}
+
+.sgdd-browser__loading {
+	display: flex;
+	justify-content: center;
+	padding: 32px;
+}
+
+.sgdd-browser__list {
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	list-style: none;
+	margin: 0;
+	max-height: 55vh;
+	overflow-y: auto;
+	padding: 4px;
+}
+
+.sgdd-browser__list li {
+	margin: 0;
+}
+
+.sgdd-browser__item {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	border-radius: 6px;
+	color: inherit;
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	gap: 12px;
+	padding: 6px 8px;
+	text-align: start;
+	width: 100%;
+}
+
+.sgdd-browser__item:hover,
+.sgdd-browser__item:focus-visible {
+	background: #f0f0f0;
+}
+
+.sgdd-browser__item:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+}
+
+.sgdd-browser__name {
+	flex: 1;
+	overflow-wrap: anywhere;
+}
+
+.sgdd-browser__chevron {
+	color: #757575;
+	font-size: 20px;
+}
+
+.sgdd-browser__empty {
+	color: #757575;
+	padding: 24px;
+	text-align: center;
+}
+
+.sgdd-browser__footer {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.sgdd-sharing--public::before {
+	color: #008a20;
+	content: "✓ ";
+}
