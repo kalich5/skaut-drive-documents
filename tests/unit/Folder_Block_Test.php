@@ -65,7 +65,7 @@ final class Folder_Block_Test extends WP_UnitTestCase {
 	 */
 	public function test_subfolder(): void {
 		Drive_Fixtures::parents( 'folder1', array( 'my-drive-id' ) );
-		set_transient( 'sgdd_' . intval( get_option( 'sgdd_cache_generation', 0 ) ) . '_my_drive_id', array( 'v' => 'my-drive-id' ), HOUR_IN_SECONDS );
+		Drive_Fixtures::my_drive( 'my-drive-id' );
 		Drive_Fixtures::folder( 'folder1', array( Drive_Fixtures::files()[2] ) );
 
 		$html = do_blocks( '<!-- wp:skaut-drive-documents/folder {"folderId":"folder1","path":["root","folder1"]} /-->' );

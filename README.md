@@ -7,6 +7,7 @@ Version 2 is a rewrite of the *Google Drive Documents* plugin (`skaut-google-dri
 ## Features
 
 - **Drive document block** – an embedded preview, an embedded editor (for people with edit access in Google) or a link card, with Open, Download and Edit in Google buttons.
+- **Drive document content block** – a Google Docs document or a Google Sheets spreadsheet shown directly in the page as clean HTML in the style of the website, read-only, loaded through the Drive API and cached.
 - **Drive folder block** – a list or a grid of the files in a folder with dates, sizes, download buttons and a preview dialog.
 - Sharing files with anyone with the link from the block editor.
 - My Drive and Shared drives, restricted to one root folder.

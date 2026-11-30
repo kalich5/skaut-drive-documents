@@ -71,6 +71,17 @@ final class Rest_Controller {
 
 		register_rest_route(
 			self::NAMESPACE,
+			'/sheets',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => self::wrap( array( self::class, 'sheets' ) ),
+				'permission_callback' => static fn (): bool => current_user_can( 'edit_posts' ),
+				'args'                => array( 'path' => $path_arg ),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
 			'/root-selection',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -139,6 +150,26 @@ final class Rest_Controller {
 		return array(
 			'public'   => Drive::is_public( Drive::last( $path ) ),
 			'canShare' => current_user_can( 'publish_posts' ),
+		);
+	}
+
+	/**
+	 * Returns the names of the sheets of a spreadsheet.
+	 *
+	 * The path is the path to the spreadsheet, ending with its ID.
+	 *
+	 * @param WP_REST_Request<array<string, mixed>> $request The request.
+	 *
+	 * @return array<string, mixed>
+	 *
+	 * @throws Sgdd_Exception An error.
+	 */
+	public static function sheets( WP_REST_Request $request ): array {
+		$path = Drive::sanitize_path( $request->get_param( 'path' ) );
+		Drive::check_path( $path );
+
+		return array(
+			'sheets' => array_column( Drive::content( Drive::last( $path ), 'gsheet' ), 'name' ),
 		);
 	}
 

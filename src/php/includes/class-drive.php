@@ -16,6 +16,7 @@ use Sgdd\Exceptions\Outside_Root_Exception;
 use Sgdd\Options\Root_Path_Option;
 use Sgdd\Vendor\Google\Service\Drive as Drive_Service;
 use Sgdd\Vendor\Google\Service\Drive\Permission;
+use Sgdd\Vendor\Psr\Http\Message\ResponseInterface;
 
 /**
  * All the Google Drive operations of the plugin, with caching.
@@ -256,6 +257,36 @@ final class Drive {
 	}
 
 	/**
+	 * Returns the content of a Google Docs document or a Google Sheets spreadsheet as clean HTML.
+	 *
+	 * @param string $file_id The ID of the file.
+	 * @param string $kind The kind of the file, `gdoc` or `gsheet`.
+	 *
+	 * @return list<array{name: string, html: string}> The document as one part, or the sheets of a spreadsheet.
+	 *
+	 * @throws Not_Authorized_Exception Not authorized.
+	 * @throws Not_Found_Exception The file doesn't exist.
+	 * @throws API_Exception An API error.
+	 */
+	public static function content( string $file_id, string $kind ): array {
+		return self::cached(
+			'content_' . md5( $file_id . '|' . $kind ),
+			static function () use ( $file_id, $kind ): array {
+				if ( 'gsheet' === $kind ) {
+					return Spreadsheet_Content::from_spreadsheet( self::export( $file_id, 'application/zip' ) );
+				}
+
+				return array(
+					array(
+						'name' => '',
+						'html' => Document_Content::from_document( self::export( $file_id, 'text/html' ) ),
+					),
+				);
+			}
+		);
+	}
+
+	/**
 	 * Returns whether anyone with the link can view a file.
 	 *
 	 * @param string $file_id The ID of the file.
@@ -308,6 +339,24 @@ final class Drive {
 	 */
 	public static function sanitize_path( mixed $value ): array {
 		return Root_Path_Option::sanitize_path( $value );
+	}
+
+	/**
+	 * Exports a Google Docs, Sheets or Slides file in another format.
+	 *
+	 * @param string $file_id The ID of the file.
+	 * @param string $mime_type The MIME type of the export.
+	 *
+	 * @throws Not_Authorized_Exception Not authorized.
+	 * @throws Not_Found_Exception The file doesn't exist.
+	 * @throws API_Exception An API error.
+	 */
+	private static function export( string $file_id, string $mime_type ): string {
+		$response = Google_Client::call(
+			static fn ( Drive_Service $drive ) => $drive->files->export( $file_id, $mime_type, array( 'alt' => 'media' ) )
+		);
+
+		return $response instanceof ResponseInterface ? strval( $response->getBody() ) : '';
 	}
 
 	/**

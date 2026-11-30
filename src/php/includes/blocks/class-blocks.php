@@ -32,6 +32,7 @@ final class Blocks {
 		$blocks = array(
 			'document' => array( Document_Block::class, 'render' ),
 			'folder'   => array( Folder_Block::class, 'render' ),
+			'content'  => array( Content_Block::class, 'render' ),
 			'legacy'   => array( Legacy_Block::class, 'render' ),
 		);
 

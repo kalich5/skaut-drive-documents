@@ -37,3 +37,11 @@ export function errorMessage( error: unknown ): string {
 	}
 	return String( error );
 }
+
+export function getSheets(
+	path: Array< string >
+): Promise< { sheets: Array< string > } > {
+	return apiFetch< { sheets: Array< string > } >( {
+		path: url( '/sheets', path ),
+	} );
+}
