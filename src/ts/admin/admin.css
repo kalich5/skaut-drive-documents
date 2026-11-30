@@ -1,0 +1,81 @@
+.sgdd-settings .form-table input[readonly] {
+	background: #f6f7f7;
+}
+
+.sgdd-status--ok::before {
+	color: #008a20;
+	content: "✓ ";
+}
+
+.sgdd-steps {
+	max-width: 48rem;
+}
+
+.sgdd-root-selection {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	max-width: 48rem;
+	padding: 12px 16px;
+}
+
+.sgdd-root-selection__path {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.sgdd-root-selection__path .button-link:disabled {
+	color: inherit;
+	cursor: default;
+	font-weight: 600;
+}
+
+.sgdd-root-selection__separator {
+	color: #8c8f94;
+}
+
+.sgdd-root-selection__list {
+	border-block: 1px solid #f0f0f1;
+	margin: 0;
+	max-height: 50vh;
+	overflow-y: auto;
+}
+
+.sgdd-root-selection__list li {
+	margin: 0;
+}
+
+.sgdd-root-selection__folder {
+	background: transparent;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
+	display: block;
+	font: inherit;
+	padding: 8px;
+	text-align: start;
+	width: 100%;
+}
+
+.sgdd-root-selection__folder::before {
+	content: "📁 ";
+}
+
+.sgdd-root-selection__folder:hover,
+.sgdd-root-selection__folder:focus-visible {
+	background: #f0f6fc;
+}
+
+.sgdd-root-selection__empty,
+.sgdd-root-selection__loading {
+	color: #646970;
+	padding: 8px;
+}
+
+.sgdd-root-selection__status {
+	font-weight: 600;
+	margin-bottom: 0;
+}

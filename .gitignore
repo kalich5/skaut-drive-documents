@@ -153,3 +153,7 @@ tags
 # End of https://www.toptal.com/developers/gitignore/api/vim,node,composer,vscode
 
 dist/
+build/
+clover.xml
+*.zip
+.phpunit.result.cache

@@ -1,7 +1,41 @@
-## Google Drive Documents
+# Skaut Drive Documents
 
-WordPress Plugin for Google Drive Link and Content Display. Option through shordcody view the content.
+A WordPress plugin for showing PDF, Microsoft Office and Google Docs, Sheets and Slides files from Google Drive on a website, using blocks.
 
-Download the plugin from the WordPress.org [plugin directory](https://wordpress.org/plugins/skaut-google-drive-documents/) or directly from [Github](https://github.com/skaut/skaut-google-drive-documents/releases).
+Version 2 is a rewrite of the *Google Drive Documents* plugin (`skaut-google-drive-documents`). The connection to Google Drive and the settings are based on [Image and video gallery from Google Drive](https://github.com/skaut/skaut-google-drive-gallery). Because the original slug is closed on WordPress.org, the plugin is published under the slug `skaut-drive-documents`. The settings and the blocks of version 1 keep working after the upgrade.
 
-For more information, see the documentation [English](https://napoveda.skaut.cz/dobryweb/en-skaut-google-drive-documents)/[Czech](https://napoveda.skaut.cz/dobryweb/cs-skaut-google-drive-documents) or the [demo page](https://demo-skaut-google-drive-documents.skauting.cz/).
+## Features
+
+- **Drive document block** – an embedded preview, an embedded editor (for people with edit access in Google) or a link card, with Open, Download and Edit in Google buttons.
+- **Drive folder block** – a list or a grid of the files in a folder with dates, sizes, download buttons and a preview dialog.
+- Sharing files with anyone with the link from the block editor.
+- My Drive and Shared drives, restricted to one root folder.
+- Caching of folder content.
+
+## Requirements
+
+- WordPress 7.0+
+- PHP 8.3+
+
+## Development
+
+```sh
+composer install
+npm ci
+npm run build        # builds the plugin into dist/
+npm run lint         # ESLint, Stylelint, TypeScript, phpcs, PHPStan, PHPMD
+```
+
+The PHP tests use the WordPress test suite and run against `dist/`:
+
+```sh
+./bin/install-wp-tests.sh wordpress_test root '' 127.0.0.1 latest
+npm run build
+npm run test
+```
+
+Runtime PHP dependencies are prefixed with `Sgdd\Vendor` by [PHP-Scoper](https://github.com/humbug/php-scoper) during the build, so they can't clash with other plugins.
+
+## Documentation
+
+See the documentation in [English](https://napoveda.skaut.cz/dobryweb/en-skaut-google-drive-documents) or [Czech](https://napoveda.skaut.cz/dobryweb/cs-skaut-google-drive-documents).

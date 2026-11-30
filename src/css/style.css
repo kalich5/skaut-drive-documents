@@ -1,0 +1,436 @@
+/*
+ * Styles of the Drive document and Drive folder blocks.
+ *
+ * The colours are derived from the text colour of the theme,
+ * so the blocks fit both light and dark themes.
+ */
+
+.sgdd-doc,
+.sgdd-folder,
+.sgdd-dialog {
+	--sgdd-radius: 12px;
+	--sgdd-border: color-mix(in srgb, currentcolor 14%, transparent);
+	--sgdd-surface: color-mix(in srgb, currentcolor 4%, transparent);
+	--sgdd-hover: color-mix(in srgb, currentcolor 8%, transparent);
+	--sgdd-muted: color-mix(in srgb, currentcolor 62%, transparent);
+	--sgdd-accent: #1a73e8;
+}
+
+/* File type badges */
+
+.sgdd-badge {
+	--sgdd-kind: #5f6368;
+
+	align-items: center;
+	background: color-mix(in srgb, var(--sgdd-kind) 14%, transparent);
+	border-radius: 8px;
+	color: var(--sgdd-kind);
+	display: inline-flex;
+	flex: none;
+	font-family: system-ui, sans-serif;
+	font-size: 0.625rem;
+	font-weight: 700;
+	height: 2.5rem;
+	justify-content: center;
+	letter-spacing: 0.02em;
+	line-height: 1;
+	width: 2.5rem;
+}
+
+.sgdd-kind-folder {
+	--sgdd-kind: #5f6368;
+}
+
+.sgdd-kind-gdoc {
+	--sgdd-kind: #1a73e8;
+}
+
+.sgdd-kind-gsheet {
+	--sgdd-kind: #188038;
+}
+
+.sgdd-kind-gslides {
+	--sgdd-kind: #e37400;
+}
+
+.sgdd-kind-word {
+	--sgdd-kind: #2b579a;
+}
+
+.sgdd-kind-excel {
+	--sgdd-kind: #217346;
+}
+
+.sgdd-kind-powerpoint {
+	--sgdd-kind: #c43e1c;
+}
+
+.sgdd-kind-gform {
+	--sgdd-kind: #7248b9;
+}
+
+.sgdd-kind-gdrawing {
+	--sgdd-kind: #d93025;
+}
+
+.sgdd-kind-pdf {
+	--sgdd-kind: #d93025;
+}
+
+.sgdd-kind-image {
+	--sgdd-kind: #a142f4;
+}
+
+.sgdd-kind-video,
+.sgdd-kind-audio {
+	--sgdd-kind: #c5221f;
+}
+
+/* Buttons */
+
+.sgdd-button {
+	align-items: center;
+	border: 1px solid var(--sgdd-border);
+	border-radius: 999px;
+	color: inherit;
+	display: inline-flex;
+	font-size: 0.875rem;
+	font-weight: 500;
+	gap: 0.375rem;
+	line-height: 1.2;
+	padding: 0.4rem 0.85rem;
+	text-decoration: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+	white-space: nowrap;
+}
+
+.sgdd-button:hover,
+.sgdd-button:focus-visible {
+	background: var(--sgdd-hover);
+	border-color: color-mix(in srgb, currentcolor 30%, transparent);
+	color: inherit;
+}
+
+.sgdd-button--edit {
+	background: var(--sgdd-accent);
+	border-color: var(--sgdd-accent);
+	color: #fff;
+}
+
+.sgdd-button--edit:hover,
+.sgdd-button--edit:focus-visible {
+	background: color-mix(in srgb, var(--sgdd-accent) 85%, #000);
+	border-color: transparent;
+	color: #fff;
+}
+
+/* Drive document block */
+
+.sgdd-doc {
+	border: 1px solid var(--sgdd-border);
+	border-radius: var(--sgdd-radius);
+	box-sizing: border-box;
+	margin-inline: 0;
+	overflow: hidden;
+}
+
+.sgdd-doc__header {
+	align-items: center;
+	background: var(--sgdd-surface);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	padding: 0.75rem 1rem;
+}
+
+.sgdd-doc--preview .sgdd-doc__header,
+.sgdd-doc--edit .sgdd-doc__header {
+	border-bottom: 1px solid var(--sgdd-border);
+}
+
+.sgdd-doc__title {
+	flex: 1 1 12rem;
+	font-weight: 600;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.sgdd-doc__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.sgdd-doc__frame {
+	background: var(--sgdd-surface);
+	max-height: 90vh;
+	min-height: 200px;
+	position: relative;
+}
+
+.sgdd-doc__frame iframe {
+	border: 0;
+	display: block;
+	height: 100%;
+	width: 100%;
+}
+
+.sgdd-doc__note {
+	border-top: 1px solid var(--sgdd-border);
+	color: var(--sgdd-muted);
+	font-size: 0.8125rem;
+	margin: 0;
+	padding: 0.5rem 1rem;
+}
+
+/* Drive folder block */
+
+.sgdd-folder__title {
+	margin-block: 0 0.75rem;
+}
+
+.sgdd-folder__empty {
+	color: var(--sgdd-muted);
+}
+
+.sgdd-folder__items {
+	display: grid;
+	gap: 0.5rem;
+	grid-template-columns: minmax(0, 1fr);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.sgdd-folder--grid .sgdd-folder__items {
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(10rem, calc((100% - (var(--sgdd-columns, 3) - 1) * 1rem) / var(--sgdd-columns, 3)))), 1fr));
+}
+
+.sgdd-item {
+	align-items: center;
+	min-width: 0;
+	border: 1px solid var(--sgdd-border);
+	border-radius: var(--sgdd-radius);
+	display: flex;
+	margin: 0;
+	position: relative;
+	transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.sgdd-item:hover,
+.sgdd-item:focus-within {
+	background: var(--sgdd-hover);
+}
+
+.sgdd-item__link {
+	align-items: center;
+	color: inherit;
+	display: flex;
+	flex: 1;
+	gap: 0.875rem;
+	min-width: 0;
+	padding: 0.625rem 0.875rem;
+	text-decoration: none;
+}
+
+.sgdd-item__link:hover,
+.sgdd-item__link:focus {
+	color: inherit;
+}
+
+.sgdd-item__link:focus-visible {
+	border-radius: var(--sgdd-radius);
+	outline: 2px solid var(--sgdd-accent);
+	outline-offset: -2px;
+}
+
+.sgdd-item__text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	min-width: 0;
+}
+
+.sgdd-item__name {
+	font-weight: 500;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sgdd-item__meta {
+	color: var(--sgdd-muted);
+	font-size: 0.8125rem;
+}
+
+.sgdd-item__download {
+	align-items: center;
+	border-radius: 50%;
+	color: var(--sgdd-muted);
+	display: inline-flex;
+	flex: none;
+	height: 2.5rem;
+	justify-content: center;
+	margin-inline-end: 0.5rem;
+	width: 2.5rem;
+}
+
+.sgdd-item__download:hover,
+.sgdd-item__download:focus-visible {
+	background: var(--sgdd-hover);
+	color: inherit;
+}
+
+/* Grid layout */
+
+.sgdd-folder--grid .sgdd-item {
+	align-items: stretch;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.sgdd-folder--grid .sgdd-item:hover {
+	box-shadow: 0 6px 20px -8px color-mix(in srgb, currentcolor 35%, transparent);
+	transform: translateY(-2px);
+}
+
+.sgdd-folder--grid .sgdd-item__link {
+	align-items: stretch;
+	flex-direction: column;
+	gap: 0;
+	padding: 0;
+}
+
+.sgdd-folder--grid .sgdd-badge,
+.sgdd-item__thumb {
+	aspect-ratio: 4 / 3;
+	border-radius: 0;
+	font-size: 1rem;
+	height: auto;
+	width: 100%;
+}
+
+.sgdd-folder--grid .sgdd-badge svg {
+	height: 3rem;
+	width: 3rem;
+}
+
+.sgdd-item__thumb {
+	display: block;
+	position: relative;
+}
+
+.sgdd-item__thumb img {
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	object-position: top;
+	position: absolute;
+	width: 100%;
+}
+
+.sgdd-folder--grid .sgdd-item__text {
+	padding: 0.75rem 0.875rem;
+}
+
+.sgdd-folder--grid .sgdd-item__download {
+	background: color-mix(in srgb, Canvas 85%, transparent);
+	color: CanvasText;
+	inset-block-start: 0.5rem;
+	inset-inline-end: 0.5rem;
+	margin: 0;
+	position: absolute;
+}
+
+/* Preview dialog */
+
+.sgdd-dialog-open {
+	overflow: hidden;
+}
+
+.sgdd-dialog {
+	background: Canvas;
+	border: 0;
+	border-radius: var(--sgdd-radius);
+	box-shadow: 0 24px 64px rgb(0 0 0 / 35%);
+	color: CanvasText;
+	display: none;
+	flex-direction: column;
+	height: min(90vh, 1100px);
+	max-height: none;
+	max-width: none;
+	overflow: hidden;
+	padding: 0;
+	width: min(96vw, 1100px);
+}
+
+.sgdd-dialog[open] {
+	display: flex;
+}
+
+.sgdd-dialog::backdrop {
+	backdrop-filter: blur(2px);
+	background: rgb(0 0 0 / 60%);
+}
+
+.sgdd-dialog__header {
+	align-items: center;
+	border-bottom: 1px solid var(--sgdd-border);
+	display: flex;
+	gap: 0.75rem;
+	padding: 0.625rem 0.75rem 0.625rem 1rem;
+}
+
+.sgdd-dialog__title {
+	flex: 1;
+	font-weight: 600;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sgdd-dialog__close {
+	background: transparent;
+	border: 0;
+	border-radius: 50%;
+	color: inherit;
+	cursor: pointer;
+	font-size: 1.75rem;
+	height: 2.5rem;
+	line-height: 1;
+	width: 2.5rem;
+}
+
+.sgdd-dialog__close:hover,
+.sgdd-dialog__close:focus-visible {
+	background: var(--sgdd-hover);
+}
+
+.sgdd-dialog__frame {
+	border: 0;
+	flex: 1;
+	width: 100%;
+}
+
+/* Errors, shown only to editors */
+
+.sgdd-error {
+	background: color-mix(in srgb, #d63638 8%, transparent);
+	border-inline-start: 4px solid #d63638;
+	border-radius: 4px;
+	padding: 0.75rem 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.sgdd-item,
+	.sgdd-button {
+		transition: none;
+	}
+
+	.sgdd-folder--grid .sgdd-item:hover {
+		transform: none;
+	}
+}

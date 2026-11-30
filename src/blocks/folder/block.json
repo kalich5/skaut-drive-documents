@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "skaut-drive-documents/folder",
+	"version": "2.0.0",
+	"title": "Drive folder",
+	"category": "embed",
+	"icon": "portfolio",
+	"description": "Show the files of a Google Drive folder as a list or a grid, with previews.",
+	"keywords": [ "google", "drive", "folder", "files", "documents" ],
+	"textdomain": "skaut-drive-documents",
+	"attributes": {
+		"folderId": { "type": "string", "default": "" },
+		"folderName": { "type": "string", "default": "" },
+		"path": { "type": "array", "default": [], "items": { "type": "string" } },
+		"layout": { "type": "string", "enum": [ "", "list", "grid" ], "default": "" },
+		"orderBy": { "type": "string", "default": "" },
+		"columns": { "type": "integer", "default": 3 },
+		"openMode": { "type": "string", "enum": [ "preview", "drive" ], "default": "preview" },
+		"showTitle": { "type": "boolean", "default": false },
+		"showSubfolders": { "type": "boolean", "default": true },
+		"showDate": { "type": "boolean", "default": true },
+		"showSize": { "type": "boolean", "default": true },
+		"showDownload": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true },
+		"color": { "background": true, "text": true }
+	},
+	"editorScript": "file:./index.tsx",
+	"viewScript": "file:./view.ts",
+	"style": "sgdd-blocks",
+	"editorStyle": "file:./index.css"
+}
