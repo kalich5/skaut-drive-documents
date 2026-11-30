@@ -2,7 +2,16 @@
  * Assembles the plugin in `dist/`: copies the PHP code and the readme, and adds the dependencies prefixed by PHP-Scoper.
  */
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+	cpSync,
+	existsSync,
+	mkdirSync,
+	readdirSync,
+	rmSync,
+	statSync,
+	writeFileSync,
+} from 'node:fs';
+import { join } from 'node:path';
 
 const scoper = process.env.PHP_SCOPER ?? 'vendor/bin/php-scoper';
 const run = ( command, args, options = {} ) =>
@@ -90,4 +99,22 @@ foreach ( require __DIR__ . '/composer/autoload_files.php' as $sgdd_file ) {
 
 if ( ! existsSync( 'dist/vendor/composer/autoload_classmap.php' ) ) {
 	throw new Error( 'The autoloader of the dependencies was not generated.' );
+}
+
+// The prefixed dependencies are about 5 MB. Much more means that something unneeded got in, e.g. all the Google API services.
+const MAX_VENDOR_MB = 10;
+const size = ( path ) =>
+	statSync( path ).isDirectory()
+		? readdirSync( path ).reduce(
+				( total, name ) => total + size( join( path, name ) ),
+				0
+			)
+		: statSync( path ).size;
+const vendorMb = size( 'dist/vendor' ) / 1024 / 1024;
+if ( vendorMb > MAX_VENDOR_MB ) {
+	throw new Error(
+		`dist/vendor has ${ vendorMb.toFixed(
+			1
+		) } MB, more than the expected ${ MAX_VENDOR_MB } MB.`
+	);
 }

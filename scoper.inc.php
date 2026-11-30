@@ -18,7 +18,9 @@ $sgdd_finder = Finder::create()
 	->files()
 	->in( 'vendor' )
 	->name( array( '*.php', 'LICENSE', 'LICENSE.txt', 'LICENSE.md', 'composer.json' ) )
-	->notPath( '#/(tests?|docs?|examples?)/#i' );
+	->notPath( '#/(tests?|docs?|examples?)/#i' )
+	// The API services are added below, only Google Drive is needed.
+	->notPath( '#^google/apiclient-services/#' );
 
 $sgdd_finder->path(
 	array_map(
@@ -32,6 +34,10 @@ return array(
 	'output-dir'              => 'build/scoped',
 	'finders'                 => array(
 		$sgdd_finder,
+		// Only Google Drive out of the hundreds of Google API services (over 30 MB), whether or not Composer has removed the others.
+		Finder::create()->files()->in( 'vendor/google/apiclient-services' )->depth( 0 )->name( array( 'autoload.php', 'LICENSE', 'composer.json' ) ),
+		Finder::create()->files()->in( 'vendor/google/apiclient-services/src' )->depth( 0 )->name( 'Drive.php' ),
+		Finder::create()->files()->in( 'vendor/google/apiclient-services/src/Drive' )->name( '*.php' ),
 		Finder::create()->files()->in( '.' )->depth( 0 )->name( array( 'composer.json', 'composer.lock' ) ),
 		Finder::create()->files()->in( 'vendor/composer' )->name( 'installed.json' ),
 	),
