@@ -173,10 +173,45 @@ abstract class Html_Cleaner {
 
 		return match ( $name ) {
 			'a'          => '<a href="' . esc_url( self::unwrap_link( $node->getAttribute( 'href' ) ) ) . '">' . $children . '</a>',
-			'img'        => '<img src="' . esc_url( $node->getAttribute( 'src' ) ) . '" alt="' . esc_attr( $node->getAttribute( 'alt' ) ) . '" loading="lazy">',
+			'img'        => self::image( $node ),
 			'br', 'hr'   => '<' . $name . '>',
 			default      => '<' . $name . $attributes . '>' . $children . '</' . $name . '>',
 		};
+	}
+
+	/**
+	 * Creates a clean image, or nothing if its source isn't valid.
+	 *
+	 * Google may embed images as data URIs, which `esc_url()` doesn't allow. Only base64 PNG, JPEG, GIF and WebP images are accepted, not SVG, which can contain scripts.
+	 *
+	 * @param DOMElement $node The original image.
+	 */
+	protected static function image( DOMElement $node ): string {
+		$src = trim( $node->getAttribute( 'src' ) );
+
+		if ( str_starts_with( strtolower( $src ), 'data:' ) ) {
+			$data = strval( preg_replace( '/\s+/', '', $src ) );
+			$src  = 1 === preg_match( '#^data:image/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$#i', $data ) ? $data : '';
+		} else {
+			$src = esc_url( $src, array( 'http', 'https' ) );
+		}
+
+		if ( '' === $src ) {
+			return '';
+		}
+
+		return '<img src="' . esc_attr( $src ) . '" alt="' . esc_attr( $node->getAttribute( 'alt' ) ) . '" loading="lazy">';
+	}
+
+	/**
+	 * Removes everything not allowed in post content, keeping the images embedded as data URIs.
+	 *
+	 * The data protocol is allowed because the links are created with `esc_url()`, which leaves it out, and the images are checked in `image()`.
+	 *
+	 * @param string $html The HTML.
+	 */
+	protected static function kses( string $html ): string {
+		return wp_kses( $html, 'post', array_merge( wp_allowed_protocols(), array( 'data' ) ) );
 	}
 
 	/**

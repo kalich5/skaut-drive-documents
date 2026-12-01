@@ -29,6 +29,7 @@ import { errorMessage, getSheets } from '../../ts/editor/api';
 import { kindOf } from '../../ts/editor/Badge';
 import { FileBrowser } from '../../ts/editor/FileBrowser';
 import { NotConfigured } from '../../ts/editor/NotConfigured';
+import { SharingPanel } from '../../ts/editor/SharingPanel';
 import { getSettings, type DriveItem } from '../../ts/editor/types';
 import metadata from './block.json';
 
@@ -82,7 +83,10 @@ function useSheets( path: Array< string >, enabled: boolean ) {
 function Edit( { attributes, setAttributes }: BlockEditProps< Attributes > ) {
 	const [ browsing, setBrowsing ] = useState( false );
 	const blockProps = useBlockProps();
-	const isSheet = kindOf( attributes.mimeType ) === 'gsheet';
+	const kind = kindOf( attributes.mimeType );
+	const isSheet = kind === 'gsheet';
+	// Other files are shown as an embedded preview, which only works when the file is shared.
+	const isPreview = ! [ 'gdoc', 'gsheet' ].includes( kind );
 	const { sheets, error } = useSheets( attributes.path, isSheet );
 
 	if ( ! getSettings().authorized ) {
@@ -270,6 +274,9 @@ function Edit( { attributes, setAttributes }: BlockEditProps< Attributes > ) {
 						) }
 					</p>
 				</PanelBody>
+				{ isPreview && attributes.path.length > 0 && (
+					<SharingPanel path={ attributes.path } isFolder={ false } />
+				) }
 			</InspectorControls>
 			<Disabled>
 				<ServerSideRender

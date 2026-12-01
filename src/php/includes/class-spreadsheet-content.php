@@ -82,7 +82,7 @@ final class Spreadsheet_Content extends Html_Cleaner {
 			$html .= '<tr>' . implode( '', array_column( $cells, 'html' ) ) . '</tr>';
 		}
 
-		return wp_kses_post( $html . '</tbody></table>' );
+		return self::kses( $html . '</tbody></table>' );
 	}
 
 	/**

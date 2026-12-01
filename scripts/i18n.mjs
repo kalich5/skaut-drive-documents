@@ -115,6 +115,53 @@ function pot() {
 	writeFileSync( join( LANGUAGES, `${ DOMAIN }.pot` ), output );
 }
 
+/**
+ * Decodes the content of a JavaScript string literal.
+ *
+ * @param {string} value The content between the quotes.
+ * @return {string} The string.
+ */
+function decodeLiteral( value ) {
+	return value.replace(
+		/\\(?:u\{([0-9a-fA-F]+)\}|u([0-9a-fA-F]{4})|x([0-9a-fA-F]{2})|([\s\S]))/g,
+		( _match, codePoint, unicode, hex, char ) => {
+			if ( codePoint || unicode || hex ) {
+				return String.fromCodePoint(
+					parseInt( codePoint ?? unicode ?? hex, 16 )
+				);
+			}
+			const escapes = {
+				n: '\n',
+				r: '\r',
+				t: '\t',
+				b: '\b',
+				f: '\f',
+				v: '\v',
+				0: '\0',
+			};
+			return escapes[ char ] ?? ( char === '\n' ? '' : char );
+		}
+	);
+}
+
+/**
+ * Finds the strings translated in a built script.
+ *
+ * The minifier renames the translation functions and may use any quotes and escapes, so the calls are found by the text domain, which is always the last argument, e.g. `(0,o.__)("Open","skaut-drive-documents")`. The string is the literal right before it, which holds for `__()` and `sprintf( __() )`, the only functions used in the scripts.
+ *
+ * @param {string} source The built script.
+ * @return {Set<string>} The strings.
+ */
+export function usedStrings( source ) {
+	const strings = new Set();
+	const call =
+		/(["'`])((?:\\[\s\S]|(?!\1)[^\\])*)\1\s*,\s*(["'`])skaut-drive-documents\3/g;
+	for ( const match of source.matchAll( call ) ) {
+		strings.add( decodeLiteral( match[ 2 ] ) );
+	}
+	return strings;
+}
+
 function compile() {
 	const scripts = files( 'dist/build', /\.js$/ ).map( ( file ) => ( {
 		path: relative( 'dist', file ).replaceAll( '\\', '/' ),
@@ -136,18 +183,15 @@ function compile() {
 		// One JSON file per script, with the strings used in it, named by the MD5 of the path of the script.
 		for ( const script of scripts ) {
 			const messages = {};
-			for ( const entry of Object.values(
-				po.translations[ '' ] ?? {}
-			) ) {
-				const literal = JSON.stringify( entry.msgid ).slice( 1, -1 );
-				if (
-					entry.msgid !== '' &&
-					entry.msgstr[ 0 ] !== '' &&
-					( script.source.includes( `"${ literal }"` ) ||
-						script.source.includes( `'${ entry.msgid }'` ) )
-				) {
-					messages[ entry.msgid ] = entry.msgstr;
+			for ( const msgid of usedStrings( script.source ) ) {
+				const entry = po.translations[ '' ]?.[ msgid ];
+				if ( entry === undefined || entry.msgstr[ 0 ] === '' ) {
+					process.stderr.write(
+						`${ name }: "${ msgid }" used in ${ script.path } is not translated.\n`
+					);
+					continue;
 				}
+				messages[ msgid ] = entry.msgstr;
 			}
 			if ( Object.keys( messages ).length === 0 ) {
 				continue;
@@ -183,6 +227,6 @@ function compile() {
 
 if ( process.argv[ 2 ] === 'compile' ) {
 	compile();
-} else {
+} else if ( process.argv[ 2 ] === 'pot' ) {
 	pot();
 }

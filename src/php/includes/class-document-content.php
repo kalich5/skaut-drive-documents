@@ -43,7 +43,7 @@ final class Document_Content extends Html_Cleaner {
 			$output .= self::convert( $child, $styles );
 		}
 
-		return wp_kses_post( self::remove_empty_paragraphs( $output ) );
+		return self::kses( self::remove_empty_paragraphs( $output ) );
 	}
 
 	/**

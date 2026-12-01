@@ -19,7 +19,7 @@ import {
 	ToolbarButton,
 	ToolbarGroup,
 } from '@wordpress/components';
-import { useState } from '@wordpress/element';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { category as icon } from '@wordpress/icons';
 import ServerSideRender from '@wordpress/server-side-render';
@@ -49,6 +49,27 @@ type Attributes = {
 
 function Edit( { attributes, setAttributes }: BlockEditProps< Attributes > ) {
 	const [ browsing, setBrowsing ] = useState( false );
+	const preview = useRef< HTMLDivElement >( null );
+
+	// Thumbnails from Google Drive expire. As on the frontend (see view.ts), a broken one is removed to show the file type badge. The error event doesn't bubble, so it is caught in the capture phase.
+	useEffect( () => {
+		const element = preview.current;
+		if ( ! element ) {
+			return;
+		}
+		// The editor may run in an iframe, so the element is checked by its tag rather than with instanceof.
+		const removeBroken = ( event: Event ) => {
+			const target = event.target as HTMLElement | null;
+			if (
+				target?.tagName === 'IMG' &&
+				target.closest( '.sgdd-item__thumb' )
+			) {
+				target.remove();
+			}
+		};
+		element.addEventListener( 'error', removeBroken, true );
+		return () => element.removeEventListener( 'error', removeBroken, true );
+	} );
 	const blockProps = useBlockProps();
 	const settings = getSettings();
 	const layout =
@@ -259,13 +280,15 @@ function Edit( { attributes, setAttributes }: BlockEditProps< Attributes > ) {
 				</PanelBody>
 				<SharingPanel path={ attributes.path } isFolder />
 			</InspectorControls>
-			<Disabled>
-				<ServerSideRender
-					block={ metadata.name }
-					attributes={ attributes }
-					skipBlockSupportAttributes
-				/>
-			</Disabled>
+			<div ref={ preview }>
+				<Disabled>
+					<ServerSideRender
+						block={ metadata.name }
+						attributes={ attributes }
+						skipBlockSupportAttributes
+					/>
+				</Disabled>
+			</div>
 			{ browser }
 		</div>
 	);
