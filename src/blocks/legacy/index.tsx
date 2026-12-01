@@ -30,6 +30,22 @@ type Attributes = {
 };
 
 /**
+ * Converts a path of version 1 to a path starting with the root folder, as `Legacy_Block::path()` does in PHP.
+ *
+ * In version 1, the path starts below the root folder. When the root folder has been moved deeper since then, the saved path may contain it, so everything up to the root folder is left out.
+ *
+ * @param idsPath The folder IDs saved by version 1.
+ * @param rootId  The ID of the root folder.
+ */
+function legacyPath(
+	idsPath: Array< string >,
+	rootId: string
+): Array< string > {
+	const index = idsPath.indexOf( rootId );
+	return [ rootId, ...( index >= 0 ? idsPath.slice( index + 1 ) : idsPath ) ];
+}
+
+/**
  * Converts the block of version 1 to one of the new blocks.
  *
  * The root folder of the plugin is the first item of the new paths. In version 1, the path didn't contain it.
@@ -43,7 +59,7 @@ function convert(
 ): ReturnType< typeof createBlock > {
 	const isFile =
 		attributes.fileId !== '' && attributes.folderType === undefined;
-	const path = rootId !== '' ? [ rootId, ...attributes.idsPath ] : [];
+	const path = rootId !== '' ? legacyPath( attributes.idsPath, rootId ) : [];
 
 	if ( isFile ) {
 		return createBlock( 'skaut-drive-documents/document', {
@@ -55,7 +71,7 @@ function convert(
 
 	const orderBy = attributes.orderBy ?? '';
 	return createBlock( 'skaut-drive-documents/folder', {
-		folderId: attributes.idsPath[ attributes.idsPath.length - 1 ] ?? rootId,
+		folderId: path[ path.length - 1 ] ?? rootId,
 		path,
 		layout: attributes.folderType === 'grid' ? 'grid' : 'list',
 		orderBy,

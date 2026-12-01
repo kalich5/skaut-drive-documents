@@ -118,6 +118,36 @@ final class Document_Content_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Tests the images: links and valid data URIs are kept, anything else is removed.
+	 */
+	public function test_images(): void {
+		$png  = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+		$html = Document_Content::from_document(
+			'<html><body>'
+			. '<p><span><img alt="Logo" src="' . $png . '"></span></p>'
+			. '<p><img alt="Photo" src="https://lh7-rt.googleusercontent.com/docsz/abc"></p>'
+			. '<p><img alt="Wrapped" src="data:image/jpeg;base64,/9j/4AAQ&#10;SkZJRg=="></p>'
+			. '<p><img alt="Svg" src="data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="></p>'
+			. '<p><img alt="Html" src="data:text/html;base64,PHNjcmlwdD4="></p>'
+			. '<p><img alt="Script" src="javascript:alert(1)"></p>'
+			. '<p><img alt="Broken" src="data:image/png;base64,not valid!"></p>'
+			. '<p><img alt="Empty"></p>'
+			. '<p><a href="data:text/html;base64,PHNjcmlwdD4=">Link</a></p>'
+			. '</body></html>'
+		);
+
+		$this->assertStringContainsString( '<img src="' . $png . '" alt="Logo" loading="lazy">', $html );
+		$this->assertStringContainsString( 'src="https://lh7-rt.googleusercontent.com/docsz/abc"', $html );
+		$this->assertStringContainsString( 'src="data:image/jpeg;base64,/9j/4AAQSkZJRg=="', $html );
+		$this->assertSame( 3, substr_count( $html, '<img' ) );
+		$this->assertStringNotContainsString( 'svg', $html );
+		$this->assertStringNotContainsString( 'text/html', $html );
+		$this->assertStringNotContainsString( 'javascript', $html );
+		$this->assertStringNotContainsString( 'src=""', $html );
+		$this->assertStringNotContainsString( '<p></p>', $html );
+	}
+
+	/**
 	 * Tests empty input.
 	 */
 	public function test_empty(): void {

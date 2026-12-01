@@ -60,6 +60,8 @@ final class Plugin {
 	 * Translations from WordPress.org, if any, take precedence.
 	 */
 	public static function load_textdomain(): void {
+		// WordPress itself only loads translations from wp-content/languages, so the ones bundled in the plugin need this.
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
 		load_plugin_textdomain( 'skaut-drive-documents', false, dirname( plugin_basename( SGDD_FILE ) ) . '/languages' );
 	}
 

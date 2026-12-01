@@ -224,12 +224,12 @@ msgid "A CSS length, e.g. 640px or 80vh. A number without a unit is in pixels."
 msgstr ""
 
 #: src/php/includes/class-options.php:126
-#: src/blocks/folder/index.tsx:130
+#: src/blocks/folder/index.tsx:151
 msgid "List"
 msgstr ""
 
 #: src/php/includes/class-options.php:127
-#: src/blocks/folder/index.tsx:134
+#: src/blocks/folder/index.tsx:155
 msgid "Grid"
 msgstr ""
 
@@ -302,78 +302,78 @@ msgid ""
 "settings."
 msgstr ""
 
-#: src/blocks/content/index.tsx:121
+#: src/blocks/content/index.tsx:125
 msgid "Drive document content"
 msgstr ""
 
-#: src/blocks/content/index.tsx:125
+#: src/blocks/content/index.tsx:129
 msgid ""
 "Show the content of a Google Docs document or a Google Sheets spreadsheet "
 "directly in the page, read-only, in the style of the website."
 msgstr ""
 
-#: src/blocks/content/index.tsx:134
+#: src/blocks/content/index.tsx:138
 #: src/blocks/document/index.tsx:96
 msgid "Choose from Google Drive"
 msgstr ""
 
-#: src/blocks/content/index.tsx:150
+#: src/blocks/content/index.tsx:154
 #: src/blocks/document/index.tsx:112
-#: src/blocks/folder/index.tsx:113
+#: src/blocks/folder/index.tsx:134
 msgid "Replace"
 msgstr ""
 
-#: src/blocks/content/index.tsx:155
+#: src/blocks/content/index.tsx:159
 #: src/blocks/document/index.tsx:117
-#: src/blocks/folder/index.tsx:118
+#: src/blocks/folder/index.tsx:139
 msgid "Display"
 msgstr ""
 
-#: src/blocks/content/index.tsx:165
+#: src/blocks/content/index.tsx:169
 msgid "Sheet"
 msgstr ""
 
-#: src/blocks/content/index.tsx:169
+#: src/blocks/content/index.tsx:173
 msgid "All sheets"
 msgstr ""
 
-#: src/blocks/content/index.tsx:186
+#: src/blocks/content/index.tsx:190
 msgid "The first row is a header"
 msgstr ""
 
-#: src/blocks/content/index.tsx:199
+#: src/blocks/content/index.tsx:203
 msgid "Keep the colours of the spreadsheet"
 msgstr ""
 
-#: src/blocks/content/index.tsx:203
+#: src/blocks/content/index.tsx:207
 msgid ""
 "The background and text colours of the cells. When turned off, the table "
 "takes the colours of the website."
 msgstr ""
 
-#: src/blocks/content/index.tsx:216
+#: src/blocks/content/index.tsx:220
 msgid "Show the names of the sheets"
 msgstr ""
 
-#: src/blocks/content/index.tsx:230
+#: src/blocks/content/index.tsx:234
 msgid "Maximum height"
 msgstr ""
 
-#: src/blocks/content/index.tsx:235
+#: src/blocks/content/index.tsx:239
 msgid ""
 "E.g. 600px. Longer tables can be scrolled. Leave empty to show the whole "
 "table."
 msgstr ""
 
-#: src/blocks/content/index.tsx:246
+#: src/blocks/content/index.tsx:250
 msgid "Show the name of the document"
 msgstr ""
 
-#: src/blocks/content/index.tsx:257
+#: src/blocks/content/index.tsx:261
 msgid "Show a link to Google Drive"
 msgstr ""
 
-#: src/blocks/content/index.tsx:267
+#: src/blocks/content/index.tsx:271
 msgid ""
 "The content is loaded from Google Drive and updated after the cache expires "
 "(see the advanced settings of the plugin). The document doesn’t need to be "
@@ -440,64 +440,64 @@ msgstr ""
 msgid "For visitors who have edit access to the document in Google Drive."
 msgstr ""
 
-#: src/blocks/folder/index.tsx:86
+#: src/blocks/folder/index.tsx:107
 msgid "Drive folder"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:87
+#: src/blocks/folder/index.tsx:108
 msgid "Show the files of a Google Drive folder as a list or a grid, with previews."
 msgstr ""
 
-#: src/blocks/folder/index.tsx:96
+#: src/blocks/folder/index.tsx:117
 msgid "Choose a folder"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:122
+#: src/blocks/folder/index.tsx:143
 msgid "Layout"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:126
-#: src/blocks/folder/index.tsx:167
+#: src/blocks/folder/index.tsx:147
+#: src/blocks/folder/index.tsx:188
 msgid "Default"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:148
+#: src/blocks/folder/index.tsx:169
 msgid "Columns"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:160
+#: src/blocks/folder/index.tsx:181
 msgid "Order files by"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:177
+#: src/blocks/folder/index.tsx:198
 msgid "Clicking a file"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:184
+#: src/blocks/folder/index.tsx:205
 msgid "Shows a preview on the page"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:191
+#: src/blocks/folder/index.tsx:212
 msgid "Opens it in Google Drive"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:206
+#: src/blocks/folder/index.tsx:227
 msgid "Show the folder name"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:217
+#: src/blocks/folder/index.tsx:238
 msgid "Show subfolders"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:228
+#: src/blocks/folder/index.tsx:249
 msgid "Show the date of the last change"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:239
+#: src/blocks/folder/index.tsx:260
 msgid "Show the file size"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:250
+#: src/blocks/folder/index.tsx:271
 msgid "Show download buttons"
 msgstr ""
 
@@ -505,14 +505,14 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: src/blocks/legacy/index.tsx:73
+#: src/blocks/legacy/index.tsx:89
 msgid ""
 "This block is from an older version of the plugin. Convert it to get the "
 "new features. The file name of a converted document is shown after you "
 "choose the file again."
 msgstr ""
 
-#: src/blocks/legacy/index.tsx:86
+#: src/blocks/legacy/index.tsx:102
 msgid "Convert"
 msgstr ""
 
@@ -529,7 +529,7 @@ msgid "Drives"
 msgstr ""
 
 #: src/ts/admin/root-selection.ts:107
-#: src/ts/editor/FileBrowser.tsx:144
+#: src/ts/editor/FileBrowser.tsx:162
 msgid "There are no subfolders here."
 msgstr ""
 
@@ -545,28 +545,34 @@ msgstr ""
 msgid "Start from the list of drives"
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:82
+#: src/ts/editor/FileBrowser.tsx:91
 msgid "Choose a file from Google Drive"
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:86
+#: src/ts/editor/FileBrowser.tsx:95
 msgid "Choose a folder from Google Drive"
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:96
+#: src/ts/editor/FileBrowser.tsx:105
 msgid "Folder path"
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:119
-#: src/ts/editor/FileBrowser.tsx:120
+#: src/ts/editor/FileBrowser.tsx:128
+#: src/ts/editor/FileBrowser.tsx:129
 msgid "Search in this folder"
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:140
+#: src/ts/editor/FileBrowser.tsx:136
+msgid ""
+"The previously chosen folder couldn’t be opened, so the root folder is "
+"shown instead."
+msgstr ""
+
+#: src/ts/editor/FileBrowser.tsx:158
 msgid "There are no files here."
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:191
+#: src/ts/editor/FileBrowser.tsx:209
 #. translators: %s: The name of a folder
 msgid "Choose “%s”"
 msgstr ""

@@ -34,7 +34,14 @@ export function FileBrowser( {
 	const [ breadcrumbs, setBreadcrumbs ] = useState< Array< PathItem > >( [] );
 	const [ items, setItems ] = useState< Array< DriveItem > | null >( null );
 	const [ error, setError ] = useState< string | null >( null );
+	// Kept while the root folder is shown in place of a folder which couldn't be opened, until the user moves on.
+	const [ fallback, setFallback ] = useState< string | null >( null );
 	const [ search, setSearch ] = useState( '' );
+
+	const navigate = ( newPath: Array< string > ) => {
+		setFallback( null );
+		setPath( newPath );
+	};
 
 	useEffect( () => {
 		let cancelled = false;
@@ -53,8 +60,10 @@ export function FileBrowser( {
 					return;
 				}
 				if ( path.length > 0 ) {
-					// The saved folder may have been moved or deleted, start from the root folder.
+					// The saved folder may have been moved or deleted, start from the root folder. The error is shown as a notice that the next load doesn't clear.
+					setFallback( errorMessage( e ) );
 					setPath( [] );
+					return;
 				}
 				setError( errorMessage( e ) );
 			} );
@@ -104,7 +113,7 @@ export function FileBrowser( {
 							variant="link"
 							disabled={ index === breadcrumbs.length - 1 }
 							onClick={ () =>
-								setPath( currentPath.slice( 0, index + 1 ) )
+								navigate( currentPath.slice( 0, index + 1 ) )
 							}
 						>
 							{ crumb.name }
@@ -122,6 +131,15 @@ export function FileBrowser( {
 					'skaut-drive-documents'
 				) }
 			/>
+			{ fallback !== null && (
+				<Notice status="warning" isDismissible={ false }>
+					{ __(
+						'The previously chosen folder couldn’t be opened, so the root folder is shown instead.',
+						'skaut-drive-documents'
+					) }{ ' ' }
+					{ fallback }
+				</Notice>
+			) }
 			{ error !== null && (
 				<Notice status="error" isDismissible={ false }>
 					{ error }
@@ -155,7 +173,7 @@ export function FileBrowser( {
 								onClick={ () => {
 									if ( item.isFolder ) {
 										setSearch( '' );
-										setPath( [ ...currentPath, item.id ] );
+										navigate( [ ...currentPath, item.id ] );
 									} else {
 										onSelect( item, [
 											...currentPath,
