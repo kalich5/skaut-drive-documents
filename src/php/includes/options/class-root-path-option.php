@@ -61,6 +61,13 @@ final class Root_Path_Option extends Option {
 	}
 
 	/**
+	 * Returns the drive of the root folder: `root` for My Drive or the ID of a shared drive.
+	 */
+	public function get_drive_id(): string {
+		return $this->get()[0] ?? 'root';
+	}
+
+	/**
 	 * Sanitizes a path of Google Drive IDs.
 	 *
 	 * @param mixed $value The value to sanitize.

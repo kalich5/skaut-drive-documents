@@ -4,7 +4,7 @@ Tags: google drive, documents, pdf, embed, block
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: MIT
 License URI: https://github.com/skaut/skaut-google-drive-documents/blob/master/LICENSE
 
@@ -18,7 +18,17 @@ Show PDF, Word, Excel, PowerPoint and Google Docs, Sheets and Slides files from 
 
 * **Drive document** – embeds one file: a PDF, a Word, Excel or PowerPoint document, a Google Docs document, a Google Sheets spreadsheet, a Google Slides presentation, a Google Form, an image or a video. It can be shown as an embedded preview, as an embedded editor for people with edit access, or just as a link. Buttons for opening, downloading and editing the file in Google can be turned on and off.
 * **Drive document content** – shows a Google Docs document or a Google Sheets spreadsheet directly in the page as text and tables in the style of the website, read-only. The content is loaded through the Google Drive API, so the document doesn't need to be shared publicly, and it is updated after the cache expires. Ideal for price lists, schedules or ticket tables kept in Google Sheets.
-* **Drive folder** – lists the files in a folder as a list or a grid of cards with the date and size. Clicking a file shows a preview on the page. Visitors can download the files.
+* **Drive folder** – lists the files in a folder as a list or a grid of cards with the date and size. Clicking a file shows a preview on the page, clicking a subfolder opens it on the page with breadcrumbs. Visitors can download the files.
+* **Drive search** – a search field which finds documents by their name and content in a folder and all its subfolders.
+* **Recently changed documents** – the documents changed lately in a folder and its subfolders, newest first.
+
+= Documents for members only =
+
+Every block can be shown only to logged-in users. Visitors see a link to log in instead. The files of such blocks are sent through the website, so they don't have to be shared publicly in Google Drive and their links work only for logged-in users.
+
+= Administration =
+
+The dashboard shows a widget with the recently changed documents, and the page Dashboard → Changed documents lists all the changes of the last week, month, quarter or year.
 
 = Features =
 
@@ -61,9 +71,27 @@ Google only shows documents which are shared with the visitor. Use the “Sharin
 
 The access is needed for sharing files from the block editor. The plugin never changes anything outside of the root folder chosen in the settings.
 
+= Does it work on WordPress multisite? =
+
+Yes. When the plugin is activated for the whole network, a super admin chooses in Network Admin → Settings → Google Drive documents how the sites connect to Google Drive:
+
+* **Each site connects on its own** – every site has its own connection, root folder and cache, set up by the administrator of the site. The redirect URI differs for every site, so add the URI shown in the settings of each site to the Google OAuth client, or create a client for each site.
+* **All sites share one connection** – a super admin sets up the connection and the root folder once, on the main site. The other sites use them and can't change them, e.g. a website of an organization with sub-sites of its units. The other settings stay separate for each site. When switching to this mode, the connection of the main site becomes the shared one.
+
+When the plugin is activated on single sites only, each of them has its own settings. Blocks for logged-in users are shown only to the users of the site (and super admins), not to users of other sites of the network. Uninstalling the plugin removes its data from all sites.
+
 == Screenshots ==
 
 == Changelog ==
+
+= 2.1.0 =
+* Subfolders in the Drive folder block open right on the page, with breadcrumbs.
+* New Drive search block for finding documents by name and content.
+* New Recently changed documents block.
+* Dashboard widget and page with the recently changed documents.
+* Blocks can be shown only to logged-in users; their files are sent through the website without being shared publicly.
+* Multisite: the network administrator can choose whether all sites share one connection to Google Drive, or each site connects on its own.
+* Multisite: blocks for logged-in users are only for the users of the site, links signed on one site don't work on another, uninstalling cleans up all sites.
 
 = 2.0.0 =
 * New Drive document content block showing Google Docs and Sheets directly in the page.

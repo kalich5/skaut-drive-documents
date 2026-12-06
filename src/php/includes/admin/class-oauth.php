@@ -11,6 +11,7 @@ namespace Sgdd\Admin;
 
 use Sgdd\Drive;
 use Sgdd\Google_Client;
+use Sgdd\Network;
 use Sgdd\Vendor\Google\Service\Drive as Drive_Service;
 use Sgdd\Vendor\Google\Service\Exception as Google_Service_Exception;
 use Throwable;
@@ -67,7 +68,7 @@ final class OAuth {
 			// The token is removed even if Google can't be reached, so that it can be granted again.
 		}
 
-		delete_option( Google_Client::TOKEN_OPTION );
+		Network::delete_option( Google_Client::TOKEN_OPTION );
 		Drive::clear_cache();
 		add_settings_error( 'general', 'oauth_updated', __( 'Access revoked.', 'skaut-drive-documents' ), 'success' );
 		self::redirect_back();

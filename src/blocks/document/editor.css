@@ -93,3 +93,28 @@
 	color: #008a20;
 	content: "✓ ";
 }
+
+.sgdd-scope {
+	border: 0;
+	margin: 0 0 16px;
+	padding: 0;
+}
+
+.sgdd-scope__label {
+	font-size: 11px;
+	font-weight: 500;
+	margin-bottom: 8px;
+	padding: 0;
+	text-transform: uppercase;
+}
+
+.sgdd-scope__folder {
+	font-weight: 600;
+	margin: 0 0 8px;
+}
+
+.sgdd-scope__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}

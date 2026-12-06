@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 namespace Sgdd\Admin;
 
 use Sgdd\Google_Client;
+use Sgdd\Network;
 use Sgdd\Options;
 use Sgdd\Plugin;
 
@@ -60,6 +61,18 @@ final class Basic_Settings_Page {
 		echo '<div class="wrap sgdd-settings">';
 		echo '<h1>' . esc_html( get_admin_page_title() ) . '</h1>';
 		settings_errors();
+
+		if ( ! Network::can_edit_connection() ) {
+			self::managed_by_network_html();
+			echo '</div>';
+
+			return;
+		}
+
+		if ( Network::is_shared() ) {
+			echo '<div class="notice notice-info inline"><p>' . esc_html__( 'These settings are shared by all sites of the network.', 'skaut-drive-documents' ) . '</p></div>';
+		}
+
 		echo '<p>';
 		printf(
 			/* translators: 1: Start of a help link 2: End of the help link */
@@ -77,7 +90,7 @@ final class Basic_Settings_Page {
 	}
 
 	/**
-	 * Renders the header of the access section.
+	 * Renders the header of the access section: the state of the access or the steps to grant it.
 	 */
 	public static function auth_html(): void {
 		if ( Google_Client::is_authorized() ) {
@@ -124,5 +137,22 @@ final class Basic_Settings_Page {
 		}
 
 		return in_array( $url['host'], array( 'localhost', '127.0.0.1', '[::1]' ), true );
+	}
+
+	/**
+	 * Renders the state of the connection set for the whole network, on a site which can't change it.
+	 */
+	private static function managed_by_network_html(): void {
+		echo '<p>' . esc_html__( 'The connection to Google Drive and the root folder are set for the whole network by its administrator.', 'skaut-drive-documents' ) . '</p>';
+
+		if ( Google_Client::is_authorized() ) {
+			echo '<p><span class="sgdd-status sgdd-status--ok">' . esc_html__( 'The plugin has access to Google Drive.', 'skaut-drive-documents' ) . '</span></p>';
+		} else {
+			echo '<p>' . esc_html__( 'The shared connection to Google Drive isn’t set up yet.', 'skaut-drive-documents' ) . '</p>';
+		}
+
+		if ( current_user_can( 'manage_network_options' ) ) {
+			echo '<p><a class="button" href="' . esc_url( Network::settings_url() ) . '">' . esc_html__( 'Set up the connection and the root folder', 'skaut-drive-documents' ) . '</a></p>';
+		}
 	}
 }

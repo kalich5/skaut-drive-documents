@@ -13,13 +13,12 @@ import {
 	Disabled,
 	PanelBody,
 	Placeholder,
-	RangeControl,
 	SelectControl,
 	ToggleControl,
 	ToolbarButton,
 	ToolbarGroup,
 } from '@wordpress/components';
-import { useEffect, useRef, useState } from '@wordpress/element';
+import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { category as icon } from '@wordpress/icons';
 import ServerSideRender from '@wordpress/server-side-render';
@@ -27,53 +26,36 @@ import ServerSideRender from '@wordpress/server-side-render';
 import { FileBrowser } from '../../ts/editor/FileBrowser';
 import { NotConfigured } from '../../ts/editor/NotConfigured';
 import { SharingPanel } from '../../ts/editor/SharingPanel';
+import {
+	ListControls,
+	type ListAttributes,
+} from '../../ts/editor/ListControls';
 import { getSettings } from '../../ts/editor/types';
+import { useBrokenThumbnails } from '../../ts/editor/useBrokenThumbnails';
+import {
+	VisibilityControl,
+	type Visibility,
+} from '../../ts/editor/VisibilityControl';
 import metadata from './block.json';
 
 import './editor.css';
 
-type Attributes = {
+type Attributes = ListAttributes & {
 	folderId: string;
 	folderName: string;
 	path: Array< string >;
-	layout: '' | 'list' | 'grid';
 	orderBy: string;
-	columns: number;
-	openMode: 'preview' | 'drive';
 	showTitle: boolean;
 	showSubfolders: boolean;
-	showDate: boolean;
-	showSize: boolean;
-	showDownload: boolean;
+	navigateSubfolders: boolean;
+	visibility: Visibility;
 };
 
 function Edit( { attributes, setAttributes }: BlockEditProps< Attributes > ) {
 	const [ browsing, setBrowsing ] = useState( false );
-	const preview = useRef< HTMLDivElement >( null );
-
-	// Thumbnails from Google Drive expire. As on the frontend (see view.ts), a broken one is removed to show the file type badge. The error event doesn't bubble, so it is caught in the capture phase.
-	useEffect( () => {
-		const element = preview.current;
-		if ( ! element ) {
-			return;
-		}
-		// The editor may run in an iframe, so the element is checked by its tag rather than with instanceof.
-		const removeBroken = ( event: Event ) => {
-			const target = event.target as HTMLElement | null;
-			if (
-				target?.tagName === 'IMG' &&
-				target.closest( '.sgdd-item__thumb' )
-			) {
-				target.remove();
-			}
-		};
-		element.addEventListener( 'error', removeBroken, true );
-		return () => element.removeEventListener( 'error', removeBroken, true );
-	} );
+	const preview = useBrokenThumbnails();
 	const blockProps = useBlockProps();
 	const settings = getSettings();
-	const layout =
-		attributes.layout === '' ? settings.folderLayout : attributes.layout;
 
 	if ( ! settings.authorized ) {
 		return (
@@ -137,44 +119,10 @@ function Edit( { attributes, setAttributes }: BlockEditProps< Attributes > ) {
 			</BlockControls>
 			<InspectorControls>
 				<PanelBody title={ __( 'Display', 'skaut-drive-documents' ) }>
-					<SelectControl
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-						label={ __( 'Layout', 'skaut-drive-documents' ) }
-						value={ attributes.layout }
-						options={ [
-							{
-								label: __( 'Default', 'skaut-drive-documents' ),
-								value: '',
-							},
-							{
-								label: __( 'List', 'skaut-drive-documents' ),
-								value: 'list',
-							},
-							{
-								label: __( 'Grid', 'skaut-drive-documents' ),
-								value: 'grid',
-							},
-						] }
-						onChange={ ( value ) =>
-							setAttributes( {
-								layout: value as Attributes[ 'layout' ],
-							} )
-						}
+					<ListControls
+						attributes={ attributes }
+						setAttributes={ setAttributes }
 					/>
-					{ layout === 'grid' && (
-						<RangeControl
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-							label={ __( 'Columns', 'skaut-drive-documents' ) }
-							value={ attributes.columns }
-							min={ 1 }
-							max={ 8 }
-							onChange={ ( columns ) =>
-								setAttributes( { columns: columns ?? 3 } )
-							}
-						/>
-					) }
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
@@ -191,36 +139,6 @@ function Edit( { attributes, setAttributes }: BlockEditProps< Attributes > ) {
 							...orderings,
 						] }
 						onChange={ ( orderBy ) => setAttributes( { orderBy } ) }
-					/>
-					<SelectControl
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-						label={ __(
-							'Clicking a file',
-							'skaut-drive-documents'
-						) }
-						value={ attributes.openMode }
-						options={ [
-							{
-								label: __(
-									'Shows a preview on the page',
-									'skaut-drive-documents'
-								),
-								value: 'preview',
-							},
-							{
-								label: __(
-									'Opens it in Google Drive',
-									'skaut-drive-documents'
-								),
-								value: 'drive',
-							},
-						] }
-						onChange={ ( openMode ) =>
-							setAttributes( {
-								openMode: openMode as Attributes[ 'openMode' ],
-							} )
-						}
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
@@ -244,41 +162,35 @@ function Edit( { attributes, setAttributes }: BlockEditProps< Attributes > ) {
 							setAttributes( { showSubfolders } )
 						}
 					/>
-					<ToggleControl
-						__nextHasNoMarginBottom
-						label={ __(
-							'Show the date of the last change',
-							'skaut-drive-documents'
-						) }
-						checked={ attributes.showDate }
-						onChange={ ( showDate ) =>
-							setAttributes( { showDate } )
-						}
-					/>
-					<ToggleControl
-						__nextHasNoMarginBottom
-						label={ __(
-							'Show the file size',
-							'skaut-drive-documents'
-						) }
-						checked={ attributes.showSize }
-						onChange={ ( showSize ) =>
-							setAttributes( { showSize } )
-						}
-					/>
-					<ToggleControl
-						__nextHasNoMarginBottom
-						label={ __(
-							'Show download buttons',
-							'skaut-drive-documents'
-						) }
-						checked={ attributes.showDownload }
-						onChange={ ( showDownload ) =>
-							setAttributes( { showDownload } )
+					{ attributes.showSubfolders && (
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Open subfolders on the page',
+								'skaut-drive-documents'
+							) }
+							help={ __(
+								'Visitors browse the subfolders in the block, with a path to go back. When turned off, subfolders open in Google Drive.',
+								'skaut-drive-documents'
+							) }
+							checked={ attributes.navigateSubfolders }
+							onChange={ ( navigateSubfolders ) =>
+								setAttributes( { navigateSubfolders } )
+							}
+						/>
+					) }
+				</PanelBody>
+				<PanelBody title={ __( 'Access', 'skaut-drive-documents' ) }>
+					<VisibilityControl
+						value={ attributes.visibility }
+						onChange={ ( visibility ) =>
+							setAttributes( { visibility } )
 						}
 					/>
 				</PanelBody>
-				<SharingPanel path={ attributes.path } isFolder />
+				{ attributes.visibility === 'public' && (
+					<SharingPanel path={ attributes.path } isFolder />
+				) }
 			</InspectorControls>
 			<div ref={ preview }>
 				<Disabled>

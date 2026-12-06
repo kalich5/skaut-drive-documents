@@ -33,20 +33,20 @@ final class Content_Block {
 			return '';
 		}
 
-		$kind = Drive_File::kind_of( Markup::string_attribute( $attributes, 'mimeType' ) );
+		$visibility = Access::visibility( $attributes );
 
-		if ( in_array( $kind, array( 'gdoc', 'gsheet' ), true ) ) {
-			try {
-				Drive::check_path( Drive::sanitize_path( $attributes['path'] ?? array() ) );
-				$parts = Drive::content( $id, $kind );
-			} catch ( Sgdd_Exception $e ) {
-				return Markup::error( $e->getMessage() );
-			}
+		if ( ! Access::allowed( $visibility ) ) {
+			return Access::login_message();
+		}
 
-			$html = 'gsheet' === $kind ? self::sheets( $parts, $attributes ) : '<div class="sgdd-content__document">' . ( $parts[0]['html'] ?? '' ) . '</div>';
-		} else {
-			$height = Markup::css_length( $attributes['maxHeight'] ?? '', Markup::css_length( Options::$embed_height->get(), '640px' ) );
-			$html   = '<div class="sgdd-doc__frame" style="height:' . esc_attr( $height ) . '"><iframe src="' . esc_url( Drive_File::preview_url_for( $id, $kind ) ) . '" title="' . esc_attr( Markup::string_attribute( $attributes, 'fileName' ) ) . '" loading="lazy" allowfullscreen></iframe></div>';
+		$mime  = Markup::string_attribute( $attributes, 'mimeType' );
+		$kind  = Drive_File::kind_of( $mime );
+		$links = new Links( $id, $kind, $mime, $visibility );
+
+		try {
+			$html = in_array( $kind, array( 'gdoc', 'gsheet' ), true ) ? self::content( $id, $kind, $attributes ) : self::preview( $links, $attributes );
+		} catch ( Sgdd_Exception $e ) {
+			return Markup::error( $e->getMessage() );
 		}
 
 		$name = Markup::string_attribute( $attributes, 'fileName' );
@@ -56,10 +56,46 @@ final class Content_Block {
 		}
 
 		if ( Markup::bool_attribute( $attributes, 'showSource', false ) ) {
-			$html .= '<p class="sgdd-content__source"><a href="' . esc_url( Drive_File::open_url_for( $id, $kind ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open in Google Drive', 'skaut-drive-documents' ) . '</a></p>';
+			$label = $links->proxied() ? __( 'Open', 'skaut-drive-documents' ) : __( 'Open in Google Drive', 'skaut-drive-documents' );
+			$html .= '<p class="sgdd-content__source"><a href="' . esc_url( $links->open() ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $label ) . '</a></p>';
 		}
 
 		return '<div ' . get_block_wrapper_attributes( array( 'class' => 'sgdd-content sgdd-kind-' . $kind ) ) . '>' . $html . '</div>';
+	}
+
+	/**
+	 * Renders a Google Doc or Sheet as HTML.
+	 *
+	 * @param string               $id The ID of the file.
+	 * @param string               $kind The kind of the file, `gdoc` or `gsheet`.
+	 * @param array<string, mixed> $attributes The block attributes.
+	 *
+	 * @throws Sgdd_Exception An error.
+	 */
+	private static function content( string $id, string $kind, array $attributes ): string {
+		Drive::check_path( Drive::sanitize_path( $attributes['path'] ?? array() ) );
+		$parts = Drive::content( $id, $kind );
+
+		return 'gsheet' === $kind ? self::sheets( $parts, $attributes ) : '<div class="sgdd-content__document">' . ( $parts[0]['html'] ?? '' ) . '</div>';
+	}
+
+	/**
+	 * Renders the embedded preview of a file other than a Google Doc or Sheet, or a link if it can't be previewed.
+	 *
+	 * @param Links                $links The links of the file.
+	 * @param array<string, mixed> $attributes The block attributes.
+	 */
+	private static function preview( Links $links, array $attributes ): string {
+		$name    = Markup::string_attribute( $attributes, 'fileName', __( 'Document', 'skaut-drive-documents' ) );
+		$preview = $links->preview();
+
+		if ( null === $preview ) {
+			return '<p>' . Markup::button( $links->open(), $name, 'open' ) . '</p>';
+		}
+
+		$height = Markup::css_length( $attributes['maxHeight'] ?? '', Markup::css_length( Options::$embed_height->get(), '640px' ) );
+
+		return '<div class="sgdd-doc__frame" style="height:' . esc_attr( $height ) . '"><iframe src="' . esc_url( $preview ) . '" title="' . esc_attr( $name ) . '" loading="lazy" allowfullscreen></iframe></div>';
 	}
 
 	/**

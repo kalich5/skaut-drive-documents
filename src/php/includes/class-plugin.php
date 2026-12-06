@@ -10,7 +10,10 @@ declare( strict_types = 1 );
 namespace Sgdd;
 
 use Sgdd\Admin\Admin;
+use Sgdd\Admin\Dashboard;
+use Sgdd\Admin\Network_Settings_Page;
 use Sgdd\Blocks\Blocks;
+use Sgdd\Rest\Public_Rest_Controller;
 use Sgdd\Rest\Rest_Controller;
 
 /**
@@ -27,7 +30,12 @@ final class Plugin {
 		add_action( 'init', array( Options::class, 'init' ), 1 );
 		add_action( 'init', array( Blocks::class, 'register' ) );
 		add_action( 'rest_api_init', array( Rest_Controller::class, 'register_routes' ) );
+		add_action( 'rest_api_init', array( Public_Rest_Controller::class, 'register_routes' ) );
+		Network::init();
+		Network_Settings_Page::init();
+		File_Proxy::init();
 		Admin::init();
+		Dashboard::init();
 	}
 
 	/**

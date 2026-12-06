@@ -87,7 +87,7 @@ final class Google_Client {
 			if ( isset( $response['error'] ) ) {
 				if ( in_array( $response['error'], array( 'invalid_grant', 'invalid_client', 'unauthorized_client' ), true ) ) {
 					// The access can't be renewed. Removing it shows the plugin as not authorized, so it can be granted again.
-					delete_option( self::TOKEN_OPTION );
+					Network::delete_option( self::TOKEN_OPTION );
 				}
 
 				throw new Not_Authorized_Exception();

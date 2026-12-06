@@ -25,6 +25,8 @@ The CI (`.github/workflows/CI.yml`) builds once and passes `dist/` as an artifac
 - lint;
 - Plugin Check.
 
+One test job runs as a multisite network (`WP_MULTISITE=1`); tests which need it skip otherwise (`is_multisite()`), e.g. `Network_Test` (shared and separate connections), the membership checks in `Visibility_Test` and `Uninstall_Test`. Locally: `WP_MULTISITE=1 vendor/bin/phpunit`.
+
 ## Testing without Google: `Drive_Fixtures`
 
 The tests never call the Google API. `tests/class-drive-fixtures.php` (`Sgdd\Tests\Drive_Fixtures`) fills the plugin's own cache, so `Drive` finds the answers there:
@@ -36,6 +38,9 @@ The tests never call the Google API. `tests/class-drive-fixtures.php` (`Sgdd\Tes
 | `parents( $id, $parents )` | The parents of a file, used by `Drive::check_path()` |
 | `my_drive( $id )` | The real ID behind the `root` alias of My Drive |
 | `content( $id, $kind, $parts )` | The converted content of a Doc (`gdoc`) or Sheet (`gsheet`) |
+| `file( $file )` | The metadata of one file, used by `Drive::get_file()` and the file proxy |
+| `search( $folder, $text, $limit, $files )` | The results of `Drive_Search::search()` |
+| `recent( $folder, $days, $limit, $files )` | The results of `Drive_Search::recent()` (the key uses the time rounded to the hour) |
 | `files()` | Sample `Drive_File` objects (a folder, a PDF, a Google Doc) |
 
 The transient names must match the ones in `Drive` (`sgdd_{generation}_{key}`). When you change a cache key in `Drive` (e.g. `content_v2_`), change it in `Drive_Fixtures` too.

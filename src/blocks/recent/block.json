@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "skaut-drive-documents/recent",
+	"version": "2.1.0",
+	"title": "Recently changed documents",
+	"category": "embed",
+	"icon": "update",
+	"description": "The documents changed lately in a Google Drive folder and its subfolders.",
+	"keywords": [ "google", "drive", "recent", "changes", "news", "documents" ],
+	"textdomain": "skaut-drive-documents",
+	"attributes": {
+		"path": { "type": "array", "default": [], "items": { "type": "string" } },
+		"folderName": { "type": "string", "default": "" },
+		"title": { "type": "string", "default": "" },
+		"days": { "type": "integer", "default": 30 },
+		"count": { "type": "integer", "default": 10 },
+		"layout": { "type": "string", "enum": [ "", "list", "grid" ], "default": "" },
+		"columns": { "type": "integer", "default": 3 },
+		"openMode": { "type": "string", "enum": [ "preview", "drive" ], "default": "preview" },
+		"showDate": { "type": "boolean", "default": true },
+		"showSize": { "type": "boolean", "default": true },
+		"showDownload": { "type": "boolean", "default": true },
+		"visibility": { "type": "string", "enum": [ "public", "logged-in" ], "default": "public" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true },
+		"color": { "background": true, "text": true }
+	},
+	"editorScript": "file:./index.tsx",
+	"viewScript": "file:./view.ts",
+	"style": "sgdd-blocks",
+	"editorStyle": "file:./index.css"
+}

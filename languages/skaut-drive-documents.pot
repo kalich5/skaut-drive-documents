@@ -5,33 +5,36 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: skaut-drive-documents\n"
 
-#: src/php/includes/admin/class-admin.php:40
 #: src/php/includes/admin/class-admin.php:41
+#: src/php/includes/admin/class-admin.php:42
+#: src/php/includes/admin/class-network-settings-page.php:44
+#: src/php/includes/admin/class-network-settings-page.php:45
 msgid "Google Drive documents"
 msgstr ""
 
-#: src/php/includes/admin/class-admin.php:49
 #: src/php/includes/admin/class-admin.php:50
+#: src/php/includes/admin/class-admin.php:51
 msgid "Basic options"
 msgstr ""
 
-#: src/php/includes/admin/class-admin.php:57
 #: src/php/includes/admin/class-admin.php:58
+#: src/php/includes/admin/class-admin.php:59
 msgid "Advanced options"
 msgstr ""
 
-#: src/php/includes/admin/class-admin.php:102
+#: src/php/includes/admin/class-admin.php:103
 msgid "The cache has been cleared."
 msgstr ""
 
-#: src/php/includes/admin/class-admin.php:159
+#: src/php/includes/admin/class-admin.php:160
 #. translators: 1: Start of a link to the settings 2: End of the link to the settings 3: Start of a help link 4: End of the help link
 msgid ""
 "Skaut Drive Documents needs to be %1$sconfigured%2$s before it can be used. "
 "See the %3$sdocumentation%4$s for more information."
 msgstr ""
 
-#: src/php/includes/admin/class-admin.php:177
+#: src/php/includes/admin/class-admin.php:178
+#: src/php/includes/admin/class-network-settings-page.php:60
 msgid "Settings"
 msgstr ""
 
@@ -51,144 +54,308 @@ msgstr ""
 msgid "Clear the cache now"
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:29
+#: src/php/includes/admin/class-basic-settings-page.php:30
 msgid "Step 1: Access to Google Drive"
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:45
+#: src/php/includes/admin/class-basic-settings-page.php:46
 msgid "Step 2: Root folder"
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:65
+#: src/php/includes/admin/class-basic-settings-page.php:73
+msgid "These settings are shared by all sites of the network."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:78
 #. translators: 1: Start of a help link 2: End of the help link
 msgid ""
 "See the %1$sdocumentation%2$s for more information about how to configure "
 "the plugin."
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:84
+#: src/php/includes/admin/class-basic-settings-page.php:97
+#: src/php/includes/admin/class-basic-settings-page.php:149
+#: src/php/includes/admin/class-network-settings-page.php:134
 msgid "The plugin has access to Google Drive."
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:85
+#: src/php/includes/admin/class-basic-settings-page.php:98
 msgid "Revoke access"
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:92
+#: src/php/includes/admin/class-basic-settings-page.php:105
 msgid ""
 "This website doesn’t use HTTPS. Google only accepts HTTPS redirect URIs "
 "(except for localhost), so granting access will fail. Switch the website to "
 "HTTPS first."
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:97
+#: src/php/includes/admin/class-basic-settings-page.php:110
 msgid ""
 "Create a project in the Google Cloud console and enable the Google Drive "
 "API in it."
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:98
+#: src/php/includes/admin/class-basic-settings-page.php:111
 msgid ""
 "Create an OAuth client ID of the type “Web application” with the values "
 "below."
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:99
+#: src/php/includes/admin/class-basic-settings-page.php:112
 msgid "Fill in the client ID and secret, save the changes and grant access."
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:103
+#: src/php/includes/admin/class-basic-settings-page.php:116
 msgid "Grant access"
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:111
+#: src/php/includes/admin/class-basic-settings-page.php:124
 msgid ""
 "Choose the folder with the documents for this website. Only the documents "
 "in this folder and its subfolders can be shown on the website."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:46
+#: src/php/includes/admin/class-basic-settings-page.php:146
+msgid ""
+"The connection to Google Drive and the root folder are set for the whole "
+"network by its administrator."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:151
+#: src/php/includes/admin/class-network-settings-page.php:136
+msgid "The shared connection to Google Drive isn’t set up yet."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:155
+#: src/php/includes/admin/class-network-settings-page.php:139
+msgid "Set up the connection and the root folder"
+msgstr ""
+
+#: src/php/includes/admin/class-dashboard.php:51
+#: src/php/includes/admin/class-dashboard.php:63
+msgid "Recently changed documents"
+msgstr ""
+
+#: src/php/includes/admin/class-dashboard.php:64
+#: src/blocks/recent/index.tsx:58
+msgid "Changed documents"
+msgstr ""
+
+#: src/php/includes/admin/class-dashboard.php:87
+msgid "Show all changed documents"
+msgstr ""
+
+#: src/php/includes/admin/class-dashboard.php:103
+msgid ""
+"The documents changed lately in the root folder of the plugin and its "
+"subfolders."
+msgstr ""
+
+#: src/php/includes/admin/class-dashboard.php:162
+#: src/php/includes/blocks/class-content-block.php:89
+#: src/php/includes/blocks/class-document-block.php:40
+msgid "Document"
+msgstr ""
+
+#: src/php/includes/admin/class-dashboard.php:163
+msgid "Changed"
+msgstr ""
+
+#: src/php/includes/admin/class-dashboard.php:164
+msgid "Size"
+msgstr ""
+
+#: src/php/includes/admin/class-dashboard.php:196
+msgid "%s ago"
+msgstr ""
+
+#: src/php/includes/admin/class-dashboard.php:108
+#. translators: %d: A number of days
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/php/includes/admin/class-dashboard.php:133
+#: src/php/includes/blocks/class-recent-block.php:54
+#. translators: %d: A number of days
+msgid "Nothing has changed in the last %d day."
+msgid_plural "Nothing has changed in the last %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/php/includes/admin/class-network-settings-page.php:80
+msgid "Settings saved."
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:85
+msgid "Connection to Google Drive"
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:86
+msgid "Each site connects to Google Drive on its own"
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:86
+msgid ""
+"The administrator of each site sets up the connection and the root folder "
+"in the settings of the site, as needed."
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:87
+msgid "All sites share one connection"
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:87
+msgid ""
+"The connection to Google Drive and the root folder are set once, on the "
+"main site, by a super admin. The other sites use them and can’t change "
+"them. The other settings, such as the defaults of the blocks, stay separate "
+"for each site."
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:106
+msgid "Sorry, you are not allowed to change these settings."
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:131
+msgid "Shared connection"
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:140
+msgid ""
+"The settings are on the main site, so the redirect URI for Google is the "
+"one of the main site."
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:142
+#. translators: 1: Start of a help link 2: End of the help link
+msgid "See the %1$sdocumentation%2$s for more information."
+msgstr ""
+
+#: src/php/includes/admin/class-oauth.php:47
 msgid "The authorization has expired. Please try again."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:48
+#: src/php/includes/admin/class-oauth.php:49
 msgid "Google hasn't returned an authorization code. Please try again."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:54
+#: src/php/includes/admin/class-oauth.php:55
 msgid "Access granted."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:72
+#: src/php/includes/admin/class-oauth.php:73
 msgid "Access revoked."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:91
+#: src/php/includes/admin/class-oauth.php:92
 msgid "Google has refused the authorization:"
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:99
+#: src/php/includes/admin/class-oauth.php:100
 msgid "Google hasn't provided a refresh token. Please try again."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:115
+#: src/php/includes/admin/class-oauth.php:116
 #. translators: %s: Link to the Google Cloud console
 msgid ""
 "Google Drive API is not enabled. Please enable it at %s and try again after "
 "a while."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:125
-#: src/php/includes/admin/class-oauth.php:127
+#: src/php/includes/admin/class-oauth.php:126
+#: src/php/includes/admin/class-oauth.php:128
 msgid "An unknown error has been encountered:"
 msgstr ""
 
+#: src/php/includes/blocks/class-access.php:60
+msgid "This content is only for the users of this website."
+msgstr ""
+
+#: src/php/includes/blocks/class-access.php:64
+msgid "This content is only for logged-in users."
+msgstr ""
+
+#: src/php/includes/blocks/class-access.php:65
+msgid "Log in"
+msgstr ""
+
 #: src/php/includes/blocks/class-content-block.php:59
-#: src/blocks/folder/view.ts:20
+#: src/php/includes/blocks/class-document-block.php:103
+msgid "Open"
+msgstr ""
+
+#: src/php/includes/blocks/class-content-block.php:59
 msgid "Open in Google Drive"
 msgstr ""
 
-#: src/php/includes/blocks/class-content-block.php:91
+#: src/php/includes/blocks/class-content-block.php:127
 msgid "The spreadsheet is empty."
 msgstr ""
 
-#: src/php/includes/blocks/class-document-block.php:34
-msgid "Document"
-msgstr ""
-
-#: src/php/includes/blocks/class-document-block.php:58
+#: src/php/includes/blocks/class-document-block.php:67
 msgid ""
 "To edit the document, sign in to a Google account which has been given edit "
 "access to it."
 msgstr ""
 
-#: src/php/includes/blocks/class-document-block.php:94
-msgid "Open"
-msgstr ""
-
-#: src/php/includes/blocks/class-document-block.php:98
+#: src/php/includes/blocks/class-document-block.php:107
 msgid "Download"
 msgstr ""
 
-#: src/php/includes/blocks/class-document-block.php:102
+#: src/php/includes/blocks/class-document-block.php:111
 msgid "Edit in Google"
 msgstr ""
 
-#: src/php/includes/blocks/class-folder-block.php:89
+#: src/php/includes/blocks/class-file-list.php:67
+msgid "Download %s"
+msgstr ""
+
+#: src/php/includes/blocks/class-folder-block.php:57
+#: src/ts/editor/FileBrowser.tsx:105
+msgid "Folder path"
+msgstr ""
+
+#: src/php/includes/blocks/class-folder-block.php:88
 msgid "This folder is empty."
 msgstr ""
 
-#: src/php/includes/blocks/class-folder-block.php:161
-msgid "Download %s"
+#: src/php/includes/blocks/class-folder-block.php:115
+msgid "Folder"
 msgstr ""
 
 #: src/php/includes/blocks/class-markup.php:93
 msgid "Drive Documents:"
 msgstr ""
 
-#: src/php/includes/class-drive.php:173
-#: src/php/includes/rest/class-rest-controller.php:216
+#: src/php/includes/blocks/class-search-block.php:48
+msgid "Search documents"
+msgstr ""
+
+#: src/php/includes/blocks/class-search-block.php:49
+#: src/blocks/search/index.tsx:71
+msgid "Search documents…"
+msgstr ""
+
+#: src/php/includes/blocks/class-search-block.php:53
+#: src/blocks/search/index.tsx:54
+msgid "Search"
+msgstr ""
+
+#: src/php/includes/blocks/class-search-block.php:57
+msgid "The search needs JavaScript."
+msgstr ""
+
+#: src/php/includes/class-drive.php:175
+#: src/php/includes/rest/class-rest-controller.php:217
 msgid "My Drive"
+msgstr ""
+
+#: src/php/includes/class-file-proxy.php:136
+#: src/php/includes/class-file-proxy.php:166
+msgid "The file is not available."
 msgstr ""
 
 #: src/php/includes/class-options.php:106
@@ -224,12 +391,12 @@ msgid "A CSS length, e.g. 640px or 80vh. A number without a unit is in pixels."
 msgstr ""
 
 #: src/php/includes/class-options.php:126
-#: src/blocks/folder/index.tsx:151
+#: src/ts/editor/ListControls.tsx:49
 msgid "List"
 msgstr ""
 
 #: src/php/includes/class-options.php:127
-#: src/blocks/folder/index.tsx:155
+#: src/ts/editor/ListControls.tsx:53
 msgid "Grid"
 msgstr ""
 
@@ -267,7 +434,7 @@ msgstr ""
 msgid "Oldest first"
 msgstr ""
 
-#: src/php/includes/class-plugin.php:46
+#: src/php/includes/class-plugin.php:54
 #. translators: %s: A list of PHP extensions
 msgid ""
 "Skaut Drive Documents needs these PHP extensions, which this server lacks: "
@@ -302,208 +469,247 @@ msgid ""
 "settings."
 msgstr ""
 
-#: src/blocks/content/index.tsx:125
+#: src/php/includes/rest/class-public-rest-controller.php:142
+msgid "Nothing was found."
+msgstr ""
+
+#: src/blocks/content/index.tsx:130
 msgid "Drive document content"
 msgstr ""
 
-#: src/blocks/content/index.tsx:129
+#: src/blocks/content/index.tsx:134
 msgid ""
 "Show the content of a Google Docs document or a Google Sheets spreadsheet "
 "directly in the page, read-only, in the style of the website."
 msgstr ""
 
-#: src/blocks/content/index.tsx:138
-#: src/blocks/document/index.tsx:96
+#: src/blocks/content/index.tsx:143
+#: src/blocks/document/index.tsx:101
 msgid "Choose from Google Drive"
-msgstr ""
-
-#: src/blocks/content/index.tsx:154
-#: src/blocks/document/index.tsx:112
-#: src/blocks/folder/index.tsx:134
-msgid "Replace"
 msgstr ""
 
 #: src/blocks/content/index.tsx:159
 #: src/blocks/document/index.tsx:117
-#: src/blocks/folder/index.tsx:139
+#: src/blocks/folder/index.tsx:116
+msgid "Replace"
+msgstr ""
+
+#: src/blocks/content/index.tsx:164
+#: src/blocks/document/index.tsx:122
+#: src/blocks/folder/index.tsx:121
+#: src/blocks/recent/index.tsx:104
 msgid "Display"
 msgstr ""
 
-#: src/blocks/content/index.tsx:169
+#: src/blocks/content/index.tsx:174
 msgid "Sheet"
 msgstr ""
 
-#: src/blocks/content/index.tsx:173
+#: src/blocks/content/index.tsx:178
 msgid "All sheets"
 msgstr ""
 
-#: src/blocks/content/index.tsx:190
+#: src/blocks/content/index.tsx:195
 msgid "The first row is a header"
 msgstr ""
 
-#: src/blocks/content/index.tsx:203
+#: src/blocks/content/index.tsx:208
 msgid "Keep the colours of the spreadsheet"
 msgstr ""
 
-#: src/blocks/content/index.tsx:207
+#: src/blocks/content/index.tsx:212
 msgid ""
 "The background and text colours of the cells. When turned off, the table "
 "takes the colours of the website."
 msgstr ""
 
-#: src/blocks/content/index.tsx:220
+#: src/blocks/content/index.tsx:225
 msgid "Show the names of the sheets"
 msgstr ""
 
-#: src/blocks/content/index.tsx:234
+#: src/blocks/content/index.tsx:239
 msgid "Maximum height"
 msgstr ""
 
-#: src/blocks/content/index.tsx:239
+#: src/blocks/content/index.tsx:244
 msgid ""
 "E.g. 600px. Longer tables can be scrolled. Leave empty to show the whole "
 "table."
 msgstr ""
 
-#: src/blocks/content/index.tsx:250
+#: src/blocks/content/index.tsx:255
 msgid "Show the name of the document"
 msgstr ""
 
-#: src/blocks/content/index.tsx:261
+#: src/blocks/content/index.tsx:266
 msgid "Show a link to Google Drive"
 msgstr ""
 
-#: src/blocks/content/index.tsx:271
+#: src/blocks/content/index.tsx:276
 msgid ""
 "The content is loaded from Google Drive and updated after the cache expires "
 "(see the advanced settings of the plugin). The document doesn’t need to be "
 "shared publicly."
 msgstr ""
 
-#: src/blocks/document/index.tsx:86
+#: src/blocks/content/index.tsx:290
+#: src/blocks/document/index.tsx:238
+#: src/blocks/folder/index.tsx:183
+#: src/blocks/recent/index.tsx:110
+#: src/blocks/search/index.tsx:100
+msgid "Access"
+msgstr ""
+
+#: src/blocks/document/index.tsx:91
 msgid "Drive document"
 msgstr ""
 
-#: src/blocks/document/index.tsx:87
+#: src/blocks/document/index.tsx:92
 msgid ""
 "Show a PDF, Word, Excel, PowerPoint or a Google Docs, Sheets or Slides file "
 "from Google Drive."
 msgstr ""
 
-#: src/blocks/document/index.tsx:121
+#: src/blocks/document/index.tsx:126
 msgid "Show as"
 msgstr ""
 
-#: src/blocks/document/index.tsx:125
+#: src/blocks/document/index.tsx:130
 msgid "Embedded preview"
 msgstr ""
 
-#: src/blocks/document/index.tsx:134
+#: src/blocks/document/index.tsx:139
 msgid "Embedded editor"
 msgstr ""
 
-#: src/blocks/document/index.tsx:143
+#: src/blocks/document/index.tsx:148
 msgid "Link only"
 msgstr ""
 
-#: src/blocks/document/index.tsx:157
+#: src/blocks/document/index.tsx:162
 msgid ""
 "Only visitors signed in to a Google account with edit access to the "
 "document can edit it. Others see it read-only or are asked to sign in."
 msgstr ""
 
-#: src/blocks/document/index.tsx:168
+#: src/blocks/document/index.tsx:173
 msgid "Height"
 msgstr ""
 
-#: src/blocks/document/index.tsx:171
+#: src/blocks/document/index.tsx:176
 msgid "E.g. 640px or 80vh. Leave empty for the default."
 msgstr ""
 
-#: src/blocks/document/index.tsx:183
+#: src/blocks/document/index.tsx:188
 msgid "Show the header with the name"
 msgstr ""
 
-#: src/blocks/document/index.tsx:195
+#: src/blocks/document/index.tsx:200
 msgid "Show the “Open” button"
 msgstr ""
 
-#: src/blocks/document/index.tsx:206
+#: src/blocks/document/index.tsx:211
 msgid "Show the “Download” button"
 msgstr ""
 
-#: src/blocks/document/index.tsx:218
+#: src/blocks/document/index.tsx:223
 msgid "Show the “Edit in Google” button"
 msgstr ""
 
-#: src/blocks/document/index.tsx:222
+#: src/blocks/document/index.tsx:227
 msgid "For visitors who have edit access to the document in Google Drive."
 msgstr ""
 
-#: src/blocks/folder/index.tsx:107
+#: src/blocks/folder/index.tsx:89
 msgid "Drive folder"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:108
+#: src/blocks/folder/index.tsx:90
 msgid "Show the files of a Google Drive folder as a list or a grid, with previews."
 msgstr ""
 
-#: src/blocks/folder/index.tsx:117
+#: src/blocks/folder/index.tsx:99
+#: src/ts/editor/FolderScope.tsx:41
 msgid "Choose a folder"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:143
-msgid "Layout"
-msgstr ""
-
-#: src/blocks/folder/index.tsx:147
-#: src/blocks/folder/index.tsx:188
-msgid "Default"
-msgstr ""
-
-#: src/blocks/folder/index.tsx:169
-msgid "Columns"
-msgstr ""
-
-#: src/blocks/folder/index.tsx:181
+#: src/blocks/folder/index.tsx:129
 msgid "Order files by"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:198
-msgid "Clicking a file"
+#: src/blocks/folder/index.tsx:136
+#: src/ts/editor/ListControls.tsx:45
+msgid "Default"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:205
-msgid "Shows a preview on the page"
-msgstr ""
-
-#: src/blocks/folder/index.tsx:212
-msgid "Opens it in Google Drive"
-msgstr ""
-
-#: src/blocks/folder/index.tsx:227
+#: src/blocks/folder/index.tsx:145
 msgid "Show the folder name"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:238
+#: src/blocks/folder/index.tsx:156
 msgid "Show subfolders"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:249
-msgid "Show the date of the last change"
+#: src/blocks/folder/index.tsx:168
+msgid "Open subfolders on the page"
 msgstr ""
 
-#: src/blocks/folder/index.tsx:260
-msgid "Show the file size"
+#: src/blocks/folder/index.tsx:172
+msgid ""
+"Visitors browse the subfolders in the block, with a path to go back. When "
+"turned off, subfolders open in Google Drive."
 msgstr ""
 
-#: src/blocks/folder/index.tsx:271
-msgid "Show download buttons"
+#: src/blocks/folder/view.ts:83
+msgid "The folder couldn’t be opened."
 msgstr ""
 
-#: src/blocks/folder/view.ts:24
-msgid "Close"
+#: src/blocks/recent/index.tsx:61
+msgid "Look in"
 msgstr ""
+
+#: src/blocks/recent/index.tsx:71
+msgid "Title"
+msgstr ""
+
+#: src/blocks/recent/index.tsx:78
+msgid "Changed in the last days"
+msgstr ""
+
+#: src/blocks/recent/index.tsx:92
+msgid "Most documents shown"
+msgstr ""
+
+#: src/blocks/search/index.tsx:56
+msgid "Search in"
+msgstr ""
+
+#: src/blocks/search/index.tsx:66
+msgid "Text in the search field"
+msgstr ""
+
+#: src/blocks/search/index.tsx:82
+msgid "Most results shown"
+msgstr ""
+
+#: src/blocks/search/index.tsx:94
+msgid "Results"
+msgstr ""
+
+#: src/blocks/search/view.ts:36
+msgid "Searching…"
+msgstr ""
+
+#: src/blocks/search/view.ts:56
+msgid "The search failed."
+msgstr ""
+
+#: src/blocks/search/view.ts:44
+#. translators: %d: A number of documents
+msgid "%d document found."
+msgid_plural "%d documents found."
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/ts/admin/root-selection.ts:58
 msgid "Loading…"
@@ -542,10 +748,6 @@ msgstr ""
 msgid "Choose a folder from Google Drive"
 msgstr ""
 
-#: src/ts/editor/FileBrowser.tsx:105
-msgid "Folder path"
-msgstr ""
-
 #: src/ts/editor/FileBrowser.tsx:128
 #: src/ts/editor/FileBrowser.tsx:129
 msgid "Search in this folder"
@@ -564,6 +766,46 @@ msgstr ""
 #: src/ts/editor/FileBrowser.tsx:209
 #. translators: %s: The name of a folder
 msgid "Choose “%s”"
+msgstr ""
+
+#: src/ts/editor/FolderScope.tsx:31
+msgid "The whole root folder of the plugin"
+msgstr ""
+
+#: src/ts/editor/FolderScope.tsx:48
+msgid "Use the root folder"
+msgstr ""
+
+#: src/ts/editor/ListControls.tsx:41
+msgid "Layout"
+msgstr ""
+
+#: src/ts/editor/ListControls.tsx:67
+msgid "Columns"
+msgstr ""
+
+#: src/ts/editor/ListControls.tsx:79
+msgid "Clicking a file"
+msgstr ""
+
+#: src/ts/editor/ListControls.tsx:83
+msgid "Shows a preview on the page"
+msgstr ""
+
+#: src/ts/editor/ListControls.tsx:90
+msgid "Opens it in a new tab"
+msgstr ""
+
+#: src/ts/editor/ListControls.tsx:105
+msgid "Show the date of the last change"
+msgstr ""
+
+#: src/ts/editor/ListControls.tsx:114
+msgid "Show the file size"
+msgstr ""
+
+#: src/ts/editor/ListControls.tsx:120
+msgid "Show download buttons"
 msgstr ""
 
 #: src/ts/editor/NotConfigured.tsx:12
@@ -614,6 +856,32 @@ msgstr ""
 msgid "Share with anyone with the link"
 msgstr ""
 
+#: src/ts/editor/VisibilityControl.tsx:23
+msgid "Who can see it"
+msgstr ""
+
+#: src/ts/editor/VisibilityControl.tsx:27
+msgid "Everybody"
+msgstr ""
+
+#: src/ts/editor/VisibilityControl.tsx:31
+msgid "Only logged-in users"
+msgstr ""
+
+#: src/ts/editor/VisibilityControl.tsx:44
+msgid ""
+"Visitors who aren’t logged in see a link to log in. The files are sent "
+"through the website, so they don’t need to be shared in Google Drive."
+msgstr ""
+
+#: src/ts/frontend/preview.ts:20
+msgid "Open in a new tab"
+msgstr ""
+
+#: src/ts/frontend/preview.ts:24
+msgid "Close"
+msgstr ""
+
 #: src/blocks/content/block.json
 msgctxt "block title"
 msgid "Drive document content"
@@ -627,6 +895,16 @@ msgstr ""
 #: src/blocks/folder/block.json
 msgctxt "block title"
 msgid "Drive folder"
+msgstr ""
+
+#: src/blocks/recent/block.json
+msgctxt "block title"
+msgid "Recently changed documents"
+msgstr ""
+
+#: src/blocks/search/block.json
+msgctxt "block title"
+msgid "Drive document search"
 msgstr ""
 
 #: src/blocks/content/block.json
@@ -648,9 +926,23 @@ msgctxt "block description"
 msgid "Show the files of a Google Drive folder as a list or a grid, with previews."
 msgstr ""
 
+#: src/blocks/recent/block.json
+msgctxt "block description"
+msgid "The documents changed lately in a Google Drive folder and its subfolders."
+msgstr ""
+
+#: src/blocks/search/block.json
+msgctxt "block description"
+msgid ""
+"A search field which finds documents in a Google Drive folder and its "
+"subfolders by their name and content."
+msgstr ""
+
 #: src/blocks/content/block.json
 #: src/blocks/document/block.json
 #: src/blocks/folder/block.json
+#: src/blocks/recent/block.json
+#: src/blocks/search/block.json
 msgctxt "block keyword"
 msgid "google"
 msgstr ""
@@ -658,6 +950,8 @@ msgstr ""
 #: src/blocks/content/block.json
 #: src/blocks/document/block.json
 #: src/blocks/folder/block.json
+#: src/blocks/recent/block.json
+#: src/blocks/search/block.json
 msgctxt "block keyword"
 msgid "drive"
 msgstr ""
@@ -720,6 +1014,33 @@ msgid "files"
 msgstr ""
 
 #: src/blocks/folder/block.json
+#: src/blocks/recent/block.json
+#: src/blocks/search/block.json
 msgctxt "block keyword"
 msgid "documents"
+msgstr ""
+
+#: src/blocks/recent/block.json
+msgctxt "block keyword"
+msgid "recent"
+msgstr ""
+
+#: src/blocks/recent/block.json
+msgctxt "block keyword"
+msgid "changes"
+msgstr ""
+
+#: src/blocks/recent/block.json
+msgctxt "block keyword"
+msgid "news"
+msgstr ""
+
+#: src/blocks/search/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr ""
+
+#: src/blocks/search/block.json
+msgctxt "block keyword"
+msgid "find"
 msgstr ""
