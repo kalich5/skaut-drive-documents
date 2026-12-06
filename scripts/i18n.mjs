@@ -46,10 +46,27 @@ function extract( source ) {
 			line: source.slice( 0, match.index ).split( '\n' ).length,
 		} );
 	}
+	// Plurals: _n( 'single', 'plural', count, 'domain' ).
+	const plural =
+		/\b_n\(\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")\s*,\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")\s*,[^;]*?,\s*['"]skaut-drive-documents['"]/gs;
+	for ( const match of source.matchAll( plural ) ) {
+		strings.push( {
+			msgid:
+				match[ 1 ] !== undefined
+					? unescape( match[ 1 ], "'" )
+					: unescape( match[ 2 ], '"' ),
+			plural:
+				match[ 3 ] !== undefined
+					? unescape( match[ 3 ], "'" )
+					: unescape( match[ 4 ], '"' ),
+			comment: '',
+			line: source.slice( 0, match.index ).split( '\n' ).length,
+		} );
+	}
 	// The translator comments of PHP are written on the line before the call.
 	const comments = [
 		...source.matchAll(
-			/\/\*\s*translators:\s*(.*?)\s*\*\/\s*\n?\s*(?:esc_html__|esc_attr__|__|sprintf\(\s*__|esc_html\(\s*sprintf)/gs
+			/\/\*\s*translators:\s*(.*?)\s*\*\/\s*\n?\s*(?:esc_html__|esc_attr__|__|_n|sprintf\(\s*__|sprintf\(\s*_n|esc_html\(\s*sprintf|\$\w+\s*=\s*sprintf)/gs
 		),
 	];
 	for ( const comment of comments ) {
@@ -66,12 +83,13 @@ function extract( source ) {
 
 function pot() {
 	const translations = { '': {} };
-	const add = ( msgid, reference, comment = '', msgctxt = '' ) => {
+	const add = ( msgid, reference, comment = '', msgctxt = '', plural ) => {
 		translations[ msgctxt ] ??= {};
 		const entry = ( translations[ msgctxt ][ msgid ] ??= {
 			msgctxt: msgctxt || undefined,
 			msgid,
-			msgstr: [ '' ],
+			msgid_plural: plural,
+			msgstr: plural === undefined ? [ '' ] : [ '', '' ],
 			comments: { reference: '', extracted: '' },
 		} );
 		entry.comments.reference = [ entry.comments.reference, reference ]
@@ -87,7 +105,13 @@ function pot() {
 		...files( 'src', /\.tsx?$/ ),
 	] ) {
 		for ( const string of extract( readFileSync( file, 'utf8' ) ) ) {
-			add( string.msgid, `${ file }:${ string.line }`, string.comment );
+			add(
+				string.msgid,
+				`${ file }:${ string.line }`,
+				string.comment,
+				'',
+				string.plural
+			);
 		}
 	}
 
@@ -183,7 +207,25 @@ function compile() {
 		// One JSON file per script, with the strings used in it, named by the MD5 of the path of the script.
 		for ( const script of scripts ) {
 			const messages = {};
+			// The singular of a plural is followed by the plural, not by the text domain.
+			for ( const entry of Object.values(
+				po.translations[ '' ] ?? {}
+			) ) {
+				if (
+					entry.msgid_plural &&
+					entry.msgstr[ 0 ] !== '' &&
+					script.source.includes( JSON.stringify( entry.msgid ) ) &&
+					script.source.includes(
+						JSON.stringify( entry.msgid_plural )
+					)
+				) {
+					messages[ entry.msgid ] = entry.msgstr;
+				}
+			}
 			for ( const msgid of usedStrings( script.source ) ) {
+				if ( messages[ msgid ] !== undefined ) {
+					continue;
+				}
 				const entry = po.translations[ '' ]?.[ msgid ];
 				if ( entry === undefined || entry.msgstr[ 0 ] === '' ) {
 					process.stderr.write(

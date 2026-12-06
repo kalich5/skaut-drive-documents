@@ -31,6 +31,10 @@ import { FileBrowser } from '../../ts/editor/FileBrowser';
 import { NotConfigured } from '../../ts/editor/NotConfigured';
 import { SharingPanel } from '../../ts/editor/SharingPanel';
 import { getSettings, type DriveItem } from '../../ts/editor/types';
+import {
+	VisibilityControl,
+	type Visibility,
+} from '../../ts/editor/VisibilityControl';
 import metadata from './block.json';
 
 import './editor.css';
@@ -47,6 +51,7 @@ type Attributes = {
 	showTitle: boolean;
 	showSource: boolean;
 	maxHeight: string;
+	visibility: Visibility;
 };
 
 function useSheets( path: Array< string >, enabled: boolean ) {
@@ -274,9 +279,22 @@ function Edit( { attributes, setAttributes }: BlockEditProps< Attributes > ) {
 						) }
 					</p>
 				</PanelBody>
-				{ isPreview && attributes.path.length > 0 && (
-					<SharingPanel path={ attributes.path } isFolder={ false } />
-				) }
+				{ isPreview &&
+					attributes.visibility === 'public' &&
+					attributes.path.length > 0 && (
+						<SharingPanel
+							path={ attributes.path }
+							isFolder={ false }
+						/>
+					) }
+				<PanelBody title={ __( 'Access', 'skaut-drive-documents' ) }>
+					<VisibilityControl
+						value={ attributes.visibility }
+						onChange={ ( visibility ) =>
+							setAttributes( { visibility } )
+						}
+					/>
+				</PanelBody>
 			</InspectorControls>
 			<Disabled>
 				<ServerSideRender

@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "skaut-drive-documents/document",
-	"version": "2.0.0",
+	"version": "2.1.0",
 	"title": "Drive document",
 	"category": "embed",
 	"icon": "media-document",
@@ -19,7 +19,8 @@
 		"showHeader": { "type": "boolean", "default": true },
 		"showOpen": { "type": "boolean", "default": true },
 		"showDownload": { "type": "boolean", "default": true },
-		"showEdit": { "type": "boolean", "default": false }
+		"showEdit": { "type": "boolean", "default": false },
+		"visibility": { "type": "string", "enum": [ "public", "logged-in" ], "default": "public" }
 	},
 	"supports": {
 		"html": false,

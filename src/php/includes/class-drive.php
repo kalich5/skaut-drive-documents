@@ -20,13 +20,15 @@ use Sgdd\Vendor\Psr\Http\Message\ResponseInterface;
 
 /**
  * All the Google Drive operations of the plugin, with caching.
+ *
+ * @SuppressWarnings("PHPMD.TooManyPublicMethods")
  */
 final class Drive {
 
 	/**
 	 * The fields requested for files.
 	 */
-	private const FILE_FIELDS = 'id, name, mimeType, modifiedTime, size, hasThumbnail, thumbnailLink, shortcutDetails(targetId, targetMimeType)';
+	public const FILE_FIELDS = 'id, name, mimeType, modifiedTime, size, hasThumbnail, thumbnailLink, shortcutDetails(targetId, targetMimeType)';
 
 	/**
 	 * The name of the option holding the cache generation. Increasing it invalidates the whole cache.
@@ -342,24 +344,6 @@ final class Drive {
 	}
 
 	/**
-	 * Exports a Google Docs, Sheets or Slides file in another format.
-	 *
-	 * @param string $file_id The ID of the file.
-	 * @param string $mime_type The MIME type of the export.
-	 *
-	 * @throws Not_Authorized_Exception Not authorized.
-	 * @throws Not_Found_Exception The file doesn't exist.
-	 * @throws API_Exception An API error.
-	 */
-	private static function export( string $file_id, string $mime_type ): string {
-		$response = Google_Client::call(
-			static fn ( Drive_Service $drive ) => $drive->files->export( $file_id, $mime_type, array( 'alt' => 'media' ) )
-		);
-
-		return $response instanceof ResponseInterface ? strval( $response->getBody() ) : '';
-	}
-
-	/**
 	 * Returns the parents of a file.
 	 *
 	 * @param string $file_id The ID of the file.
@@ -370,7 +354,7 @@ final class Drive {
 	 * @throws Not_Found_Exception The file doesn't exist.
 	 * @throws API_Exception An API error.
 	 */
-	private static function get_parents( string $file_id ): array {
+	public static function get_parents( string $file_id ): array {
 		return self::cached(
 			'parents_' . md5( $file_id ),
 			static fn (): array => array_values(
@@ -388,6 +372,16 @@ final class Drive {
 	}
 
 	/**
+	 * Stores the parents of a file in the cache, e.g. when they came with a listing.
+	 *
+	 * @param string       $file_id The ID of the file.
+	 * @param list<string> $parents The IDs of its parents.
+	 */
+	public static function store_parents( string $file_id, array $parents ): void {
+		self::store( 'parents_' . md5( $file_id ), $parents );
+	}
+
+	/**
 	 * Resolves the `root` alias to the real ID of My Drive.
 	 *
 	 * @param string $id The ID.
@@ -396,7 +390,7 @@ final class Drive {
 	 * @throws Not_Found_Exception The file doesn't exist.
 	 * @throws API_Exception An API error.
 	 */
-	private static function resolve_id( string $id ): string {
+	public static function resolve_id( string $id ): string {
 		if ( 'root' !== $id ) {
 			return $id;
 		}
@@ -421,7 +415,7 @@ final class Drive {
 	 *
 	 * @return T The value.
 	 */
-	private static function cached( string $key, callable $compute ): mixed {
+	public static function cached( string $key, callable $compute ): mixed {
 		$minutes = Options::$cache_minutes->get();
 
 		if ( 0 === $minutes ) {
@@ -436,7 +430,7 @@ final class Drive {
 		}
 
 		$result = $compute();
-		set_transient( $transient, array( 'v' => $result ), $minutes * MINUTE_IN_SECONDS );
+		self::store( $key, $result );
 
 		return $result;
 	}
@@ -446,7 +440,39 @@ final class Drive {
 	 *
 	 * @param string $value The value.
 	 */
-	private static function escape_query( string $value ): string {
+	public static function escape_query( string $value ): string {
 		return addcslashes( $value, "\\'" );
+	}
+
+	/**
+	 * Exports a Google Docs, Sheets or Slides file in another format.
+	 *
+	 * @param string $file_id The ID of the file.
+	 * @param string $mime_type The MIME type of the export.
+	 *
+	 * @throws Not_Authorized_Exception Not authorized.
+	 * @throws Not_Found_Exception The file doesn't exist.
+	 * @throws API_Exception An API error.
+	 */
+	private static function export( string $file_id, string $mime_type ): string {
+		$response = Google_Client::call(
+			static fn ( Drive_Service $drive ) => $drive->files->export( $file_id, $mime_type, array( 'alt' => 'media' ) )
+		);
+
+		return $response instanceof ResponseInterface ? strval( $response->getBody() ) : '';
+	}
+
+	/**
+	 * Stores a value in the cache.
+	 *
+	 * @param string $key The cache key.
+	 * @param mixed  $value The value.
+	 */
+	private static function store( string $key, mixed $value ): void {
+		$minutes = Options::$cache_minutes->get();
+
+		if ( $minutes > 0 ) {
+			set_transient( 'sgdd_' . intval( get_option( self::CACHE_GENERATION_OPTION, 0 ) ) . '_' . $key, array( 'v' => $value ), $minutes * MINUTE_IN_SECONDS );
+		}
 	}
 }

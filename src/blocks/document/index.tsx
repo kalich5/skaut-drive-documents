@@ -28,6 +28,10 @@ import { FileBrowser } from '../../ts/editor/FileBrowser';
 import { NotConfigured } from '../../ts/editor/NotConfigured';
 import { SharingPanel } from '../../ts/editor/SharingPanel';
 import { getSettings, type DriveItem } from '../../ts/editor/types';
+import {
+	VisibilityControl,
+	type Visibility,
+} from '../../ts/editor/VisibilityControl';
 import metadata from './block.json';
 
 import '../../css/style.css';
@@ -44,6 +48,7 @@ type Attributes = {
 	showOpen: boolean;
 	showDownload: boolean;
 	showEdit: boolean;
+	visibility: Visibility;
 };
 
 function Edit( { attributes, setAttributes }: BlockEditProps< Attributes > ) {
@@ -230,7 +235,17 @@ function Edit( { attributes, setAttributes }: BlockEditProps< Attributes > ) {
 						/>
 					) }
 				</PanelBody>
-				<SharingPanel path={ attributes.path } isFolder={ false } />
+				<PanelBody title={ __( 'Access', 'skaut-drive-documents' ) }>
+					<VisibilityControl
+						value={ attributes.visibility }
+						onChange={ ( visibility ) =>
+							setAttributes( { visibility } )
+						}
+					/>
+				</PanelBody>
+				{ attributes.visibility === 'public' && (
+					<SharingPanel path={ attributes.path } isFolder={ false } />
+				) }
 			</InspectorControls>
 			<ServerSideRender
 				block={ metadata.name }

@@ -80,6 +80,42 @@ final class Drive_Fixtures {
 	}
 
 	/**
+	 * Puts a file in the cache.
+	 *
+	 * @param Drive_File $file The file.
+	 */
+	public static function file( Drive_File $file ): void {
+		set_transient( self::key( 'file_' . md5( $file->id ) ), array( 'v' => $file->to_array() ), HOUR_IN_SECONDS );
+	}
+
+	/**
+	 * Puts the results of a full-text search in the cache.
+	 *
+	 * @param string           $folder_id The ID of the folder searched.
+	 * @param string           $text The text searched for.
+	 * @param int              $limit The most results.
+	 * @param list<Drive_File> $files The results.
+	 */
+	public static function search( string $folder_id, string $text, int $limit, array $files ): void {
+		$items = array_map( static fn ( Drive_File $file ): array => $file->to_array(), $files );
+		set_transient( self::key( 'search_' . md5( $folder_id . '|' . $text . '|' . $limit ) ), array( 'v' => $items ), HOUR_IN_SECONDS );
+	}
+
+	/**
+	 * Puts the recently changed files of a folder in the cache.
+	 *
+	 * @param string           $folder_id The ID of the folder.
+	 * @param int              $days How many days back.
+	 * @param int              $limit The most results.
+	 * @param list<Drive_File> $files The results.
+	 */
+	public static function recent( string $folder_id, int $days, int $limit, array $files ): void {
+		$since = gmdate( 'Y-m-d\TH:00:00\Z', time() - $days * DAY_IN_SECONDS );
+		$items = array_map( static fn ( Drive_File $file ): array => $file->to_array(), $files );
+		set_transient( self::key( 'recent_' . md5( $folder_id . '|' . $since . '|' . $limit ) ), array( 'v' => $items ), HOUR_IN_SECONDS );
+	}
+
+	/**
 	 * Returns some files of different kinds.
 	 *
 	 * @return list<Drive_File>

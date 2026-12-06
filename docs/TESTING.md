@@ -36,6 +36,9 @@ The tests never call the Google API. `tests/class-drive-fixtures.php` (`Sgdd\Tes
 | `parents( $id, $parents )` | The parents of a file, used by `Drive::check_path()` |
 | `my_drive( $id )` | The real ID behind the `root` alias of My Drive |
 | `content( $id, $kind, $parts )` | The converted content of a Doc (`gdoc`) or Sheet (`gsheet`) |
+| `file( $file )` | The metadata of one file, used by `Drive::get_file()` and the file proxy |
+| `search( $folder, $text, $limit, $files )` | The results of `Drive_Search::search()` |
+| `recent( $folder, $days, $limit, $files )` | The results of `Drive_Search::recent()` (the key uses the time rounded to the hour) |
 | `files()` | Sample `Drive_File` objects (a folder, a PDF, a Google Doc) |
 
 The transient names must match the ones in `Drive` (`sgdd_{generation}_{key}`). When you change a cache key in `Drive` (e.g. `content_v2_`), change it in `Drive_Fixtures` too.

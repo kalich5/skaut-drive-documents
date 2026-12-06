@@ -1,6 +1,6 @@
 {
   "name": "skaut-drive-documents",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "A WordPress plugin to display and edit documents using Google Drive as file storage",
   "keywords": [

@@ -251,7 +251,7 @@ final class Rest_Controller {
 	 *
 	 * @return callable(WP_REST_Request<array<string, mixed>>): (WP_REST_Response|WP_Error)
 	 */
-	private static function wrap( callable $callback ): callable {
+	public static function wrap( callable $callback ): callable {
 		return static function ( WP_REST_Request $request ) use ( $callback ) {
 			try {
 				return rest_ensure_response( $callback( $request ) );

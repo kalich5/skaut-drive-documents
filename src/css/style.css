@@ -510,6 +510,142 @@
 	color: var(--sgdd-muted);
 }
 
+/* Folder navigation */
+
+.sgdd-folder__path {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	margin-bottom: 0.75rem;
+}
+
+.sgdd-folder__path[hidden] {
+	display: none;
+}
+
+.sgdd-folder__crumb {
+	background: none;
+	border: 0;
+	color: inherit;
+	font: inherit;
+	padding: 0;
+}
+
+button.sgdd-folder__crumb {
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+span.sgdd-folder__crumb {
+	font-weight: 600;
+}
+
+.sgdd-folder__separator {
+	color: var(--sgdd-muted);
+}
+
+.sgdd-folder[aria-busy="true"] .sgdd-folder__content,
+.sgdd-folder[aria-busy="true"] .sgdd-search__results {
+	opacity: 0.5;
+	transition: opacity 0.2s ease;
+}
+
+.sgdd-folder__error {
+	color: #d63638;
+}
+
+/* Drive document search block */
+
+.sgdd-search__form {
+	display: flex;
+	gap: 0.5rem;
+	margin-bottom: 0.75rem;
+}
+
+.sgdd-search__input {
+	border: 1px solid var(--sgdd-border);
+	border-radius: 999px;
+	color: inherit;
+	flex: 1;
+	font: inherit;
+	min-width: 0;
+	padding: 0.5rem 1rem;
+}
+
+.sgdd-search__input:focus-visible {
+	outline: 2px solid var(--sgdd-accent);
+	outline-offset: 1px;
+}
+
+.sgdd-search__button {
+	background: var(--sgdd-surface);
+	cursor: pointer;
+	font: inherit;
+}
+
+.sgdd-search__status {
+	color: var(--sgdd-muted);
+	font-size: 0.875rem;
+	margin: 0 0 0.5rem;
+}
+
+.sgdd-search__status:empty {
+	display: none;
+}
+
+/* Blocks for logged-in users */
+
+.sgdd-login {
+	border: 1px dashed color-mix(in srgb, currentcolor 30%, transparent);
+	border-radius: 12px;
+	box-sizing: border-box;
+	padding: 1rem;
+}
+
+/* Dashboard widget in the administration */
+
+.sgdd-dashboard__list {
+	margin: 0;
+}
+
+.sgdd-dashboard__list li {
+	align-items: center;
+	display: flex;
+	gap: 0.75rem;
+	margin-bottom: 0.625rem;
+}
+
+.sgdd-dashboard__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.sgdd-dashboard__text a {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sgdd-dashboard__time {
+	color: #646970;
+	font-size: 12px;
+}
+
+.sgdd-dashboard__more {
+	border-top: 1px solid #f0f0f1;
+	margin: 0;
+	padding-top: 0.75rem;
+}
+
+.sgdd-dashboard__table .sgdd-badge {
+	height: 2rem;
+	vertical-align: middle;
+	width: 2rem;
+}
+
 /* Errors, shown only to editors */
 
 .sgdd-error {

@@ -12,10 +12,10 @@ The compiled files are created in `dist/languages/` by the build and are not com
 ### Extraction: `node scripts/i18n.mjs pot`
 
 `pot()` collects the strings into the template:
-- from `src/php/**/*.php` and `src/**/*.ts(x)`: calls of `__`, `_e`, `esc_html__`, `esc_html_e`, `esc_attr__` and `esc_attr_e` with the text domain, with the `translators:` comments;
+- from `src/php/**/*.php` and `src/**/*.ts(x)`: calls of `__`, `_e`, `esc_html__`, `esc_html_e`, `esc_attr__`, `esc_attr_e` and `_n` (singular + plural, `msgid_plural`) with the text domain, with the `translators:` comments;
 - from every `block.json`: the `title`, `description` and `keywords`, with the contexts WordPress uses for them (`block title`, `block description`, `block keyword`).
 
-Only these functions are recognised. Don't use `_x`, `_n` or a domain stored in a variable without extending the script.
+Only these functions are recognised. Don't use `_x`, `_nx` or a domain stored in a variable without extending the script.
 
 ### Updating a translation: `node scripts/i18n-init.mjs cs_CZ [new.json]`
 

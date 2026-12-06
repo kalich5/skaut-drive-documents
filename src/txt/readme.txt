@@ -4,7 +4,7 @@ Tags: google drive, documents, pdf, embed, block
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: MIT
 License URI: https://github.com/skaut/skaut-google-drive-documents/blob/master/LICENSE
 
@@ -18,7 +18,17 @@ Show PDF, Word, Excel, PowerPoint and Google Docs, Sheets and Slides files from 
 
 * **Drive document** – embeds one file: a PDF, a Word, Excel or PowerPoint document, a Google Docs document, a Google Sheets spreadsheet, a Google Slides presentation, a Google Form, an image or a video. It can be shown as an embedded preview, as an embedded editor for people with edit access, or just as a link. Buttons for opening, downloading and editing the file in Google can be turned on and off.
 * **Drive document content** – shows a Google Docs document or a Google Sheets spreadsheet directly in the page as text and tables in the style of the website, read-only. The content is loaded through the Google Drive API, so the document doesn't need to be shared publicly, and it is updated after the cache expires. Ideal for price lists, schedules or ticket tables kept in Google Sheets.
-* **Drive folder** – lists the files in a folder as a list or a grid of cards with the date and size. Clicking a file shows a preview on the page. Visitors can download the files.
+* **Drive folder** – lists the files in a folder as a list or a grid of cards with the date and size. Clicking a file shows a preview on the page, clicking a subfolder opens it on the page with breadcrumbs. Visitors can download the files.
+* **Drive search** – a search field which finds documents by their name and content in a folder and all its subfolders.
+* **Recently changed documents** – the documents changed lately in a folder and its subfolders, newest first.
+
+= Documents for members only =
+
+Every block can be shown only to logged-in users. Visitors see a link to log in instead. The files of such blocks are sent through the website, so they don't have to be shared publicly in Google Drive and their links work only for logged-in users.
+
+= Administration =
+
+The dashboard shows a widget with the recently changed documents, and the page Dashboard → Changed documents lists all the changes of the last week, month, quarter or year.
 
 = Features =
 
@@ -64,6 +74,13 @@ The access is needed for sharing files from the block editor. The plugin never c
 == Screenshots ==
 
 == Changelog ==
+
+= 2.1.0 =
+* Subfolders in the Drive folder block open right on the page, with breadcrumbs.
+* New Drive search block for finding documents by name and content.
+* New Recently changed documents block.
+* Dashboard widget and page with the recently changed documents.
+* Blocks can be shown only to logged-in users; their files are sent through the website without being shared publicly.
 
 = 2.0.0 =
 * New Drive document content block showing Google Docs and Sheets directly in the page.

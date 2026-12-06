@@ -21,11 +21,13 @@ for ( const [ context, entries ] of Object.entries( pot.translations ) ) {
 		if ( msgid === '' ) {
 			continue;
 		}
+		// A plural has one translation per plural form, given as an array in the JSON file.
+		const previous = old.translations[ context ]?.[ msgid ]?.msgstr;
 		const translated =
-			old.translations[ context ]?.[ msgid ]?.msgstr[ 0 ] ||
-			added[ msgid ] ||
-			'';
-		entry.msgstr = [ translated ];
+			previous !== undefined && previous[ 0 ] !== ''
+				? previous
+				: [ added[ msgid ] ?? '' ].flat();
+		entry.msgstr = translated;
 	}
 }
 

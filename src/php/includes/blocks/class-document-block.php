@@ -20,7 +20,7 @@ final class Document_Block {
 	/**
 	 * Renders the block.
 	 *
-	 * The block stores everything needed for rendering, so no request to Google Drive is made.
+	 * The block stores everything needed for rendering, so no request to Google Drive is made. Blocks for logged-in users link to the file proxy of the plugin.
 	 *
 	 * @param array<string, mixed> $attributes The block attributes.
 	 */
@@ -31,12 +31,21 @@ final class Document_Block {
 			return '';
 		}
 
+		$visibility = Access::visibility( $attributes );
+
+		if ( ! Access::allowed( $visibility ) ) {
+			return Access::login_message();
+		}
+
 		$name     = Markup::string_attribute( $attributes, 'fileName', __( 'Document', 'skaut-drive-documents' ) );
-		$kind     = Drive_File::kind_of( Markup::string_attribute( $attributes, 'mimeType' ) );
+		$mime     = Markup::string_attribute( $attributes, 'mimeType' );
+		$kind     = Drive_File::kind_of( $mime );
+		$links    = new Links( $id, $kind, $mime, $visibility );
 		$edit_url = Drive_File::edit_url_for( $id, $kind );
-		$mode     = self::mode( Markup::string_attribute( $attributes, 'mode', 'preview' ), null !== $edit_url );
+		$preview  = $links->preview();
+		$mode     = self::mode( Markup::string_attribute( $attributes, 'mode', 'preview' ), null !== $edit_url, null !== $preview );
 		$height   = Markup::css_length( $attributes['height'] ?? '', Markup::css_length( Options::$embed_height->get(), '640px' ) );
-		$actions  = self::actions( $attributes, $id, $kind, $mode );
+		$actions  = self::actions( $attributes, $links, $edit_url, $mode );
 
 		$html = '';
 
@@ -48,7 +57,7 @@ final class Document_Block {
 		}
 
 		if ( 'link' !== $mode ) {
-			$frame_url = 'edit' === $mode ? strval( $edit_url ) : Drive_File::preview_url_for( $id, $kind );
+			$frame_url = 'edit' === $mode ? strval( $edit_url ) : strval( $preview );
 			$html     .= '<div class="sgdd-doc__frame" style="height:' . esc_attr( $height ) . '">' .
 				'<iframe src="' . esc_url( $frame_url ) . '" title="' . esc_attr( $name ) . '" loading="lazy" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe>' .
 				'</div>';
@@ -68,30 +77,30 @@ final class Document_Block {
 	 *
 	 * @param string $mode The mode chosen in the block.
 	 * @param bool   $is_editable Whether the file can be edited in Google Drive.
+	 * @param bool   $has_preview Whether the file can be previewed, which files sent through the website can't always be.
 	 */
-	private static function mode( string $mode, bool $is_editable ): string {
+	private static function mode( string $mode, bool $is_editable, bool $has_preview ): string {
 		if ( 'link' === $mode || ( 'edit' === $mode && $is_editable ) ) {
 			return $mode;
 		}
 
-		return 'preview';
+		return $has_preview ? 'preview' : 'link';
 	}
 
 	/**
 	 * Returns the action buttons of the document.
 	 *
 	 * @param array<string, mixed> $attributes The block attributes.
-	 * @param string               $id The ID of the file.
-	 * @param string               $kind The kind of the file.
+	 * @param Links                $links The links of the file.
+	 * @param string|null          $edit_url The URL of the Google editor, if the file can be edited.
 	 * @param string               $mode The display mode.
 	 */
-	private static function actions( array $attributes, string $id, string $kind, string $mode ): string {
+	private static function actions( array $attributes, Links $links, ?string $edit_url, string $mode ): string {
 		$actions      = '';
-		$download_url = Drive_File::download_url_for( $id, $kind );
-		$edit_url     = Drive_File::edit_url_for( $id, $kind );
+		$download_url = $links->download();
 
 		if ( Markup::bool_attribute( $attributes, 'showOpen', true ) ) {
-			$actions .= Markup::button( Drive_File::open_url_for( $id, $kind ), __( 'Open', 'skaut-drive-documents' ), 'open' );
+			$actions .= Markup::button( $links->open(), __( 'Open', 'skaut-drive-documents' ), 'open' );
 		}
 
 		if ( null !== $download_url && Markup::bool_attribute( $attributes, 'showDownload', true ) ) {

@@ -18,8 +18,8 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/TESTING.md](doc
 | Path | Contents |
 | --- | --- |
 | `src/php/` | The plugin's PHP: `skaut-drive-documents.php` (entry, explicit `require_once` list), `uninstall.php`, `includes/` (classes: `admin/`, `blocks/`, `exceptions/`, `options/`, `rest/` and the Drive and HTML conversion classes) |
-| `src/blocks/` | One directory per block (`document`, `folder`, `content`) with `block.json`, `index.tsx` and editor CSS; `folder/view.ts` is the frontend script |
-| `src/ts/` | Shared editor code (`editor/`: file picker, sharing panel, REST client) and the settings page script (`admin/root-selection.ts`) |
+| `src/blocks/` | One directory per block (`document`, `folder`, `content`, `search`, `recent`) with `block.json`, `index.tsx` and editor CSS; `view.ts` files are the frontend scripts |
+| `src/ts/` | Shared editor code (`editor/`: file picker, sharing panel, visibility and list controls, REST client), frontend code (`frontend/`: preview dialog, public REST client) and the settings page script (`admin/root-selection.ts`) |
 | `src/css/style.css` | Frontend styles shared by all blocks (registered as the `sgdd-blocks` handle) |
 | `src/txt/readme.txt` | The WordPress.org readme |
 | `languages/` | `.pot` template and `.po` translations (Czech is bundled) |
@@ -58,6 +58,7 @@ Single tools: `npm run lint:php:phpcs`, `npm run lint:php:phpstan`, `npm run lin
 - **PHPStan level 8** (`phpstan.neon`) and **PHPMD** (`phpmd.xml`, cyclomatic complexity 10, class complexity 50) must pass. Fix the cause rather than adding ignores or baselines.
 - PHPUnit tests need a **`@covers`** annotation (`forceCoversAnnotation` is on).
 - Third-party PHP classes are always referenced with the prefix, e.g. `use Sgdd\Vendor\Google\Service\Drive;` – **never `Google\…` or `GuzzleHttp\…` directly**, those classes don't exist in the built plugin.
+- Public REST routes and the file proxy may only reach what a block rendered: sign it with **`Signature`** (path + visibility, or file ID) and verify it before `check_path()`; blocks for logged-in users also require `is_user_logged_in()`.
 - Every file or folder ID coming from a block attribute or a request must be checked with **`Drive::check_path()`** before the plugin lists or exports it with its own Google access: the path must start at the root folder from the settings and each item must be a child of the previous one. This is what keeps editors from reaching files outside the root folder.
 - New PHP files must be added to the `require_once` list in `src/php/skaut-drive-documents.php`.
 - All output is escaped (`esc_html`, `esc_attr`, `esc_url`); HTML converted from Google goes through `Html_Cleaner::kses()`.

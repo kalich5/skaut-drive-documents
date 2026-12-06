@@ -33,6 +33,8 @@ final class Blocks {
 			'document' => array( Document_Block::class, 'render' ),
 			'folder'   => array( Folder_Block::class, 'render' ),
 			'content'  => array( Content_Block::class, 'render' ),
+			'search'   => array( Search_Block::class, 'render' ),
+			'recent'   => array( Recent_Block::class, 'render' ),
 		);
 
 		foreach ( $blocks as $directory => $render ) {
