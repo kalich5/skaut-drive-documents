@@ -39,7 +39,7 @@ The runtime Composer dependencies (the Google API client, Guzzle, google/auth, M
 | `sgdd_cache_minutes` | Cache lifetime, 0 = no cache |
 | `sgdd_cache_generation` | Cache generation counter, see below |
 
-The names are the same as in version 1, so an upgraded site stays connected.
+The names are the same as in version 1, so an upgraded site stays connected. The version 1 block (`skaut-google-drive-documents/block`) is not supported any more.
 
 ## OAuth (`Sgdd\Admin\OAuth`)
 
@@ -103,6 +103,5 @@ Errors are returned as `WP_Error` with the exception's HTTP status. The editor s
 | `skaut-drive-documents/document` | `Document_Block` | One file as an embedded preview, embedded Google editor (`mode: edit`) or link card, with Open/Download/Edit buttons. Rendered from the attributes only, without any Drive request. |
 | `skaut-drive-documents/folder` | `Folder_Block` | Files of a folder as a list or grid. `check_path()` + `list_folder()`. `view.ts` opens previews in a `<dialog>` and removes expired thumbnails; the editor does the same for thumbnails in its preview. |
 | `skaut-drive-documents/content` | `Content_Block` | A Google Doc or Sheet rendered as HTML (`Drive::content()`), optionally one sheet, header row, colours, max height. Other files fall back to an embedded preview. |
-| `skaut-google-drive-documents/block` | `Legacy_Block` | The version 1 block, hidden from the inserter. It maps the old attributes to the document or folder renderer. Its `idsPath` starts below the root folder; `Legacy_Block::path()` (and `legacyPath()` in the editor) also strips a leading part up to the current root folder. The editor offers a conversion to the new blocks. |
 
 The editor UI (`src/blocks/*/index.tsx`) uses `ServerSideRender` for previews, `FileBrowser` (modal file/folder picker over `/browse`) and `SharingPanel` (over `/sharing`).

@@ -152,33 +152,33 @@ msgstr ""
 msgid "The spreadsheet is empty."
 msgstr ""
 
-#: src/php/includes/blocks/class-document-block.php:35
+#: src/php/includes/blocks/class-document-block.php:34
 msgid "Document"
 msgstr ""
 
-#: src/php/includes/blocks/class-document-block.php:59
+#: src/php/includes/blocks/class-document-block.php:58
 msgid ""
 "To edit the document, sign in to a Google account which has been given edit "
 "access to it."
 msgstr ""
 
-#: src/php/includes/blocks/class-document-block.php:111
+#: src/php/includes/blocks/class-document-block.php:94
 msgid "Open"
 msgstr ""
 
-#: src/php/includes/blocks/class-document-block.php:115
+#: src/php/includes/blocks/class-document-block.php:98
 msgid "Download"
 msgstr ""
 
-#: src/php/includes/blocks/class-document-block.php:119
+#: src/php/includes/blocks/class-document-block.php:102
 msgid "Edit in Google"
 msgstr ""
 
-#: src/php/includes/blocks/class-folder-block.php:92
+#: src/php/includes/blocks/class-folder-block.php:89
 msgid "This folder is empty."
 msgstr ""
 
-#: src/php/includes/blocks/class-folder-block.php:164
+#: src/php/includes/blocks/class-folder-block.php:161
 msgid "Download %s"
 msgstr ""
 
@@ -505,17 +505,6 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: src/blocks/legacy/index.tsx:89
-msgid ""
-"This block is from an older version of the plugin. Convert it to get the "
-"new features. The file name of a converted document is shown after you "
-"choose the file again."
-msgstr ""
-
-#: src/blocks/legacy/index.tsx:102
-msgid "Convert"
-msgstr ""
-
 #: src/ts/admin/root-selection.ts:58
 msgid "Loading…"
 msgstr ""
@@ -640,11 +629,6 @@ msgctxt "block title"
 msgid "Drive folder"
 msgstr ""
 
-#: src/blocks/legacy/block.json
-msgctxt "block title"
-msgid "Google Drive Documents (old)"
-msgstr ""
-
 #: src/blocks/content/block.json
 msgctxt "block description"
 msgid ""
@@ -662,13 +646,6 @@ msgstr ""
 #: src/blocks/folder/block.json
 msgctxt "block description"
 msgid "Show the files of a Google Drive folder as a list or a grid, with previews."
-msgstr ""
-
-#: src/blocks/legacy/block.json
-msgctxt "block description"
-msgid ""
-"A block from version 1 of the plugin. Convert it to a Drive document or "
-"Drive folder block."
 msgstr ""
 
 #: src/blocks/content/block.json

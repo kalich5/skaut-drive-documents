@@ -27,7 +27,7 @@ Show PDF, Word, Excel, PowerPoint and Google Docs, Sheets and Slides files from 
 * Files can be shared with anyone with the link right from the block editor.
 * The content of folders is cached, so the website stays fast.
 * Modern design that adapts to the colours of your theme, including dark themes.
-* Blocks from version 1 of the plugin (Google Drive Documents) keep working and can be converted to the new blocks.
+* The settings of version 1 of the plugin (Google Drive Documents) are kept after an upgrade. The block of version 1 is no longer supported; replace it with the new blocks.
 
 = Editing documents =
 

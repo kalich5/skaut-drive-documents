@@ -11,7 +11,6 @@ use Sgdd\Tests\Drive_Fixtures;
  * Tests the rendering of the Drive folder block.
  *
  * @covers \Sgdd\Blocks\Folder_Block
- * @covers \Sgdd\Blocks\Legacy_Block
  */
 final class Folder_Block_Test extends WP_UnitTestCase {
 
@@ -72,20 +71,5 @@ final class Folder_Block_Test extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( 'doc1', $html );
 		$this->assertStringNotContainsString( 'pdf1', $html );
-	}
-
-	/**
-	 * Tests the block of version 1 of the plugin.
-	 */
-	public function test_legacy_block(): void {
-		$html = do_blocks( '<!-- wp:skaut-google-drive-documents/block {"folderType":"grid","gridCols":2,"listWidth":"500"} /-->' );
-
-		$this->assertStringContainsString( 'sgdd-folder--grid', $html );
-		$this->assertStringContainsString( 'width:500px', $html );
-		$this->assertStringContainsString( 'pdf1', $html );
-
-		$html = do_blocks( '<!-- wp:skaut-google-drive-documents/block {"fileId":"abc","embedHeight":"300"} /-->' );
-		$this->assertStringContainsString( 'https://drive.google.com/file/d/abc/preview', $html );
-		$this->assertStringContainsString( 'height:300px', $html );
 	}
 }

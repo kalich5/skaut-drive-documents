@@ -33,7 +33,6 @@ final class Blocks {
 			'document' => array( Document_Block::class, 'render' ),
 			'folder'   => array( Folder_Block::class, 'render' ),
 			'content'  => array( Content_Block::class, 'render' ),
-			'legacy'   => array( Legacy_Block::class, 'render' ),
 		);
 
 		foreach ( $blocks as $directory => $render ) {
@@ -67,7 +66,6 @@ final class Blocks {
 					'authorized'   => Google_Client::is_authorized(),
 					'settingsUrl'  => current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=sgdd_basic' ) : '',
 					'restPath'     => '/' . Rest_Controller::NAMESPACE,
-					'rootId'       => Options::$root_path->get_root_id(),
 					'embedHeight'  => Options::$embed_height->get(),
 					'folderLayout' => Options::$folder_layout->get(),
 					'orderBy'      => Options::$order_by->get(),
