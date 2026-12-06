@@ -5,33 +5,36 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: skaut-drive-documents\n"
 
-#: src/php/includes/admin/class-admin.php:40
 #: src/php/includes/admin/class-admin.php:41
+#: src/php/includes/admin/class-admin.php:42
+#: src/php/includes/admin/class-network-settings-page.php:44
+#: src/php/includes/admin/class-network-settings-page.php:45
 msgid "Google Drive documents"
 msgstr ""
 
-#: src/php/includes/admin/class-admin.php:49
 #: src/php/includes/admin/class-admin.php:50
+#: src/php/includes/admin/class-admin.php:51
 msgid "Basic options"
 msgstr ""
 
-#: src/php/includes/admin/class-admin.php:57
 #: src/php/includes/admin/class-admin.php:58
+#: src/php/includes/admin/class-admin.php:59
 msgid "Advanced options"
 msgstr ""
 
-#: src/php/includes/admin/class-admin.php:102
+#: src/php/includes/admin/class-admin.php:103
 msgid "The cache has been cleared."
 msgstr ""
 
-#: src/php/includes/admin/class-admin.php:159
+#: src/php/includes/admin/class-admin.php:160
 #. translators: 1: Start of a link to the settings 2: End of the link to the settings 3: Start of a help link 4: End of the help link
 msgid ""
 "Skaut Drive Documents needs to be %1$sconfigured%2$s before it can be used. "
 "See the %3$sdocumentation%4$s for more information."
 msgstr ""
 
-#: src/php/includes/admin/class-admin.php:177
+#: src/php/includes/admin/class-admin.php:178
+#: src/php/includes/admin/class-network-settings-page.php:60
 msgid "Settings"
 msgstr ""
 
@@ -51,60 +54,82 @@ msgstr ""
 msgid "Clear the cache now"
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:29
+#: src/php/includes/admin/class-basic-settings-page.php:30
 msgid "Step 1: Access to Google Drive"
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:45
+#: src/php/includes/admin/class-basic-settings-page.php:46
 msgid "Step 2: Root folder"
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:65
+#: src/php/includes/admin/class-basic-settings-page.php:73
+msgid "These settings are shared by all sites of the network."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:78
 #. translators: 1: Start of a help link 2: End of the help link
 msgid ""
 "See the %1$sdocumentation%2$s for more information about how to configure "
 "the plugin."
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:84
+#: src/php/includes/admin/class-basic-settings-page.php:97
+#: src/php/includes/admin/class-basic-settings-page.php:149
+#: src/php/includes/admin/class-network-settings-page.php:134
 msgid "The plugin has access to Google Drive."
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:85
+#: src/php/includes/admin/class-basic-settings-page.php:98
 msgid "Revoke access"
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:92
+#: src/php/includes/admin/class-basic-settings-page.php:105
 msgid ""
 "This website doesn’t use HTTPS. Google only accepts HTTPS redirect URIs "
 "(except for localhost), so granting access will fail. Switch the website to "
 "HTTPS first."
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:97
+#: src/php/includes/admin/class-basic-settings-page.php:110
 msgid ""
 "Create a project in the Google Cloud console and enable the Google Drive "
 "API in it."
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:98
+#: src/php/includes/admin/class-basic-settings-page.php:111
 msgid ""
 "Create an OAuth client ID of the type “Web application” with the values "
 "below."
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:99
+#: src/php/includes/admin/class-basic-settings-page.php:112
 msgid "Fill in the client ID and secret, save the changes and grant access."
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:103
+#: src/php/includes/admin/class-basic-settings-page.php:116
 msgid "Grant access"
 msgstr ""
 
-#: src/php/includes/admin/class-basic-settings-page.php:111
+#: src/php/includes/admin/class-basic-settings-page.php:124
 msgid ""
 "Choose the folder with the documents for this website. Only the documents "
 "in this folder and its subfolders can be shown on the website."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:146
+msgid ""
+"The connection to Google Drive and the root folder are set for the whole "
+"network by its administrator."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:151
+#: src/php/includes/admin/class-network-settings-page.php:136
+msgid "The shared connection to Google Drive isn’t set up yet."
+msgstr ""
+
+#: src/php/includes/admin/class-basic-settings-page.php:155
+#: src/php/includes/admin/class-network-settings-page.php:139
+msgid "Set up the connection and the root folder"
 msgstr ""
 
 #: src/php/includes/admin/class-dashboard.php:51
@@ -160,39 +185,88 @@ msgid_plural "Nothing has changed in the last %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/php/includes/admin/class-oauth.php:46
+#: src/php/includes/admin/class-network-settings-page.php:80
+msgid "Settings saved."
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:85
+msgid "Connection to Google Drive"
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:86
+msgid "Each site connects to Google Drive on its own"
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:86
+msgid ""
+"The administrator of each site sets up the connection and the root folder "
+"in the settings of the site, as needed."
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:87
+msgid "All sites share one connection"
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:87
+msgid ""
+"The connection to Google Drive and the root folder are set once, on the "
+"main site, by a super admin. The other sites use them and can’t change "
+"them. The other settings, such as the defaults of the blocks, stay separate "
+"for each site."
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:106
+msgid "Sorry, you are not allowed to change these settings."
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:131
+msgid "Shared connection"
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:140
+msgid ""
+"The settings are on the main site, so the redirect URI for Google is the "
+"one of the main site."
+msgstr ""
+
+#: src/php/includes/admin/class-network-settings-page.php:142
+#. translators: 1: Start of a help link 2: End of the help link
+msgid "See the %1$sdocumentation%2$s for more information."
+msgstr ""
+
+#: src/php/includes/admin/class-oauth.php:47
 msgid "The authorization has expired. Please try again."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:48
+#: src/php/includes/admin/class-oauth.php:49
 msgid "Google hasn't returned an authorization code. Please try again."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:54
+#: src/php/includes/admin/class-oauth.php:55
 msgid "Access granted."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:72
+#: src/php/includes/admin/class-oauth.php:73
 msgid "Access revoked."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:91
+#: src/php/includes/admin/class-oauth.php:92
 msgid "Google has refused the authorization:"
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:99
+#: src/php/includes/admin/class-oauth.php:100
 msgid "Google hasn't provided a refresh token. Please try again."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:115
+#: src/php/includes/admin/class-oauth.php:116
 #. translators: %s: Link to the Google Cloud console
 msgid ""
 "Google Drive API is not enabled. Please enable it at %s and try again after "
 "a while."
 msgstr ""
 
-#: src/php/includes/admin/class-oauth.php:125
-#: src/php/includes/admin/class-oauth.php:127
+#: src/php/includes/admin/class-oauth.php:126
+#: src/php/includes/admin/class-oauth.php:128
 msgid "An unknown error has been encountered:"
 msgstr ""
 
@@ -275,7 +349,7 @@ msgid "The search needs JavaScript."
 msgstr ""
 
 #: src/php/includes/class-drive.php:175
-#: src/php/includes/rest/class-rest-controller.php:216
+#: src/php/includes/rest/class-rest-controller.php:217
 msgid "My Drive"
 msgstr ""
 
@@ -360,7 +434,7 @@ msgstr ""
 msgid "Oldest first"
 msgstr ""
 
-#: src/php/includes/class-plugin.php:51
+#: src/php/includes/class-plugin.php:54
 #. translators: %s: A list of PHP extensions
 msgid ""
 "Skaut Drive Documents needs these PHP extensions, which this server lacks: "

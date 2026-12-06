@@ -317,6 +317,17 @@ final class Drive {
 	}
 
 	/**
+	 * Returns the name of the transient of a cache key: `sgdd_{generation}_{key}`.
+	 *
+	 * In the shared mode of a multisite network, the generation is shared and the name gets an `n`, so the cache of the site's own connection is never used.
+	 *
+	 * @param string $key The cache key.
+	 */
+	public static function transient_name( string $key ): string {
+		return 'sgdd_' . ( Network::is_shared() ? 'n' : '' ) . intval( get_option( self::CACHE_GENERATION_OPTION, 0 ) ) . '_' . $key;
+	}
+
+	/**
 	 * Invalidates the whole cache of the plugin.
 	 */
 	public static function clear_cache(): void {
@@ -422,7 +433,7 @@ final class Drive {
 			return $compute();
 		}
 
-		$transient = 'sgdd_' . intval( get_option( self::CACHE_GENERATION_OPTION, 0 ) ) . '_' . $key;
+		$transient = self::transient_name( $key );
 		$value     = get_transient( $transient );
 
 		if ( is_array( $value ) && array_key_exists( 'v', $value ) ) {
@@ -472,7 +483,7 @@ final class Drive {
 		$minutes = Options::$cache_minutes->get();
 
 		if ( $minutes > 0 ) {
-			set_transient( 'sgdd_' . intval( get_option( self::CACHE_GENERATION_OPTION, 0 ) ) . '_' . $key, array( 'v' => $value ), $minutes * MINUTE_IN_SECONDS );
+			set_transient( self::transient_name( $key ), array( 'v' => $value ), $minutes * MINUTE_IN_SECONDS );
 		}
 	}
 }

@@ -30,6 +30,10 @@ if ( ! is_multisite() ) {
 	return;
 }
 
+foreach ( array( 'sgdd_network_mode', 'sgdd_client_id', 'sgdd_client_secret', 'sgdd_access_token', 'sgdd_root_path', 'sgdd_cache_generation' ) as $sgdd_option ) {
+	delete_site_option( $sgdd_option );
+}
+
 foreach ( get_sites(
 	array(
 		'fields' => 'ids',

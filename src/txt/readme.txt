@@ -73,7 +73,12 @@ The access is needed for sharing files from the block editor. The plugin never c
 
 = Does it work on WordPress multisite? =
 
-Yes. Every site of the network has its own settings: its own connection to Google Drive, root folder and cache. The redirect URI differs for every site, so add the URI shown in the settings of each site to the Google OAuth client, or create a client for each site. Blocks for logged-in users are shown only to the users of the site (and super admins), not to users of other sites of the network. Uninstalling the plugin removes its data from all sites.
+Yes. When the plugin is activated for the whole network, a super admin chooses in Network Admin → Settings → Google Drive documents how the sites connect to Google Drive:
+
+* **Each site connects on its own** – every site has its own connection, root folder and cache, set up by the administrator of the site. The redirect URI differs for every site, so add the URI shown in the settings of each site to the Google OAuth client, or create a client for each site.
+* **All sites share one connection** – a super admin sets up the connection and the root folder once, on the main site. The other sites use them and can't change them, e.g. a website of an organization with sub-sites of its units. The other settings stay separate for each site. When switching to this mode, the connection of the main site becomes the shared one.
+
+When the plugin is activated on single sites only, each of them has its own settings. Blocks for logged-in users are shown only to the users of the site (and super admins), not to users of other sites of the network. Uninstalling the plugin removes its data from all sites.
 
 == Screenshots ==
 
@@ -85,6 +90,7 @@ Yes. Every site of the network has its own settings: its own connection to Googl
 * New Recently changed documents block.
 * Dashboard widget and page with the recently changed documents.
 * Blocks can be shown only to logged-in users; their files are sent through the website without being shared publicly.
+* Multisite: the network administrator can choose whether all sites share one connection to Google Drive, or each site connects on its own.
 * Multisite: blocks for logged-in users are only for the users of the site, links signed on one site don't work on another, uninstalling cleans up all sites.
 
 = 2.0.0 =

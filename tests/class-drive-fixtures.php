@@ -9,6 +9,7 @@ declare( strict_types = 1 );
 
 namespace Sgdd\Tests;
 
+use Sgdd\Drive;
 use Sgdd\Drive_File;
 
 /**
@@ -134,6 +135,6 @@ final class Drive_Fixtures {
 	 * @param string $key The cache key.
 	 */
 	private static function key( string $key ): string {
-		return 'sgdd_' . intval( get_option( 'sgdd_cache_generation', 0 ) ) . '_' . $key;
+		return Drive::transient_name( $key );
 	}
 }

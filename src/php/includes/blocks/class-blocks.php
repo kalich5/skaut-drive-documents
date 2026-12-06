@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 namespace Sgdd\Blocks;
 
 use Sgdd\Google_Client;
+use Sgdd\Network;
 use Sgdd\Options;
 use Sgdd\Plugin;
 use Sgdd\Rest\Rest_Controller;
@@ -66,7 +67,7 @@ final class Blocks {
 			'window.sgddEditor = ' . wp_json_encode(
 				array(
 					'authorized'   => Google_Client::is_authorized(),
-					'settingsUrl'  => current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=sgdd_basic' ) : '',
+					'settingsUrl'  => Network::can_edit_connection() ? Network::settings_url() : '',
 					'restPath'     => '/' . Rest_Controller::NAMESPACE,
 					'embedHeight'  => Options::$embed_height->get(),
 					'folderLayout' => Options::$folder_layout->get(),

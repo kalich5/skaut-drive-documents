@@ -14,6 +14,7 @@
 | `template_redirect` (1) | `File_Proxy::handle()` – files of blocks for logged-in users |
 | `admin_*` | `Admin::init()` – menu, settings pages, OAuth actions, notices |
 | `wp_dashboard_setup`, `admin_menu` | `Dashboard::init()` – widget and page with recently changed documents |
+| option filters, `network_admin_*` | `Network::init()`, `Network_Settings_Page::init()` – multisite network settings |
 
 ## Dependencies and the autoloader
 
@@ -118,7 +119,18 @@ Every block has a `visibility` attribute: `public` (default) or `logged-in` (`Bl
 - Google files are exported as PDF, other files are downloaded (`alt=media`) and streamed in 64 KB chunks;
 - only PDFs and raster images are sent inline (preview); everything else as an attachment. Headers: `X-Content-Type-Options: nosniff`, `Content-Security-Policy: sandbox`, `Cache-Control: private, no-store`.
 
-In a multisite network, users are logged in on every site, so `Access::is_member()` also requires `is_user_member_of_blog()` (or a super admin). `Signature::sign()` includes `get_current_blog_id()`, because the sites share the salts. Options and transients are per site; `uninstall.php` cleans up every site with `switch_to_blog()`.
+### Multisite network settings (`Sgdd\Network`, `Admin\Network_Settings_Page`)
+
+When the plugin is network-activated, the network option `sgdd_network_mode` chooses the mode (page *Network Admin → Settings → Google Drive documents*, `settings.php?page=sgdd_network`, saved through `network_admin_edit_sgdd_network`):
+
+- `site` (default) – every site has its own options, as without multisite.
+- `shared` – the options in `Network::SHARED_OPTIONS` (`sgdd_client_id`, `sgdd_client_secret`, `sgdd_access_token`, `sgdd_root_path`, `sgdd_cache_generation`) are stored as **network options**. `Network::init()` adds `pre_option_*` / `option_*` / `pre_update_option_*` filters, so `get_option()` and `update_option()` work with the shared values on every site (also the token refresh in `Google_Client`). `delete_option()` can't be redirected by a filter, so the token is deleted with `Network::delete_option()`.
+  - The connection is edited on the main site's Basic options page by super admins only: `Network::can_edit_connection()` guards the page, the OAuth actions and the `/root-selection` route, and `option_page_capability_sgdd_basic` requires `manage_network_options`. Other sites show the state of the shared connection instead of the form.
+  - Switching to `shared` for the first time copies the main site's connection (`Network::set_mode()`), so a network which used the plugin on the main site stays connected.
+  - Transients get an `n` in their name (`sgdd_n{generation}_…`, `Drive::transient_name()`), so the cache of the site's own connection is never used for the shared one. Clearing the cache on any site clears it for all.
+  - Advanced options (block defaults, cache lifetime) stay per site.
+
+In a multisite network, users are logged in on every site, so `Access::is_member()` also requires `is_user_member_of_blog()` (or a super admin). `Signature::sign()` includes `get_current_blog_id()`, because the sites share the salts. Options and transients are per site (except the shared mode above); `uninstall.php` deletes the network options and cleans up every site with `switch_to_blog()`.
 
 Thumbnails come from Google and would reveal private files, so they are only shown in public blocks.
 

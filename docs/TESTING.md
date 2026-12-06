@@ -25,7 +25,7 @@ The CI (`.github/workflows/CI.yml`) builds once and passes `dist/` as an artifac
 - lint;
 - Plugin Check.
 
-One test job runs as a multisite network (`WP_MULTISITE=1`); tests which need it skip otherwise (`is_multisite()`). Locally: `WP_MULTISITE=1 vendor/bin/phpunit`.
+One test job runs as a multisite network (`WP_MULTISITE=1`); tests which need it skip otherwise (`is_multisite()`), e.g. `Network_Test` (shared and separate connections), the membership checks in `Visibility_Test` and `Uninstall_Test`. Locally: `WP_MULTISITE=1 vendor/bin/phpunit`.
 
 ## Testing without Google: `Drive_Fixtures`
 

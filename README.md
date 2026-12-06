@@ -19,7 +19,7 @@ Version 2 is a rewrite of the *Google Drive Documents* plugin (`skaut-google-dri
 
 ## Multisite
 
-Each site of a network has its own settings (Google connection, root folder, cache). The OAuth redirect URI is per site (`admin_url()`), so each one must be added to the Google OAuth client. Blocks for logged-in users require membership in the site (or super admin), signatures include the site ID, and uninstalling cleans up every site.
+When the plugin is network-activated, a super admin chooses in *Network Admin → Settings → Google Drive documents* whether **each site connects on its own** (its own Google connection, root folder and cache; the OAuth redirect URI is per site, so each one must be added to the Google OAuth client) or **all sites share one connection** set by a super admin on the main site, which the other sites just use (e.g. an organization's website with sub-sites of its units). The block defaults and the cache lifetime stay per site. Blocks for logged-in users require membership in the site (or super admin), signatures include the site ID, and uninstalling cleans up every site.
 
 ## Building the plugin on GitHub
 

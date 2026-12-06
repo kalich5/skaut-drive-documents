@@ -11,6 +11,7 @@ namespace Sgdd\Admin;
 
 use Sgdd\Drive;
 use Sgdd\Google_Client;
+use Sgdd\Network;
 use Sgdd\Options;
 use Sgdd\Plugin;
 
@@ -71,7 +72,7 @@ final class Admin {
 		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
 		// phpcs:enable
 
-		if ( '' === $action || ! in_array( $page, array( Basic_Settings_Page::SLUG, Advanced_Settings_Page::SLUG ), true ) || ! current_user_can( 'manage_options' ) ) {
+		if ( '' === $action || ! in_array( $page, array( Basic_Settings_Page::SLUG, Advanced_Settings_Page::SLUG ), true ) || ! self::can_run( $action ) ) {
 			return;
 		}
 
@@ -111,7 +112,9 @@ final class Admin {
 	 * @param string $hook The current admin page.
 	 */
 	public static function enqueue( string $hook ): void {
-		if ( ! str_ends_with( $hook, 'page_' . Basic_Settings_Page::SLUG ) && ! str_ends_with( $hook, 'page_' . Advanced_Settings_Page::SLUG ) ) {
+		$pages = array( Basic_Settings_Page::SLUG, Advanced_Settings_Page::SLUG, Network_Settings_Page::SLUG );
+
+		if ( array() === array_filter( $pages, static fn ( string $page ): bool => str_ends_with( $hook, 'page_' . $page ) ) ) {
 			return;
 		}
 
@@ -123,7 +126,7 @@ final class Admin {
 
 		wp_enqueue_style( 'sgdd-admin', Plugin::url( 'build/admin/root-selection.css' ), array(), $asset['version'] );
 
-		if ( ! str_ends_with( $hook, 'page_' . Basic_Settings_Page::SLUG ) || ! Google_Client::is_authorized() ) {
+		if ( ! str_ends_with( $hook, 'page_' . Basic_Settings_Page::SLUG ) || ! Google_Client::is_authorized() || ! Network::can_edit_connection() ) {
 			return;
 		}
 
@@ -145,7 +148,7 @@ final class Admin {
 	 * Shows the notice after activation and when the plugin is not configured.
 	 */
 	public static function notices(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Network::connection_capability() ) ) {
 			return;
 		}
 
@@ -158,7 +161,7 @@ final class Admin {
 		printf(
 			/* translators: 1: Start of a link to the settings 2: End of the link to the settings 3: Start of a help link 4: End of the help link */
 			esc_html__( 'Skaut Drive Documents needs to be %1$sconfigured%2$s before it can be used. See the %3$sdocumentation%4$s for more information.', 'skaut-drive-documents' ),
-			'<a href="' . esc_url( admin_url( 'admin.php?page=sgdd_basic' ) ) . '">',
+			'<a href="' . esc_url( Network::settings_url() ) . '">',
 			'</a>',
 			'<a href="' . esc_url( Plugin::help_link() ) . '" target="_blank" rel="noopener">',
 			'</a>'
@@ -177,5 +180,16 @@ final class Admin {
 		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=sgdd_basic' ) ) . '">' . esc_html__( 'Settings', 'skaut-drive-documents' ) . '</a>' );
 
 		return $links;
+	}
+
+	/**
+	 * Returns whether the current user can run an action of the settings pages.
+	 *
+	 * The connection is changed only where it is set: on the site, or on the main site by a super admin in the shared mode of a network.
+	 *
+	 * @param string $action The action.
+	 */
+	private static function can_run( string $action ): bool {
+		return str_starts_with( $action, 'oauth_' ) ? Network::can_edit_connection() : current_user_can( 'manage_options' );
 	}
 }

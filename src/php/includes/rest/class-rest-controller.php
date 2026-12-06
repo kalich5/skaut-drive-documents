@@ -12,6 +12,7 @@ namespace Sgdd\Rest;
 use Sgdd\Drive;
 use Sgdd\Drive_File;
 use Sgdd\Exceptions\Sgdd_Exception;
+use Sgdd\Network;
 use Sgdd\Options;
 use WP_Error;
 use WP_REST_Request;
@@ -86,7 +87,7 @@ final class Rest_Controller {
 			array(
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => self::wrap( array( self::class, 'root_selection' ) ),
-				'permission_callback' => static fn (): bool => current_user_can( 'manage_options' ),
+				'permission_callback' => static fn (): bool => Network::can_edit_connection(),
 				'args'                => array( 'path' => $path_arg ),
 			)
 		);

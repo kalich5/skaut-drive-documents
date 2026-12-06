@@ -69,6 +69,7 @@ require_once __DIR__ . '/includes/options/class-select-option.php';
 require_once __DIR__ . '/includes/options/class-readonly-option.php';
 require_once __DIR__ . '/includes/options/class-root-path-option.php';
 require_once __DIR__ . '/includes/class-options.php';
+require_once __DIR__ . '/includes/class-network.php';
 
 require_once __DIR__ . '/includes/class-google-client.php';
 require_once __DIR__ . '/includes/class-drive-file.php';
@@ -86,6 +87,7 @@ require_once __DIR__ . '/includes/admin/class-basic-settings-page.php';
 require_once __DIR__ . '/includes/admin/class-advanced-settings-page.php';
 require_once __DIR__ . '/includes/admin/class-admin.php';
 require_once __DIR__ . '/includes/admin/class-dashboard.php';
+require_once __DIR__ . '/includes/admin/class-network-settings-page.php';
 
 require_once __DIR__ . '/includes/rest/class-rest-controller.php';
 require_once __DIR__ . '/includes/rest/class-public-rest-controller.php';
