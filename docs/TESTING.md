@@ -25,6 +25,8 @@ The CI (`.github/workflows/CI.yml`) builds once and passes `dist/` as an artifac
 - lint;
 - Plugin Check.
 
+One test job runs as a multisite network (`WP_MULTISITE=1`); tests which need it skip otherwise (`is_multisite()`). Locally: `WP_MULTISITE=1 vendor/bin/phpunit`.
+
 ## Testing without Google: `Drive_Fixtures`
 
 The tests never call the Google API. `tests/class-drive-fixtures.php` (`Sgdd\Tests\Drive_Fixtures`) fills the plugin's own cache, so `Drive` finds the answers there:

@@ -127,32 +127,32 @@ msgid ""
 "subfolders."
 msgstr ""
 
-#: src/php/includes/admin/class-dashboard.php:163
-#: src/php/includes/blocks/class-content-block.php:80
+#: src/php/includes/admin/class-dashboard.php:162
+#: src/php/includes/blocks/class-content-block.php:89
 #: src/php/includes/blocks/class-document-block.php:40
 msgid "Document"
 msgstr ""
 
-#: src/php/includes/admin/class-dashboard.php:164
+#: src/php/includes/admin/class-dashboard.php:163
 msgid "Changed"
 msgstr ""
 
-#: src/php/includes/admin/class-dashboard.php:165
+#: src/php/includes/admin/class-dashboard.php:164
 msgid "Size"
 msgstr ""
 
-#: src/php/includes/admin/class-dashboard.php:197
+#: src/php/includes/admin/class-dashboard.php:196
 msgid "%s ago"
 msgstr ""
 
-#: src/php/includes/admin/class-dashboard.php:109
+#: src/php/includes/admin/class-dashboard.php:108
 #. translators: %d: A number of days
 msgid "Last %d day"
 msgid_plural "Last %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/php/includes/admin/class-dashboard.php:134
+#: src/php/includes/admin/class-dashboard.php:133
 #: src/php/includes/blocks/class-recent-block.php:54
 #. translators: %d: A number of days
 msgid "Nothing has changed in the last %d day."
@@ -196,24 +196,28 @@ msgstr ""
 msgid "An unknown error has been encountered:"
 msgstr ""
 
-#: src/php/includes/blocks/class-access.php:46
+#: src/php/includes/blocks/class-access.php:60
+msgid "This content is only for the users of this website."
+msgstr ""
+
+#: src/php/includes/blocks/class-access.php:64
 msgid "This content is only for logged-in users."
 msgstr ""
 
-#: src/php/includes/blocks/class-access.php:47
+#: src/php/includes/blocks/class-access.php:65
 msgid "Log in"
 msgstr ""
 
-#: src/php/includes/blocks/class-content-block.php:66
+#: src/php/includes/blocks/class-content-block.php:59
 #: src/php/includes/blocks/class-document-block.php:103
 msgid "Open"
 msgstr ""
 
-#: src/php/includes/blocks/class-content-block.php:66
+#: src/php/includes/blocks/class-content-block.php:59
 msgid "Open in Google Drive"
 msgstr ""
 
-#: src/php/includes/blocks/class-content-block.php:118
+#: src/php/includes/blocks/class-content-block.php:127
 msgid "The spreadsheet is empty."
 msgstr ""
 
@@ -252,31 +256,31 @@ msgstr ""
 msgid "Drive Documents:"
 msgstr ""
 
-#: src/php/includes/blocks/class-search-block.php:47
+#: src/php/includes/blocks/class-search-block.php:48
 msgid "Search documents"
 msgstr ""
 
-#: src/php/includes/blocks/class-search-block.php:48
+#: src/php/includes/blocks/class-search-block.php:49
 #: src/blocks/search/index.tsx:71
 msgid "Search documents…"
 msgstr ""
 
-#: src/php/includes/blocks/class-search-block.php:52
+#: src/php/includes/blocks/class-search-block.php:53
 #: src/blocks/search/index.tsx:54
 msgid "Search"
 msgstr ""
 
-#: src/php/includes/blocks/class-search-block.php:56
+#: src/php/includes/blocks/class-search-block.php:57
 msgid "The search needs JavaScript."
 msgstr ""
 
-#: src/php/includes/class-drive.php:173
+#: src/php/includes/class-drive.php:175
 #: src/php/includes/rest/class-rest-controller.php:216
 msgid "My Drive"
 msgstr ""
 
 #: src/php/includes/class-file-proxy.php:136
-#: src/php/includes/class-file-proxy.php:162
+#: src/php/includes/class-file-proxy.php:166
 msgid "The file is not available."
 msgstr ""
 

@@ -17,6 +17,10 @@ Version 2 is a rewrite of the *Google Drive Documents* plugin (`skaut-google-dri
 - My Drive and Shared drives, restricted to one root folder.
 - Caching of folder content.
 
+## Multisite
+
+Each site of a network has its own settings (Google connection, root folder, cache). The OAuth redirect URI is per site (`admin_url()`), so each one must be added to the Google OAuth client. Blocks for logged-in users require membership in the site (or super admin), signatures include the site ID, and uninstalling cleans up every site.
+
 ## Building the plugin on GitHub
 
 On the **Actions** tab, choose **CI** → **Run workflow** on the default branch. When the run finishes, the plugin ZIP (`skaut-drive-documents.<version>`) can be downloaded from the run's artifacts and uploaded in WordPress (Plugins → Add New → Upload Plugin). It is kept for 30 days. Runs on other branches and on pushes don't create the ZIP, to save the storage of the repository.

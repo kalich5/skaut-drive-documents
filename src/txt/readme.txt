@@ -71,6 +71,10 @@ Google only shows documents which are shared with the visitor. Use the “Sharin
 
 The access is needed for sharing files from the block editor. The plugin never changes anything outside of the root folder chosen in the settings.
 
+= Does it work on WordPress multisite? =
+
+Yes. Every site of the network has its own settings: its own connection to Google Drive, root folder and cache. The redirect URI differs for every site, so add the URI shown in the settings of each site to the Google OAuth client, or create a client for each site. Blocks for logged-in users are shown only to the users of the site (and super admins), not to users of other sites of the network. Uninstalling the plugin removes its data from all sites.
+
 == Screenshots ==
 
 == Changelog ==
@@ -81,6 +85,7 @@ The access is needed for sharing files from the block editor. The plugin never c
 * New Recently changed documents block.
 * Dashboard widget and page with the recently changed documents.
 * Blocks can be shown only to logged-in users; their files are sent through the website without being shared publicly.
+* Multisite: blocks for logged-in users are only for the users of the site, links signed on one site don't work on another, uninstalling cleans up all sites.
 
 = 2.0.0 =
 * New Drive document content block showing Google Docs and Sheets directly in the page.

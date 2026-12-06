@@ -118,6 +118,8 @@ Every block has a `visibility` attribute: `public` (default) or `logged-in` (`Bl
 - Google files are exported as PDF, other files are downloaded (`alt=media`) and streamed in 64 KB chunks;
 - only PDFs and raster images are sent inline (preview); everything else as an attachment. Headers: `X-Content-Type-Options: nosniff`, `Content-Security-Policy: sandbox`, `Cache-Control: private, no-store`.
 
+In a multisite network, users are logged in on every site, so `Access::is_member()` also requires `is_user_member_of_blog()` (or a super admin). `Signature::sign()` includes `get_current_blog_id()`, because the sites share the salts. Options and transients are per site; `uninstall.php` cleans up every site with `switch_to_blog()`.
+
 Thumbnails come from Google and would reveal private files, so they are only shown in public blocks.
 
 ## Blocks

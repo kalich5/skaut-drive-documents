@@ -118,4 +118,47 @@ final class Visibility_Test extends WP_UnitTestCase {
 		$this->assertFalse( File_Proxy::can_inline( 'text', 'text/html' ) );
 		$this->assertFalse( File_Proxy::can_inline( 'word', 'application/msword' ) );
 	}
+
+	/**
+	 * Tests that in a multisite network, only the users of the site can see a block for logged-in users.
+	 */
+	public function test_multisite_members(): void {
+		if ( ! is_multisite() ) {
+			$this->markTestSkipped( 'Needs a multisite network.' );
+		}
+
+		$other_site = self::factory()->blog->create();
+		$outsider   = self::factory()->user->create();
+		remove_user_from_blog( $outsider, get_current_blog_id() );
+		add_user_to_blog( $other_site, $outsider, 'subscriber' );
+		wp_set_current_user( $outsider );
+
+		$html = do_blocks( '<!-- wp:skaut-drive-documents/folder {"path":["root"],"visibility":"logged-in"} /-->' );
+
+		$this->assertStringContainsString( 'sgdd-login', $html );
+		$this->assertStringNotContainsString( 'wp-login.php', $html );
+		$this->assertStringNotContainsString( 'pdf1', $html );
+		$this->assertNull( File_Proxy::authorize( 'pdf1', Signature::sign( 'file', 'pdf1' ) ) );
+
+		$member = self::factory()->user->create( array( 'role' => 'subscriber' ) );
+		wp_set_current_user( $member );
+
+		$this->assertStringContainsString( 'sgdd_file=pdf1', do_blocks( '<!-- wp:skaut-drive-documents/folder {"path":["root"],"visibility":"logged-in"} /-->' ) );
+	}
+
+	/**
+	 * Tests that a signature from one site of a multisite network doesn't work on another.
+	 */
+	public function test_multisite_signature(): void {
+		if ( ! is_multisite() ) {
+			$this->markTestSkipped( 'Needs a multisite network.' );
+		}
+
+		$signature = Signature::sign( 'file', 'pdf1' );
+		switch_to_blog( self::factory()->blog->create() );
+		$valid = Signature::verify( $signature, 'file', 'pdf1' );
+		restore_current_blog();
+
+		$this->assertFalse( $valid );
+	}
 }

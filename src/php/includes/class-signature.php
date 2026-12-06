@@ -22,7 +22,8 @@ final class Signature {
 	 * @param string ...$parts The values.
 	 */
 	public static function sign( string ...$parts ): string {
-		return hash_hmac( 'sha256', 'sgdd|' . implode( '|', $parts ), wp_salt( 'auth' ) );
+		// The site ID keeps a signature from one site of a multisite network, which shares the salts, from working on another.
+		return hash_hmac( 'sha256', 'sgdd|' . get_current_blog_id() . '|' . implode( '|', $parts ), wp_salt( 'auth' ) );
 	}
 
 	/**

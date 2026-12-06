@@ -143,7 +143,7 @@ jobs:
           npm run lint
 
   unit:
-    name: "Test (PHP ${{ matrix.versions.php }}, WordPress ${{ matrix.versions.wordpress }})"
+    name: "Test (PHP ${{ matrix.versions.php }}, WordPress ${{ matrix.versions.wordpress }}${{ matrix.versions.multisite && ', multisite' || '' }})"
     runs-on: ubuntu-latest
     needs: build
     strategy:
@@ -153,6 +153,7 @@ jobs:
           - {php: "8.3", wordpress: "7.0"}
           - {php: "8.4", wordpress: "latest"}
           - {php: "8.5", wordpress: "latest"}
+          - {php: "8.4", wordpress: "latest", multisite: "1"}
     services:
       mysql:
         image: mysql:8
@@ -204,11 +205,13 @@ jobs:
           ./bin/install-wp-tests.sh wordpress_test root '' 127.0.0.1 ${{ matrix.versions.wordpress }}
 
       - name: "Run tests"
+        env:
+          WP_MULTISITE: ${{ matrix.versions.multisite || '0' }}
         run: |
           vendor/bin/phpunit
 
       - name: "Upload coverage results"
-        if: ${{ matrix.versions.php == '8.4' }}
+        if: ${{ matrix.versions.php == '8.4' && !matrix.versions.multisite }}
         uses: codecov/codecov-action@v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
