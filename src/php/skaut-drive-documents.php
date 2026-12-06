@@ -89,7 +89,6 @@ require_once __DIR__ . '/includes/blocks/class-markup.php';
 require_once __DIR__ . '/includes/blocks/class-document-block.php';
 require_once __DIR__ . '/includes/blocks/class-folder-block.php';
 require_once __DIR__ . '/includes/blocks/class-content-block.php';
-require_once __DIR__ . '/includes/blocks/class-legacy-block.php';
 require_once __DIR__ . '/includes/blocks/class-blocks.php';
 
 require_once __DIR__ . '/includes/class-plugin.php';

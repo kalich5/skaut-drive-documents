@@ -2,7 +2,7 @@
 
 A WordPress plugin for showing PDF, Microsoft Office and Google Docs, Sheets and Slides files from Google Drive on a website, using blocks.
 
-Version 2 is a rewrite of the *Google Drive Documents* plugin (`skaut-google-drive-documents`). The connection to Google Drive and the settings are based on [Image and video gallery from Google Drive](https://github.com/skaut/skaut-google-drive-gallery). Because the original slug is closed on WordPress.org, the plugin uses the slug `skaut-drive-documents`. For now, it is released on GitHub only: pushing a tag creates a GitHub release with the plugin zip. The settings and the blocks of version 1 keep working after the upgrade.
+Version 2 is a rewrite of the *Google Drive Documents* plugin (`skaut-google-drive-documents`). The connection to Google Drive and the settings are based on [Image and video gallery from Google Drive](https://github.com/skaut/skaut-google-drive-gallery). Because the original slug is closed on WordPress.org, the plugin uses the slug `skaut-drive-documents`. For now, it is released on GitHub only: pushing a tag creates a GitHub release with the plugin zip. The settings of version 1 are kept after the upgrade; the version 1 block is not supported.
 
 ## Features
 

@@ -8,7 +8,7 @@ Guidance for coding agents and developers working in this repository.
 
 - PHP **8.3+**, WordPress **7.0+**, text domain `skaut-drive-documents`, global prefix `Sgdd` / `sgdd_`.
 - The block editor UI is written in **TypeScript and React** and built with `@wordpress/scripts`.
-- Version 2 is a rewrite of the closed *Google Drive Documents* plugin (`skaut-google-drive-documents`). The option names (`sgdd_*`) and the version 1 block `skaut-google-drive-documents/block` are kept for compatibility.
+- Version 2 is a rewrite of the closed *Google Drive Documents* plugin (`skaut-google-drive-documents`). The option names (`sgdd_*`) are kept, so the settings survive an upgrade; the version 1 block is not supported.
 - It is released on GitHub only for now; WordPress.org deployment is switched off (see [docs/I18N-AND-RELEASE.md](docs/I18N-AND-RELEASE.md)).
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/TESTING.md](docs/TESTING.md), [docs/I18N-AND-RELEASE.md](docs/I18N-AND-RELEASE.md).
@@ -18,7 +18,7 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/TESTING.md](doc
 | Path | Contents |
 | --- | --- |
 | `src/php/` | The plugin's PHP: `skaut-drive-documents.php` (entry, explicit `require_once` list), `uninstall.php`, `includes/` (classes: `admin/`, `blocks/`, `exceptions/`, `options/`, `rest/` and the Drive and HTML conversion classes) |
-| `src/blocks/` | One directory per block (`document`, `folder`, `content`, `legacy`) with `block.json`, `index.tsx` and editor CSS; `folder/view.ts` is the frontend script |
+| `src/blocks/` | One directory per block (`document`, `folder`, `content`) with `block.json`, `index.tsx` and editor CSS; `folder/view.ts` is the frontend script |
 | `src/ts/` | Shared editor code (`editor/`: file picker, sharing panel, REST client) and the settings page script (`admin/root-selection.ts`) |
 | `src/css/style.css` | Frontend styles shared by all blocks (registered as the `sgdd-blocks` handle) |
 | `src/txt/readme.txt` | The WordPress.org readme |
@@ -49,7 +49,7 @@ npm run i18n:update         # update languages/*.pot and the Czech .po from the 
 npm run start               # rebuild the blocks on change (dist/build only)
 ```
 
-Single tools: `npm run lint:php:phpcs`, `npm run lint:php:phpstan`, `npm run lint:php:phpmd`, `npm run lint:js`, `npm run lint:css`, `npm run lint:ts`, `vendor/bin/phpcbf` (auto-fix PHP style), `vendor/bin/phpunit --filter Legacy_Block_Test`.
+Single tools: `npm run lint:php:phpcs`, `npm run lint:php:phpstan`, `npm run lint:php:phpmd`, `npm run lint:js`, `npm run lint:css`, `npm run lint:ts`, `vendor/bin/phpcbf` (auto-fix PHP style), `vendor/bin/phpunit --filter Folder_Block_Test`.
 
 ## Conventions and constraints
 

@@ -23,9 +23,8 @@ final class Folder_Block {
 	 * Renders the block.
 	 *
 	 * @param array<string, mixed> $attributes The block attributes.
-	 * @param array<string, mixed> $wrapper Extra attributes of the wrapper element, used by the legacy block.
 	 */
-	public static function render( array $attributes, array $wrapper = array() ): string {
+	public static function render( array $attributes ): string {
 		$path = Drive::sanitize_path( $attributes['path'] ?? array() );
 
 		if ( array() === $path ) {
@@ -56,9 +55,7 @@ final class Folder_Block {
 
 		$html .= self::items( $files, $options, $attributes['columns'] ?? 3 );
 
-		$wrapper_style = isset( $wrapper['style'] ) && is_string( $wrapper['style'] ) ? array( 'style' => $wrapper['style'] ) : array();
-
-		return '<div ' . Document_Block::wrapper_attributes( 'sgdd-folder sgdd-folder--' . $options['layout'], $wrapper_style ) . '>' . $html . '</div>';
+		return '<div ' . get_block_wrapper_attributes( array( 'class' => 'sgdd-folder sgdd-folder--' . $options['layout'] ) ) . '>' . $html . '</div>';
 	}
 
 	/**

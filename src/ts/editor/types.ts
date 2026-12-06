@@ -29,7 +29,6 @@ export interface EditorSettings {
 	authorized: boolean;
 	settingsUrl: string;
 	restPath: string;
-	rootId: string;
 	embedHeight: string;
 	folderLayout: string;
 	orderBy: string;
@@ -48,7 +47,6 @@ export function getSettings(): EditorSettings {
 			authorized: false,
 			settingsUrl: '',
 			restPath: '/skaut-drive-documents/v1',
-			rootId: '',
 			embedHeight: '640px',
 			folderLayout: 'list',
 			orderBy: 'name_asc',

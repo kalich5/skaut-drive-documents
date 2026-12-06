@@ -163,11 +163,11 @@ msgstr "Otevřít na Google Disku"
 msgid "The spreadsheet is empty."
 msgstr "Tabulka je prázdná."
 
-#: src/php/includes/blocks/class-document-block.php:35
+#: src/php/includes/blocks/class-document-block.php:34
 msgid "Document"
 msgstr "Dokument"
 
-#: src/php/includes/blocks/class-document-block.php:59
+#: src/php/includes/blocks/class-document-block.php:58
 msgid ""
 "To edit the document, sign in to a Google account which has been given edit "
 "access to it."
@@ -175,23 +175,23 @@ msgstr ""
 "Pro úpravy dokumentu se přihlaste k účtu Google, který má oprávnění "
 "dokument upravovat."
 
-#: src/php/includes/blocks/class-document-block.php:111
+#: src/php/includes/blocks/class-document-block.php:94
 msgid "Open"
 msgstr "Otevřít"
 
-#: src/php/includes/blocks/class-document-block.php:115
+#: src/php/includes/blocks/class-document-block.php:98
 msgid "Download"
 msgstr "Stáhnout"
 
-#: src/php/includes/blocks/class-document-block.php:119
+#: src/php/includes/blocks/class-document-block.php:102
 msgid "Edit in Google"
 msgstr "Upravit v Google"
 
-#: src/php/includes/blocks/class-folder-block.php:92
+#: src/php/includes/blocks/class-folder-block.php:89
 msgid "This folder is empty."
 msgstr "Tato složka je prázdná."
 
-#: src/php/includes/blocks/class-folder-block.php:164
+#: src/php/includes/blocks/class-folder-block.php:161
 msgid "Download %s"
 msgstr "Stáhnout %s"
 
@@ -541,20 +541,6 @@ msgstr "Zobrazit tlačítka pro stažení"
 msgid "Close"
 msgstr "Zavřít"
 
-#: src/blocks/legacy/index.tsx:89
-msgid ""
-"This block is from an older version of the plugin. Convert it to get the "
-"new features. The file name of a converted document is shown after you "
-"choose the file again."
-msgstr ""
-"Tento blok pochází ze starší verze pluginu. Převeďte ho, abyste získali "
-"nové funkce. Název převedeného dokumentu se zobrazí, až soubor znovu "
-"vyberete."
-
-#: src/blocks/legacy/index.tsx:102
-msgid "Convert"
-msgstr "Převést"
-
 #: src/ts/admin/root-selection.ts:58
 msgid "Loading…"
 msgstr "Načítání…"
@@ -683,11 +669,6 @@ msgctxt "block title"
 msgid "Drive folder"
 msgstr "Složka z Disku"
 
-#: src/blocks/legacy/block.json
-msgctxt "block title"
-msgid "Google Drive Documents (old)"
-msgstr "Google Disk dokumenty (starý blok)"
-
 #: src/blocks/content/block.json
 msgctxt "block description"
 msgid ""
@@ -710,15 +691,6 @@ msgstr ""
 msgctxt "block description"
 msgid "Show the files of a Google Drive folder as a list or a grid, with previews."
 msgstr "Zobrazí soubory ze složky na Google Disku jako seznam nebo mřížku s náhledy."
-
-#: src/blocks/legacy/block.json
-msgctxt "block description"
-msgid ""
-"A block from version 1 of the plugin. Convert it to a Drive document or "
-"Drive folder block."
-msgstr ""
-"Blok z verze 1 pluginu. Převeďte ho na blok Dokument z Disku nebo Složka z "
-"Disku."
 
 #: src/blocks/content/block.json
 #: src/blocks/document/block.json

@@ -23,9 +23,8 @@ final class Document_Block {
 	 * The block stores everything needed for rendering, so no request to Google Drive is made.
 	 *
 	 * @param array<string, mixed> $attributes The block attributes.
-	 * @param array<string, mixed> $wrapper Extra attributes of the wrapper element, used by the legacy block.
 	 */
-	public static function render( array $attributes, array $wrapper = array() ): string {
+	public static function render( array $attributes ): string {
 		$id = Markup::string_attribute( $attributes, 'fileId' );
 
 		if ( 1 !== preg_match( '/^[A-Za-z0-9_-]+$/', $id ) ) {
@@ -61,23 +60,7 @@ final class Document_Block {
 
 		$classes = 'sgdd-doc sgdd-kind-' . $kind . ' sgdd-doc--' . $mode;
 
-		return '<figure ' . self::wrapper_attributes( $classes, $wrapper ) . '>' . $html . '</figure>';
-	}
-
-	/**
-	 * Returns the attributes of the wrapper element.
-	 *
-	 * @param string               $classes The classes of the wrapper.
-	 * @param array<string, mixed> $wrapper Extra attributes of the wrapper, e.g. the width of a legacy block.
-	 */
-	public static function wrapper_attributes( string $classes, array $wrapper ): string {
-		$extra = array( 'class' => $classes );
-
-		if ( isset( $wrapper['style'] ) && is_string( $wrapper['style'] ) ) {
-			$extra['style'] = $wrapper['style'];
-		}
-
-		return get_block_wrapper_attributes( $extra );
+		return '<figure ' . get_block_wrapper_attributes( array( 'class' => $classes ) ) . '>' . $html . '</figure>';
 	}
 
 	/**
